@@ -151,7 +151,7 @@ class _EvalGaugeState() extends State<_EvalGauge> {
                           padding: const EdgeInsets.symmetric(horizontal: 1.0, vertical: 3.0),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: Text(evalDisplay, style: evalStyle),
+                            child: Text(evalDisplay, style: evalStyle, textDirection: .ltr),
                           ),
                         ),
                       )

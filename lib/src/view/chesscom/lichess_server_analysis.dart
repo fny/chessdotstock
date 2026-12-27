@@ -6,6 +6,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -19,6 +20,8 @@ import 'package:url_launcher/url_launcher.dart';
 Future<void> getLichessServerAnalysis(BuildContext context, WidgetRef ref, GameId gameId) async {
   final repository = ref.read(lichessAnalysisRepositoryProvider);
   final analyses = ref.read(storedAnalysesProvider.notifier);
+  // Read first: the screen may be gone when they are needed.
+  final games = ref.read(gameRepositoryProvider);
   final localAnalysis = ref.read(localAnalysisServiceProvider.notifier);
   final snackBar = SnackBarPresenter.of(context);
   try {
@@ -42,7 +45,7 @@ Future<void> getLichessServerAnalysis(BuildContext context, WidgetRef ref, GameI
       await storage.saveLichessId(gameId, lichessId);
     }
 
-    final game = await ref.read(gameRepositoryProvider).getGame(gameId);
+    final game = await games.getGame(gameId);
     final analysis = await repository.getAnalysis(lichessId, moveCount: game.steps.length - 1);
     if (analysis != null) {
       localAnalysis.cancel(gameId);
@@ -90,7 +93,7 @@ Future<bool> _ask(
       actions: [
         PlatformDialogAction(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         PlatformDialogAction(onPressed: () => Navigator.of(context).pop(true), child: Text(action)),
       ],

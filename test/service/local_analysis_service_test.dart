@@ -18,6 +18,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/engine/engine.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
+import 'package:lichess_mobile/src/model/ui_events.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
@@ -228,6 +229,48 @@ void main() {
     service.cancelAll();
     await untilDone(container);
     expect(await container.read(storedAnalysesProvider.future), isEmpty);
+  });
+
+  test('a cancelled game can be analysed again at once', () async {
+    final container = await makeTestContainer();
+    await container.read(precomputePreferencesProvider.notifier).toggleCloud();
+    engine.hold = true;
+    final service = container.read(localAnalysisServiceProvider.notifier);
+    service.enqueue([mateGame.id]);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    engine.hold = false;
+    service.cancel(mateGame.id);
+    expect(container.read(localAnalysisServiceProvider).isActive, isFalse);
+    service.analyseNow(mateGame.id);
+    expect(container.read(localAnalysisServiceProvider).total, 1);
+    await untilDone(container);
+    final summaries = await container.read(storedAnalysesProvider.future);
+    expect(summaries.containsKey(mateGame.id), isTrue);
+  });
+
+  test('tells why a game cannot be analysed, without technical details', () async {
+    final container = await makeTestContainer();
+    final messages = <String>[];
+    container.read(uiEventBusProvider).stream.listen((event) {
+      if (event case ShowErrorEvent(:final message)) messages.add(message);
+    });
+    final empty = ChessComGame({
+      ...mateGame.json,
+      'url': 'https://www.chess.com/game/live/1',
+      'pgn': '[Event "Live Chess"]\n[Result "0-1"]\n\n0-1',
+    });
+    final storage = await container.read(chessComStorageProvider.future);
+    await storage.saveGames('hero', const ChessComMonth(2026, 11), [empty], complete: true);
+    container.read(localAnalysisServiceProvider.notifier).enqueue([
+      empty.id,
+      const GameId('missing0'),
+    ]);
+    await untilDone(container);
+    await Future<void>.delayed(Duration.zero);
+    expect(messages, [
+      'Could not analyze the game. It has no moves.',
+      'Could not analyze the game.',
+    ]);
   });
 
   test('analyses the game on screen before the others', () async {

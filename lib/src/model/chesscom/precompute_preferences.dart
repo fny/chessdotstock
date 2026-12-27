@@ -119,9 +119,13 @@ sealed class const PrecomputePrefs._() with _$PrecomputePrefs implements Seriali
 
 String nodeCountLabel(int nodes) => nodes >= 1000000 ? '${nodes ~/ 1000000}M' : '${nodes ~/ 1000}k';
 
+/// A number of seconds without needless decimals: `0.25s`, `1s`.
+String secondsLabel(num milliseconds) =>
+    milliseconds % 1000 == 0 ? '${milliseconds ~/ 1000}s' : '${milliseconds / 1000}s';
+
 String searchLimitLabel(SearchLimit limit) => switch (limit) {
   NodesLimit(:final nodes) => '${nodeCountLabel(nodes)} nodes per position',
   DepthLimit(:final depth) => 'depth $depth',
-  MoveTimeLimit(:final duration) => '${duration.inMilliseconds / 1000}s per position',
+  MoveTimeLimit(:final duration) => '${secondsLabel(duration.inMilliseconds)} per position',
   InfiniteLimit() => 'no limit',
 };

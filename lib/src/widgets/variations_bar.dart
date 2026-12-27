@@ -174,33 +174,40 @@ class const MovesWithVariationsBar({
       onJump: onJump,
     );
 
+    // Moves are written from left to right in every language: `f5?!` must not become `!?f5`.
     if (!useLiquidGlass(context)) {
-      return Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          Expanded(child: movesBuilder(context, hasVariations ? 0.0 : bottomInset)),
-          if (hasVariations)
-            Padding(
-              padding: EdgeInsets.only(bottom: bottomInset),
-              child: variationsBar,
-            ),
-        ],
+      return Directionality(
+        textDirection: .ltr,
+        child: Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            Expanded(child: movesBuilder(context, hasVariations ? 0.0 : bottomInset)),
+            if (hasVariations)
+              Padding(
+                padding: EdgeInsets.only(bottom: bottomInset),
+                child: variationsBar,
+              ),
+          ],
+        ),
       );
     }
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final barHeight = hasVariations
-            ? VariationsBar._glassHeight(variationCount, constraints.maxWidth)
-            : 0.0;
-        return Stack(
-          children: [
-            Positioned.fill(child: movesBuilder(context, bottomInset + barHeight)),
-            if (hasVariations)
-              Positioned(left: 0, right: 0, bottom: bottomInset, child: variationsBar),
-          ],
-        );
-      },
+    return Directionality(
+      textDirection: .ltr,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final barHeight = hasVariations
+              ? VariationsBar._glassHeight(variationCount, constraints.maxWidth)
+              : 0.0;
+          return Stack(
+            children: [
+              Positioned.fill(child: movesBuilder(context, bottomInset + barHeight)),
+              if (hasVariations)
+                Positioned(left: 0, right: 0, bottom: bottomInset, child: variationsBar),
+            ],
+          );
+        },
+      ),
     );
   }
 }

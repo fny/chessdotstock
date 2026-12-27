@@ -4,6 +4,7 @@ import 'package:lichess_mobile/src/model/chesscom/chesscom_game.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_games_controller.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_repository.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/chesscom/app_settings_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/game_tile.dart';
 import 'package:lichess_mobile/src/view/chesscom/local_analysis_status.dart';
@@ -92,7 +93,7 @@ class _GamesScreenState() extends ConsumerState<GamesScreen> {
         actions: [
           SemanticIconButton(
             icon: const Icon(Icons.settings_outlined),
-            semanticsLabel: 'Settings',
+            semanticsLabel: context.l10n.settingsSettings,
             onPressed: () => Navigator.of(context).push(AppSettingsScreen.buildRoute()),
           ),
         ],
@@ -185,7 +186,12 @@ class const _Filters({
             children: [
               for (final timeClass in [null, ...ChessComTimeClass.values])
                 ChoiceChip(
-                  label: Text(timeClass?.label ?? 'All'),
+                  label: Text(switch (timeClass) {
+                    null => 'All',
+                    // Not "Correspondence", which is the name on Lichess.
+                    .daily => timeClass.label,
+                    _ => timeClass.speed.label(context.l10n),
+                  }),
                   showCheckmark: false,
                   selected: timeClass == selected,
                   onSelected: (_) => onSelected(timeClass),

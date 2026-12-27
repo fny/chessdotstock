@@ -5,6 +5,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game_repository_providers.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/chesscom/lichess_server_analysis.dart';
 import 'package:lichess_mobile/src/view/chesscom/precompute_settings_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -52,7 +53,10 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
                         : 'Analyzing position ${progress.done} of ${progress.total}',
                   ),
                 ),
-                TextButton(onPressed: () => service.cancel(gameId), child: const Text('Cancel')),
+                TextButton(
+                  onPressed: () => service.cancel(gameId),
+                  child: Text(context.l10n.cancel),
+                ),
               ],
             ),
             LinearProgressIndicator(value: progress.fraction),
@@ -149,7 +153,7 @@ class const LocalAnalysisQueueBar({super.key}) extends ConsumerWidget {
                   ),
                   TextButton(
                     onPressed: () => ref.read(localAnalysisServiceProvider.notifier).cancelAll(),
-                    child: const Text('Stop'),
+                    child: Text(context.l10n.stop),
                   ),
                 ],
               ),

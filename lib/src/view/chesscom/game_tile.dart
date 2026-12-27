@@ -36,7 +36,7 @@ class const ChessComGameTile({
     final accuracy = side == Side.white ? analysis?.whiteAccuracy : analysis?.blackAccuracy;
 
     final (result, resultLabel, color) = switch (game.winner) {
-      null => ('½', 'Draw', textShade(context, Styles.subtitleOpacity)),
+      null => ('½', context.l10n.draw, textShade(context, Styles.subtitleOpacity)),
       final winner when winner == side => ('▲', 'Won', context.lichessColors.green),
       _ => ('▼', 'Lost', context.lichessColors.red),
     };
@@ -104,7 +104,12 @@ class const ChessComGameTile({
           if (isRunning)
             const SizedBox.square(dimension: 16, child: CircularProgressIndicator.adaptive())
           else if (isWaiting)
-            Icon(Icons.schedule, size: 18, color: textShade(context, 0.4), semanticLabel: 'Waiting')
+            Icon(
+              Icons.schedule,
+              size: 18,
+              color: textShade(context, 0.4),
+              semanticLabel: context.l10n.waiting,
+            )
           else if (accuracy != null)
             Text('$accuracy%', semanticsLabel: 'Accuracy: $accuracy%'),
           Text(

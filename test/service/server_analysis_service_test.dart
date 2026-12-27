@@ -72,6 +72,30 @@ void main() {
       expect(variations, containsAll(['e4', 'd4']));
     });
 
+    test('adds the whole line of a new variation', () {
+      final root = Root(position: Chess.initial);
+
+      ServerAnalysisService.mergeOngoingAnalysis(root, {
+        'children': [
+          {
+            'uci': 'd2d4',
+            'san': 'd4',
+            'children': [
+              {
+                'uci': 'd7d5',
+                'san': 'd5',
+                'children': [
+                  {'uci': 'c2c4', 'san': 'c4', 'children': <Map<String, dynamic>>[]},
+                ],
+              },
+            ],
+          },
+        ],
+      });
+
+      expect(root.mainline.map((node) => node.sanMove.san), ['d4', 'd5', 'c4']);
+    });
+
     test('merges evaluation into existing node', () {
       final root = Root(position: Chess.initial);
       final e4Move = Move.parse('e2e4')!;

@@ -180,7 +180,7 @@ class StockfishNnueService(final Ref _ref) {
                 content: Text(context.l10n.mobileAreYouSureDownloadNnue(nnueDownloadSizeMB)),
                 actions: [
                   PlatformDialogAction(
-                    child: const Text('OK'),
+                    child: Text(context.l10n.mobileOkButton),
                     onPressed: () {
                       Navigator.of(context).pop(true);
                     },

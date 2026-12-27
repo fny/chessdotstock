@@ -319,6 +319,7 @@ class const _TablebaseMoveRow({
             Expanded(
               child: Text(
                 move.san,
+                textDirection: .ltr,
                 style: TextStyle(
                   fontFamily: pieceNotation == PieceNotation.symbol ? 'ChessFont' : null,
                   fontWeight: FontWeight.w500,

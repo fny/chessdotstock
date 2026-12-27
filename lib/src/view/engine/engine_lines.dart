@@ -66,11 +66,15 @@ class _EngineLinesState() extends ConsumerState<EngineLines> {
       content.addAll(padding);
     }
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: content,
+    return Directionality(
+      // Like the moves of the game.
+      textDirection: .ltr,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: content,
+      ),
     );
   }
 }

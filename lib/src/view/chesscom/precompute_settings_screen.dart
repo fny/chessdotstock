@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/chesscom/precompute_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -25,7 +26,7 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
       body: ListView(
         children: [
           ListSection(
-            header: const SettingsSectionTitle('Strength'),
+            header: SettingsSectionTitle(context.l10n.strength),
             children: [
               // Not a [ChoicePicker], which is a card of its own, with its own margin.
               for (final strength in PrecomputeStrength.values)
@@ -83,7 +84,7 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
                       title: const Text('Time per position'),
                       value: prefs.milliseconds.toDouble(),
                       values: kPrecomputeTimeChoices.map((time) => time.toDouble()).toList(),
-                      labelBuilder: (time) => '${time / 1000}s',
+                      labelBuilder: secondsLabel,
                       onChangeEnd: (time) => notifier.setMilliseconds(time.toInt()),
                     ),
                   },

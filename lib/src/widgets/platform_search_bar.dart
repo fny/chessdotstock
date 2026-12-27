@@ -1,4 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -93,7 +94,7 @@ class _PlatformSearchBarState() extends State<PlatformSearchBar> {
                   widget.onChanged?.call('');
                   widget.onClear?.call();
                 },
-                tooltip: 'Clear',
+                tooltip: context.l10n.mobileClearButton,
                 icon: Icon(CupertinoIcons.clear_circled_solid, size: 18, color: iconColor),
               ),
           ],
@@ -120,7 +121,7 @@ class _PlatformSearchBarState() extends State<PlatformSearchBar> {
         if (widget.controller?.text.isNotEmpty == true)
           IconButton(
             onPressed: widget.onClear ?? () => widget.controller?.clear(),
-            tooltip: 'Clear',
+            tooltip: context.l10n.mobileClearButton,
             icon: const Icon(Icons.close),
           ),
       ],

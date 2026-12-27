@@ -319,7 +319,9 @@ class const _FeedbackWidget(final RetroOptions options) extends ConsumerWidget {
             RetroFeedback.findMove => FeedbackTile(
               leading: SideToPlayPiece(side: state.pov),
               title: Text(
-                context.l10n.xWasPlayed(_branchMoveToString(state.currentMistake!.userBranch)),
+                context.l10n.xWasPlayed(
+                  _branchMoveToString(context, state.currentMistake!.userBranch),
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
               subtitle: Text(
@@ -345,7 +347,9 @@ class const _FeedbackWidget(final RetroOptions options) extends ConsumerWidget {
               leading: const Icon(Icons.check, size: 36),
               title: Text(context.l10n.solution),
               subtitle: Text(
-                context.l10n.bestWasX(_branchMoveToString(state.currentMistake!.serverBranch)),
+                context.l10n.bestWasX(
+                  _branchMoveToString(context, state.currentMistake!.serverBranch),
+                ),
               ),
             ),
             RetroFeedback.evalMove => FeedbackTile(
@@ -379,7 +383,10 @@ class const _FeedbackWidget(final RetroOptions options) extends ConsumerWidget {
   }
 }
 
-String _branchMoveToString(ViewBranch branch) {
+String _branchMoveToString(BuildContext context, ViewBranch branch) {
   final nag = moveAnnotationChar(branch.nags ?? []);
-  return '${(branch.position.ply / 2).ceil()}${branch.position.turn == Side.black ? '.' : '...'} ${branch.sanMove.san}$nag';
+  final move =
+      '${(branch.position.ply / 2).ceil()}${branch.position.turn == Side.black ? '.' : '...'} ${branch.sanMove.san}$nag';
+  // Keeps the move from left to right inside a sentence that is not.
+  return Directionality.of(context) == .rtl ? '\u2066$move\u2069' : move;
 }

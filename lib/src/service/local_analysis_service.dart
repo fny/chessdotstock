@@ -5,6 +5,7 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lichess_mobile/src/model/chesscom/chesscom_game_converter.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_storage.dart';
 import 'package:lichess_mobile/src/model/chesscom/lichess_analysis_repository.dart';
 import 'package:lichess_mobile/src/model/chesscom/lila_analysis.dart';
@@ -49,6 +50,12 @@ const _kCloudCooldown = Duration(minutes: 1);
 
 /// How many times a search may end without a result before giving up.
 const _kMaxEmptySearches = 5;
+
+/// Why a game could not be analyzed, for the user.
+class const LocalAnalysisFailure(final String reason) implements Exception {
+  @override
+  String toString() => reason;
+}
 
 /// A provider for [LocalAnalysisService].
 final localAnalysisServiceProvider = NotifierProvider<LocalAnalysisService, LocalAnalysisState>(
@@ -110,12 +117,18 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
   /// Gives up on the game [id].
   void cancel(GameId id) {
     if (!state.contains(id)) return;
-    state = state.copyWith(queue: state.queue.remove(id), total: state.total - 1);
-    if (state.running?.gameId == id) _run?.cancel();
+    final isRunning = state.running?.gameId == id;
+    state = state.copyWith(
+      queue: state.queue.remove(id),
+      total: state.total - 1,
+      // At once, for the game to be accepted again while the engine is still stopping.
+      running: isRunning ? null : state.running,
+    );
+    if (isRunning) _run?.cancel();
   }
 
   void cancelAll() {
-    state = state.copyWith(queue: const IListConst([]), total: 0);
+    state = const LocalAnalysisState();
     _run?.cancel();
   }
 
@@ -135,7 +148,9 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
         } catch (e, st) {
           _logger.warning('Could not analyze the game $id', e, st);
           if (ref.mounted) {
-            ref.read(uiEventBusProvider).emit(ShowErrorEvent('Could not analyze the game: $e'));
+            // The other errors would mean nothing to the user.
+            final reason = e is LocalAnalysisFailure || e is UnsupportedChessComGame ? ' $e' : '';
+            ref.read(uiEventBusProvider).emit(ShowErrorEvent('Could not analyze the game.$reason'));
           }
         }
         if (!ref.mounted) return;
@@ -156,7 +171,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
     final limit = prefs.searchLimit;
 
     final game = await ref.read(gameRepositoryProvider).getGame(id);
-    if (game.steps.length < 2) throw Exception('it has no moves.');
+    if (game.steps.length < 2) throw const LocalAnalysisFailure('It has no moves.');
     if (run.isCancelled) return;
 
     final variant = game.meta.variant;
@@ -297,7 +312,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
   Future<PositionEval?> _search(_Run run, Engine engine, SearchRequest request, Side turn) async {
     var emptySearches = 0;
     while (!run.isCancelled) {
-      if (engine.isDead) throw Exception('the engine stopped.');
+      if (engine.isDead) throw const LocalAnalysisFailure('The engine stopped.');
       if (engine.isSearching.value) {
         state = state.copyWith(running: state.running?.copyWith(isWaitingForEngine: true));
         await run.orCancelled(_untilIdle(engine));
@@ -335,7 +350,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
         }
       }
       if (++emptySearches >= _kMaxEmptySearches) {
-        throw Exception('the engine does not answer.');
+        throw const LocalAnalysisFailure('The engine does not answer.');
       }
       await Future<void>.delayed(_kIdleDelay);
     }

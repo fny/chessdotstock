@@ -49,6 +49,11 @@ class GeneralPreferencesNotifier()
     return save(state.copyWith(masterVolume: volume));
   }
 
+  /// Sets the language of the app, or follows the device if it is null.
+  Future<void> setLocale(Locale? locale) {
+    return save(state.copyWith(locale: locale));
+  }
+
   Future<void> setBackground(BackgroundColor? backgroundColor) {
     return save(
       state.copyWith(backgroundColor: backgroundColor != null ? (backgroundColor, true) : null),
@@ -68,6 +73,9 @@ sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable 
 
     /// Background color theme (boolean value is not used)
     (BackgroundColor, bool)? backgroundColor,
+
+    /// The language of the app, or null for the one of the device.
+    @LocaleConverter() Locale? locale,
   }) = _GeneralPrefs;
 
   static const defaults = GeneralPrefs(
@@ -82,6 +90,18 @@ sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable 
   }
 
   bool get isForcedDarkMode => backgroundColor != null;
+}
+
+/// Stores a [Locale] as its language and country, such as `pt_BR`.
+///
+/// A language that the app does not have is read as null, for it to follow the device.
+class const LocaleConverter() implements JsonConverter<Locale?, String?> {
+  @override
+  Locale? fromJson(String? json) =>
+      AppLocalizations.supportedLocales.where((locale) => locale.toString() == json).firstOrNull;
+
+  @override
+  String? toJson(Locale? locale) => locale?.toString();
 }
 
 /// Describes the background theme of the app.

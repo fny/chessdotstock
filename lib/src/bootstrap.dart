@@ -5,7 +5,6 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/init.dart';
-import 'package:lichess_mobile/src/intl.dart';
 import 'package:lichess_mobile/src/service/app_log_service.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
@@ -34,8 +33,6 @@ Future<void> bootstrapApp(
   // Must complete before the app reads the preferences.
   final isFirstRun = await initializePreferences();
   if (isFirstRun) await onFirstRun?.call();
-
-  setupIntl(widgetsBinding);
 
   // Background initialization tasks (non-blocking for first frame)
   unawaited(preloadPieceImages());

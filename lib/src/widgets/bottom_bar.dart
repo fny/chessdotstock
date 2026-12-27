@@ -88,6 +88,9 @@ class BottomBar extends StatelessWidget {
             ),
           );
 
+    // The previous and next buttons follow the moves, written from left to right in every language.
+    final hasNavigation = children.any((child) => child is BottomBarGroup && child.navigation);
+
     // The bar is at the bottom of the screen: the top padding of a body that extends behind the app
     // bar (status bar and app bar) must not inset it.
     return MediaQuery.removePadding(
@@ -95,9 +98,12 @@ class BottomBar extends StatelessWidget {
       removeTop: true,
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.4,
-        child: isIOS && cupertinoGlass && !glass
-            ? BlurredBarBackground(atBottom: true, child: bar)
-            : bar,
+        child: Directionality(
+          textDirection: hasNavigation ? .ltr : Directionality.of(context),
+          child: isIOS && cupertinoGlass && !glass
+              ? BlurredBarBackground(atBottom: true, child: bar)
+              : bar,
+        ),
       ),
     );
   }

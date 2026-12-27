@@ -5,9 +5,11 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoUiCompatibilityBridge;
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:l10n_esperanto/l10n_esperanto.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
+import 'package:lichess_mobile/src/intl.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
@@ -77,8 +79,10 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
 
   @override
   Widget build(BuildContext context) {
-    final (themeMode, backgroundColor) = ref.watch(
-      generalPreferencesProvider.select((prefs) => (prefs.themeMode, prefs.backgroundColor)),
+    final (themeMode, backgroundColor, locale) = ref.watch(
+      generalPreferencesProvider.select(
+        (prefs) => (prefs.themeMode, prefs.backgroundColor, prefs.locale),
+      ),
     );
     final boardTheme = ref.watch(boardPreferencesProvider.select((prefs) => prefs.boardTheme));
 
@@ -91,11 +95,7 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
         CupertinoLocalizationsEo.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      // The base English of Lichess is British. The text of this app is American, wherever it is.
-      localeListResolutionCallback: (locales, supportedLocales) {
-        final locale = basicLocaleListResolution(locales, supportedLocales);
-        return locale.languageCode == 'en' ? const Locale('en', 'US') : locale;
-      },
+      locale: locale,
       title: 'ChessDotStock',
       debugShowCheckedModeBanner: false,
       theme: makeAppTheme(
@@ -106,6 +106,11 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
       ),
       // The packages still build some of their widgets from Flutter's own Material and Cupertino.
       builder: (context, child) {
+        // Here because it runs again, before the screens, when the language changes.
+        Intl.defaultLocale = intlLocaleFor(
+          Localizations.localeOf(context),
+          View.of(context).platformDispatcher.locales,
+        );
         final iconTheme = IconTheme.of(context);
         // ignore: deprecated_member_use
         return MaterialUiCompatibilityBridge(

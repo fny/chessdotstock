@@ -1,6 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:lichess_mobile/main.dart' as app;
+import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
+import 'package:lichess_mobile/src/view/chesscom/app_settings_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/game_tile.dart';
 import 'package:lichess_mobile/src/view/chesscom/local_analysis_status.dart';
 import 'package:lichess_mobile/src/widgets/acpl_chart.dart';
@@ -191,6 +194,28 @@ void main() {
         await back();
       });
     }
+    await step('languages', () async {
+      await tap(find.text('Language'));
+      await shot('31-languages');
+      await tester.ensureVisible(find.text('Deutsch'));
+      await tap(find.text('Deutsch'));
+      await back();
+      await shot('32-settings-german');
+      final preferences = ProviderScope.containerOf(tester.element(find.byType(AppSettingsScreen)))
+          .read(generalPreferencesProvider.notifier);
+      await back();
+      await tap(find.byType(ChessComGameTile).first);
+      await settle(3000);
+      await shot('33-game-german');
+      await preferences.setLocale(const Locale('ar'));
+      await settle(1500);
+      await shot('34-game-arabic');
+      await back();
+      await shot('35-games-arabic');
+      await preferences.setLocale(null);
+      await settle();
+      await openSettings();
+    });
     await step('change player', () async {
       await tap(find.text('Switch player'));
       await shot('29-recent-players');

@@ -66,6 +66,36 @@ void main() {
       );
     });
 
+    testWidgets('the moves are written from left to right in Arabic too', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: Directionality(
+          textDirection: .rtl,
+          child: AnalysisScreen(
+            options: AnalysisOptions.pgn(
+              id: const StringId('standalone'),
+              orientation: Side.white,
+              pgn: sanMoves,
+              isComputerAnalysisAllowed: false,
+              variant: Variant.standard,
+            ),
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(app);
+      expect(Directionality.of(tester.element(find.textContaining('Qe1#'))), TextDirection.ltr);
+      expect(Directionality.of(tester.element(find.byType(Chessboard))), TextDirection.rtl);
+      expect(
+        tester.getCenter(find.byKey(const ValueKey('goto-previous'))).dx,
+        lessThan(tester.getCenter(find.byKey(const ValueKey('goto-next'))).dx),
+      );
+      final previousIcon = find.descendant(
+        of: find.byKey(const ValueKey('goto-previous')),
+        matching: find.byType(Icon),
+      );
+      expect(Directionality.of(tester.element(previousIcon)), TextDirection.ltr);
+    }, variant: const TargetPlatformVariant({TargetPlatform.iOS, TargetPlatform.android}));
     testWidgets('the bottom bar floats over the tab view on iOS only', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,

@@ -1,6 +1,7 @@
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_preferences.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/chesscom/player_avatar.dart';
 import 'package:lichess_mobile/src/view/chesscom/username_form.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -58,7 +59,7 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
                   child: Align(
                     alignment: .centerRight,
                     child: Text(
-                      'Remove',
+                      context.l10n.studyRemove,
                       style: TextStyle(color: ColorScheme.of(context).onError, fontWeight: .bold),
                     ),
                   ),
@@ -67,7 +68,7 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
               onDismissed: (_) => ref.read(chessComPreferencesProvider.notifier).forget(username),
               child: Semantics(
                 customSemanticsActions: {
-                  const CustomSemanticsAction(label: 'Remove'): () =>
+                  CustomSemanticsAction(label: context.l10n.studyRemove): () =>
                       ref.read(chessComPreferencesProvider.notifier).forget(username),
                 },
                 child: ListTile(

@@ -259,7 +259,7 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
                 onTap: onTap,
                 child: Padding(
                   padding: _cellPadding,
-                  child: Text(move.san, style: moveStyle),
+                  child: Text(move.san, style: moveStyle, textDirection: .ltr),
                 ),
               ),
               ...statsCells(

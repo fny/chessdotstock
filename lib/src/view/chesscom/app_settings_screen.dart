@@ -5,9 +5,11 @@ import 'package:lichess_mobile/src/model/chesscom/stored_analyses.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
+import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/chesscom/board_settings_screen.dart';
+import 'package:lichess_mobile/src/view/chesscom/language_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/precompute_settings_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/switch_player_sheet.dart';
 import 'package:lichess_mobile/src/view/settings/engine_settings_screen.dart';
@@ -83,6 +85,12 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
                 title: Text(context.l10n.mobileTheme),
                 onTap: () => Navigator.of(context).push(ThemeSettingsScreen.buildRoute()),
               ),
+              SettingsListTile(
+                icon: const Icon(Icons.language_outlined),
+                settingsLabel: Text(context.l10n.language),
+                settingsValue: localeName(Localizations.localeOf(context)),
+                onTap: () => Navigator.of(context).push(LanguageScreen.buildRoute()),
+              ),
               ListTile(
                 leading: const Icon(Icons.volume_up_outlined),
                 title: Text(context.l10n.sound),
@@ -114,7 +122,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
             ],
           ),
           ListSection(
-            header: const SettingsSectionTitle('About'),
+            header: SettingsSectionTitle(context.l10n.about),
             hasLeading: true,
             footer: Padding(
               padding: const EdgeInsets.fromLTRB(16.0, 10.0, 16.0, 0.0),
@@ -127,7 +135,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
             children: [
               ListTile(
                 leading: const Icon(Icons.code),
-                title: const Text('Source code'),
+                title: Text(context.l10n.sourceCode),
                 subtitle: version == null ? null : Text('ChessDotStock $version'),
                 onTap: () => launchUrl(
                   // The code of this very version, as the GPL asks: each release has a tag.
@@ -145,7 +153,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
-                title: const Text('Privacy policy'),
+                title: Text(context.l10n.privacyPolicy),
                 onTap: () => launchUrl(
                   Uri.parse('$_kSourceUrl/blob/main/PRIVACY.md'),
                   mode: LaunchMode.externalApplication,

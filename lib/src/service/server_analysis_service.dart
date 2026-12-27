@@ -101,13 +101,14 @@ class ServerAnalysisService() {
       } else {
         final san = n2child['san'] as String;
         final move = Move.parse(uci)!;
-        n1.addChild(
-          Branch(
-            position: n1.position.playUnchecked(move),
-            sanMove: SanMove(san, move),
-            isCollapsed: children.length > 1,
-          ),
+        final branch = Branch(
+          position: n1.position.playUnchecked(move),
+          sanMove: SanMove(san, move),
+          isCollapsed: children.length > 1,
         );
+        n1.addChild(branch);
+        // Lichess leaves the rest of the line to its next events, but there may be no other.
+        mergeOngoingAnalysis(branch, n2child);
       }
     }
   }
