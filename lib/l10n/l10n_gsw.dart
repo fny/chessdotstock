@@ -68,7 +68,7 @@ class AppLocalizationsGsw extends AppLocalizations {
   String get mobileSettingsDrawnShapeColor => 'Farb für zeichneti Forme';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Die Farb wird für Forme, wo mit 2 Finger zeichnet werded, benutzt.  ';
+  String get mobileSettingsDrawnShapeColorHelp => 'Die Farb wird für Forme, wo mit 2 Finger zeichnet werded, benutzt.';
 
   @override
   String get mobileSettingsPickAnImageSwipeToDisplay => 'Wüsche, zum anderi Hindergründ zeige';

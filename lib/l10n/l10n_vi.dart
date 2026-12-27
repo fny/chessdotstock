@@ -765,7 +765,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get variantChess960 => 'Chess960';
 
   @override
-  String get variantChess960Title => 'Vị trí bắt đầu của các quân cờ hàng 1 và  8 được sắp xếp ngẫu nhiên.';
+  String get variantChess960Title => 'Vị trí bắt đầu của các quân cờ hàng 1 và 8 được sắp xếp ngẫu nhiên.';
 
   @override
   String get variantKingOfTheHill => 'Vua lên đồi';

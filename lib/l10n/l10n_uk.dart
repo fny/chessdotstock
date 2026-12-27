@@ -44,7 +44,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileOpeningExplorerNotAvailableOffline => 'Довідник дебютів недоступний в режимі офлайн.';
 
   @override
-  String get mobilePgnCopied => '• \nPGN скопійовано.\n';
+  String get mobilePgnCopied => 'PGN скопійовано.';
 
   @override
   String get mobilePositionLeft => 'Ліворуч';
@@ -104,7 +104,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileShareGameURL => 'Поділитися посиланням на гру';
 
   @override
-  String get mobileShareLocalAnalysisPgn => '• \nПоділитися PGN локального аналізу\n';
+  String get mobileShareLocalAnalysisPgn => 'Поділитися PGN локального аналізу';
 
   @override
   String get mobileSharePositionAsFEN => 'Поділитися FEN';

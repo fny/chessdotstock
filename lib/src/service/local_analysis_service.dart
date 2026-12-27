@@ -472,8 +472,9 @@ sealed class const LocalAnalysisState._() with _$LocalAnalysisState {
 
   bool get isActive => running != null || queue.isNotEmpty;
 
-  /// The rank, among [total], of the game that is being analyzed.
-  int get current => total - queue.length;
+  /// The rank, among [total], of the game that is being analyzed, or of the next one while the
+  /// previous one stops.
+  int get current => total - {...queue, ?running?.gameId}.length + 1;
 
   /// Whether the game [id] is being analyzed, or is going to be.
   bool contains(GameId id) => running?.gameId == id || queue.contains(id);

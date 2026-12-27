@@ -297,6 +297,20 @@ void main() {
     expect(order, [otherGame.id, mateGame.id]);
   });
 
+  test('gives the rank of the game that is analysed, also while another one stops', () {
+    final first = LocalAnalysisProgress(gameId: mateGame.id);
+    final second = LocalAnalysisProgress(gameId: otherGame.id);
+    expect(LocalAnalysisState(queue: [otherGame.id].lock, running: first, total: 2).current, 1);
+    expect(LocalAnalysisState(running: second, total: 2).current, 2);
+    // The running game was cancelled, and the next one has not started yet.
+    expect(LocalAnalysisState(queue: [otherGame.id].lock, total: 1).current, 1);
+    // The running game gives way to another one, and waits again.
+    expect(
+      LocalAnalysisState(queue: [otherGame.id, mateGame.id].lock, running: first, total: 2).current,
+      1,
+    );
+  });
+
   test('updates the analysis screen while it works', () async {
     final container = await makeTestContainer();
     final provider = analysisControllerProvider(

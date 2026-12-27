@@ -289,10 +289,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get move => 'चाल';
 
   @override
-  String get insufficientMaterial => 'मात के लिए  मोहरे  की अपर्याप्तता';
+  String get insufficientMaterial => 'मात के लिए मोहरे की अपर्याप्तता';
 
   @override
-  String get pawnMove => 'प्यादा  की चाल';
+  String get pawnMove => 'प्यादा की चाल';
 
   @override
   String get capture => 'कब्जा';
