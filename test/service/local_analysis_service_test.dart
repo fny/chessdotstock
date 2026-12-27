@@ -3,10 +3,12 @@ import 'dart:io' as io;
 
 import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_repository.dart';
@@ -252,7 +254,9 @@ void main() {
     final container = await makeTestContainer();
     final messages = <String>[];
     container.read(uiEventBusProvider).stream.listen((event) {
-      if (event case ShowErrorEvent(:final message)) messages.add(message);
+      if (event case ShowErrorEvent(:final message)) {
+        messages.add(message(lookupAppLocalizations(const Locale('en'))));
+      }
     });
     final empty = ChessComGame({
       ...mateGame.json,

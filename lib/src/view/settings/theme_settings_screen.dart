@@ -2,6 +2,7 @@ import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
@@ -34,11 +35,11 @@ class const ThemeSettingsScreen({super.key}) extends ConsumerWidget {
   }
 }
 
-String shapeColorL10n(ShapeColor shapeColor) => switch (shapeColor) {
-  ShapeColor.green => 'Green',
-  ShapeColor.red => 'Red',
-  ShapeColor.blue => 'Blue',
-  ShapeColor.yellow => 'Yellow',
+String shapeColorL10n(AppLocalizations l10n, ShapeColor shapeColor) => switch (shapeColor) {
+  ShapeColor.green => l10n.appGreen,
+  ShapeColor.red => l10n.appRed,
+  ShapeColor.blue => l10n.appBlue,
+  ShapeColor.yellow => l10n.appYellow,
 };
 
 class const _Body() extends ConsumerStatefulWidget {
@@ -181,7 +182,7 @@ class _BodyState() extends ConsumerState<_Body> {
                     ),
                     SwitchSettingTile(
                       leading: const Icon(Icons.dark_mode_outlined),
-                      title: const Text('Dim board in dark mode'),
+                      title: Text(context.l10n.appDimBoard),
                       value: boardPrefs.dimInDarkMode,
                       onChanged: (value) {
                         ref.read(boardPreferencesProvider.notifier).toggleDimInDarkMode();
@@ -199,7 +200,7 @@ class _BodyState() extends ConsumerState<_Body> {
                       icon: const Icon(LichessIcons.arrow_full_upperright),
                       settingsLabel: Text(context.l10n.mobileSettingsDrawnShapeColor),
                       explanation: context.l10n.mobileSettingsDrawnShapeColorHelp,
-                      settingsValue: shapeColorL10n(boardPrefs.shapeColor),
+                      settingsValue: shapeColorL10n(context.l10n, boardPrefs.shapeColor),
                       trailing: _ColorCircle(color: boardPrefs.shapeColor.color),
                       onTap: () {
                         showChoicePicker(
@@ -246,7 +247,7 @@ class _BodyState() extends ConsumerState<_Body> {
                           enabled: !isDimmed,
                           leading: const Icon(Icons.brightness_6),
                           subtitle: isDimmed
-                              ? const Text('Not available while "Dim board in dark mode" is on')
+                              ? Text(context.l10n.appDimBoardInfo(context.l10n.appDimBoard))
                               : null,
                           title: Slider.adaptive(
                             min: 0.2,

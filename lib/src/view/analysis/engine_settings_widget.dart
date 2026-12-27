@@ -56,8 +56,8 @@ class const EngineSettingsWidget({
               ),
             if (maxEngineCores > 1)
               SliderSettingsTile(
-                title: const Text('Processor cores'),
-                explanation: 'More cores are faster, and use more battery.',
+                title: Text(context.l10n.appProcessorCores),
+                explanation: context.l10n.appProcessorCoresInfo,
                 value: prefs.numEngineCores.toDouble(),
                 values: List.generate(
                   maxEngineCores,

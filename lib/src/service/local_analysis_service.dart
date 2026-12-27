@@ -2,9 +2,10 @@ import 'dart:async';
 
 import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game_converter.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_storage.dart';
 import 'package:lichess_mobile/src/model/chesscom/lichess_analysis_repository.dart';
@@ -52,9 +53,12 @@ const _kCloudCooldown = Duration(minutes: 1);
 const _kMaxEmptySearches = 5;
 
 /// Why a game could not be analyzed, for the user.
-class const LocalAnalysisFailure(final String reason) implements Exception {
+class const LocalAnalysisFailure(
+  /// Why, for the user.
+  final String Function(AppLocalizations l10n) reason,
+) implements Exception {
   @override
-  String toString() => reason;
+  String toString() => reason(lookupAppLocalizations(const Locale('en')));
 }
 
 /// A provider for [LocalAnalysisService].
@@ -149,8 +153,18 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
           _logger.warning('Could not analyze the game $id', e, st);
           if (ref.mounted) {
             // The other errors would mean nothing to the user.
-            final reason = e is LocalAnalysisFailure || e is UnsupportedChessComGame ? ' $e' : '';
-            ref.read(uiEventBusProvider).emit(ShowErrorEvent('Could not analyze the game.$reason'));
+            final reason = switch (e) {
+              LocalAnalysisFailure(:final reason) => reason,
+              UnsupportedChessComGame(:final reason) => reason,
+              _ => null,
+            };
+            ref
+                .read(uiEventBusProvider)
+                .emit(
+                  ShowErrorEvent(
+                    (l10n) => [l10n.appGameNotAnalyzed, ?reason?.call(l10n)].join(' '),
+                  ),
+                );
           }
         }
         if (!ref.mounted) return;
@@ -171,7 +185,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
     final limit = prefs.searchLimit;
 
     final game = await ref.read(gameRepositoryProvider).getGame(id);
-    if (game.steps.length < 2) throw const LocalAnalysisFailure('It has no moves.');
+    if (game.steps.length < 2) throw LocalAnalysisFailure((l10n) => l10n.appReasonNoMoves);
     if (run.isCancelled) return;
 
     final variant = game.meta.variant;
@@ -179,11 +193,11 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
     final moves = game.steps.map((step) => step.sanMove).nonNulls.toList();
 
     final partial = _partialEvals.remove(id);
-    final evals = partial != null && partial.limit == prefs.limitLabel
+    final evals = partial != null && partial.limit == prefs.limitDescription
         ? partial.evals
         : [for (final position in positions) _evalOfFinishedGame(position)];
     if (evals.every((eval) => eval == null)) {
-      _logger.info('Analyzing $id: ${moves.length} moves, ${prefs.limitLabel}');
+      _logger.info('Analyzing $id: ${moves.length} moves, ${prefs.limitDescription}');
     }
 
     final server = ref.read(serverAnalysisServiceProvider)..beginLocalAnalysis(id);
@@ -252,7 +266,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
       }
     } finally {
       if (evals.contains(null)) {
-        _partialEvals[id] = (limit: prefs.limitLabel, evals: evals);
+        _partialEvals[id] = (limit: prefs.limitDescription, evals: evals);
       }
     }
     if (run.isCancelled && evals.contains(null)) return;
@@ -264,7 +278,9 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
         .add(
           id,
           StoredAnalysis(
-            engine: engineName != null ? '$engineName, ${prefs.limitLabel}' : 'Lichess cloud',
+            engine: engineName != null
+                ? '$engineName, ${prefs.limitDescription}'
+                : kLichessCloudEngine,
             moves: json.moves,
             white: json.players[Side.white]!,
             black: json.players[Side.black]!,
@@ -312,7 +328,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
   Future<PositionEval?> _search(_Run run, Engine engine, SearchRequest request, Side turn) async {
     var emptySearches = 0;
     while (!run.isCancelled) {
-      if (engine.isDead) throw const LocalAnalysisFailure('The engine stopped.');
+      if (engine.isDead) throw LocalAnalysisFailure((l10n) => l10n.appReasonEngine);
       if (engine.isSearching.value) {
         state = state.copyWith(running: state.running?.copyWith(isWaitingForEngine: true));
         await run.orCancelled(_untilIdle(engine));
@@ -350,7 +366,7 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
         }
       }
       if (++emptySearches >= _kMaxEmptySearches) {
-        throw const LocalAnalysisFailure('The engine does not answer.');
+        throw LocalAnalysisFailure((l10n) => l10n.appReasonEngine);
       }
       await Future<void>.delayed(_kIdleDelay);
     }

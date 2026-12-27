@@ -9,24 +9,24 @@ class AppLocalizationsBg extends AppLocalizations {
   AppLocalizationsBg([String locale = 'bg']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'AMOLED черно';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
+    return 'Наистина ли искате да изтеглите файла NNUE ($param)?';
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'Място на дъската в хоризонтален режим';
 
   @override
   String get mobileBoardSettings => 'Настройки на дъската';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'Шахматен енджин';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'Избор на собствен фон';
 
   @override
   String get mobileClearButton => 'Изчисти';
@@ -35,7 +35,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileCustomizeButton => 'Настройки';
 
   @override
-  String get mobileNextMistake => 'Next mistake';
+  String get mobileNextMistake => 'Следваща грешка';
 
   @override
   String get mobileOkButton => 'ОК';
@@ -44,7 +44,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileOpeningExplorerNotAvailableOffline => 'Дебютният справочник не е достъпен офлайн.';
 
   @override
-  String get mobilePgnCopied => 'PGN copied.';
+  String get mobilePgnCopied => 'PGN е копиран.';
 
   @override
   String get mobilePositionLeft => 'Вляво';
@@ -65,10 +65,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileSettingsCustomBackgroundPresets => 'Настройки';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'Цвят на начертаните фигури';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
+  String get mobileSettingsDrawnShapeColorHelp => 'Този цвят се използва за фигурите, начертани на ръка с два пръста.';
 
   @override
   String get mobileSettingsPickAnImageSwipeToDisplay => 'Плъзнете за преглед на други фонове';
@@ -95,7 +95,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileSettingsTouchFeedbackSubtitle => 'Когато е активирано, устройството ще вибрира за кратко при местене или вземане на фигура.';
 
   @override
-  String get mobileShare => 'Share';
+  String get mobileShare => 'Споделяне';
 
   @override
   String get mobileShareGamePGN => 'Сподели PGN';
@@ -104,7 +104,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileShareGameURL => 'Сподели URL';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'Споделяне на PGN от локалния анализ';
 
   @override
   String get mobileSharePositionAsFEN => 'Сподели FEN';
@@ -113,13 +113,13 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileShowComments => 'Покажи коментарите';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'Показване на вариантите на енджина';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'Показване на лентата за оценка';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'Малка дъска';
 
   @override
   String get mobileSomethingWentWrong => 'Възникна грешка.';
@@ -128,7 +128,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get mobileStopShowingThreat => 'Скрий заплахата';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTablebaseOffline => 'Базата с ендшпили не е достъпна офлайн.';
 
   @override
   String get mobileTheme => 'Тема';
@@ -156,9 +156,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get preferencesPgnLetter => 'Буква (K, Q, R, B, N)';
-
-  @override
-  String get preferencesGameBehavior => 'Настройки на играта';
 
   @override
   String get preferencesHowDoYouMovePieces => 'Как да премествате фигури?';
@@ -358,7 +355,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get flipBoard => 'Завърти дъската';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'Настройки на енджина';
 
   @override
   String get threefoldRepetition => 'Тройно повторение';
@@ -382,10 +379,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get cancel => 'Отказ';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get whiteRanOutOfTime => 'Времето на белите изтече';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get blackRanOutOfTime => 'Времето на черните изтече';
 
   @override
   String get accept => 'Приеми';
@@ -424,7 +421,7 @@ class AppLocalizationsBg extends AppLocalizations {
   String get advancedSettings => 'Разширени настройки';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'Спиране';
 
   @override
   String get movesPlayed => 'Изиграни ходове';
@@ -639,7 +636,7 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'Премахване';
 
   @override
   String get studyPgnTags => 'PGN тагове';
@@ -833,4 +830,369 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Стандартен шах от зададена позиция';
+
+  @override
+  String get inaccuracy => 'Неточност';
+
+  @override
+  String get mistake => 'Грешка';
+
+  @override
+  String get blunder => 'Груба грешка';
+
+  @override
+  String get victory => 'Победа';
+
+  @override
+  String get defeat => 'Загуба';
+
+  @override
+  String get appTitle => 'Анализирайте партии от Chess.com със Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Работи на вашето устройство';
+
+  @override
+  String get appUsername => 'Потребителско име в Chess.com';
+
+  @override
+  String get appLoadGames => 'Зареждане на партиите';
+
+  @override
+  String get appUsernameRules => 'Потребителското име съдържа само букви, цифри, - и _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'В Chess.com няма играч с име „$param“.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Смяна на играча';
+
+  @override
+  String get appAnotherUsername => 'Друго потребителско име в Chess.com';
+
+  @override
+  String get appAddPlayer => 'Добавяне на играч';
+
+  @override
+  String get appGamesNotLoaded => 'Партиите от Chess.com не можаха да се заредят. Проверете връзката си.';
+
+  @override
+  String get appAll => 'Всички';
+
+  @override
+  String get appDaily => 'Дневни';
+
+  @override
+  String get appOffline => 'Chess.com е недостъпен: това са партиите, които вече са на устройството.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Последно обновяване от Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Това са всички партии.';
+
+  @override
+  String get appNoRecentGames => 'Няма скорошни партии.';
+
+  @override
+  String get appNoOtherRecentGames => 'Няма други скорошни партии.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'По-старите партии не можаха да се заредят.';
+
+  @override
+  String get appLookFurtherBack => 'Търсене по-назад';
+
+  @override
+  String get appNotSupported => 'Не се поддържа';
+
+  @override
+  String get appAnalyzeGame => 'Анализиране на тази партия';
+
+  @override
+  String get appCancelAnalysis => 'Отказ от анализа';
+
+  @override
+  String get appOpenOnChessCom => 'Отваряне в Chess.com';
+
+  @override
+  String get appPausedForBoard => 'На пауза, докато дъската използва енджина';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Анализ на позиция $current от $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Анализ на партия $current от $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Облак на Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Тази партия чака реда си.';
+
+  @override
+  String get appAnalyzeNow => 'Анализиране сега';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Анализ от $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Нов анализ: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Промяна на нивото';
+
+  @override
+  String get appGetLichessAnalysis => 'Вземане на анализа от Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Ниво на анализ';
+
+  @override
+  String get appLevelQuick => 'Бързо';
+
+  @override
+  String get appLevelQuickInfo => 'Намира очевидните грешки';
+
+  @override
+  String get appLevelStandardInfo => 'Добър баланс';
+
+  @override
+  String get appLevelStrong => 'Силно';
+
+  @override
+  String get appLevelStrongInfo => 'Подобно на анализ от Lichess';
+
+  @override
+  String get appLevelDeep => 'Дълбоко';
+
+  @override
+  String get appLevelDeepInfo => 'За сложни позиции';
+
+  @override
+  String get appLevelMaximum => 'Максимално';
+
+  @override
+  String get appLevelMaximumInfo => 'Бавно и натоварва батерията';
+
+  @override
+  String get appLevelCustomInfo => 'Задайте собствен лимит';
+
+  @override
+  String get appCustomLimit => 'Собствен лимит';
+
+  @override
+  String get appNodes => 'Възли';
+
+  @override
+  String appNodesX(String param) {
+    return 'Възли: $param';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Възли на позиция';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'Възли на позиция: $param';
+  }
+
+  @override
+  String get appDepth => 'Дълбочина';
+
+  @override
+  String get appTimePerPosition => 'Време за позиция';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param на позиция';
+  }
+
+  @override
+  String get appComputing => 'Изчисления';
+
+  @override
+  String get appProcessorCores => 'Ядра на процесора';
+
+  @override
+  String get appProcessorCoresInfo => 'Повече ядра са по-бързи и изразходват повече батерия.';
+
+  @override
+  String get appProcessorCoresShared => 'Използват се и от дъската за анализ.';
+
+  @override
+  String get appUseLichessCloud => 'Използване на облака на Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Взема задълбочени оценки на известни дебюти от lichess.org, вместо да ги изчислява. Позициите се изпращат до Lichess без вашето име.';
+
+  @override
+  String get appImportQuestion => 'Да се импортира ли тази партия в Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess може да анализира партията на сървърите си, но му трябва нейно копие. Всеки с адреса на копието ще може да го види и то не може да бъде изтрито.';
+
+  @override
+  String get appImport => 'Импортиране';
+
+  @override
+  String get appLichessAnalysisReceived => 'Това вече е анализът от Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Още не е анализирана';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Отворете партията в Lichess, влезте в профила си и докоснете „$param“. Когато е готово, върнете се и вземете анализа отново.';
+  }
+
+  @override
+  String get appOpenLichess => 'Отваряне на Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Твърде много заявки към Lichess. Опитайте отново след минута.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess отхвърли заявката ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Няма връзка с Lichess.';
+
+  @override
+  String get appAnalysis => 'Анализ';
+
+  @override
+  String get appBoardEngine => 'Енджин на дъската за анализ';
+
+  @override
+  String get appAppearance => 'Външен вид';
+
+  @override
+  String get appData => 'Данни';
+
+  @override
+  String get appDeleteAnalyses => 'Изтриване на анализите';
+
+  @override
+  String get appDeleteAllAnalyses => 'Изтриване на всички анализи';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Анализирани партии: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock е свободен софтуер (GPL-3.0), създаден от кода на Lichess Mobile и със Stockfish. Не е свързан с Lichess или Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Оригинален код на Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Лицензи';
+
+  @override
+  String get appMovingPieces => 'Местене на фигурите';
+
+  @override
+  String get appSameAsDevice => 'Като на устройството';
+
+  @override
+  String get appMasterGames => 'Партии на майстори';
+
+  @override
+  String get appExplorerError => 'Данните за дебютите не можаха да се заредят.';
+
+  @override
+  String get appNotInTablebase => 'Позицията не е в базата с ендшпили.';
+
+  @override
+  String get appTablebaseError => 'Данните от базата с ендшпили не можаха да се заредят.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Победа или реми по правилото за 50 хода';
+
+  @override
+  String get appLossOr50MoveDraw => 'Загуба или реми по правилото за 50 хода';
+
+  @override
+  String get appDownloadingNnue => 'Изтегляне на файла NNUE';
+
+  @override
+  String get appDownloadNnue => 'Изтегляне на файл NNUE';
+
+  @override
+  String get appDeleteNnue => 'Изтриване на неизползваемите файлове NNUE';
+
+  @override
+  String get appDeleteNnueInfo => 'Някои файлове NNUE на това устройство не могат да се използват от енджина. Изтриването им освобождава място и ви позволява да ги изтеглите отново.';
+
+  @override
+  String get appEngineEvaluation => 'Оценка на енджина';
+
+  @override
+  String get appEngineStopped => 'Шахматният енджин спря да отговаря. Рестартирайте приложението, за да го използвате отново.';
+
+  @override
+  String get appGreen => 'Зелено';
+
+  @override
+  String get appRed => 'Червено';
+
+  @override
+  String get appBlue => 'Синьо';
+
+  @override
+  String get appYellow => 'Жълто';
+
+  @override
+  String get appDimBoard => 'Затъмняване на дъската в тъмен режим';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Недостъпно, докато е включено „$param“';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Партията не можа да се анализира.';
+
+  @override
+  String get appReasonNoMoves => 'В нея няма ходове.';
+
+  @override
+  String get appReasonVariant => 'Този вариант на шаха не се поддържа.';
+
+  @override
+  String get appReasonUnreadable => 'Тази партия не можа да се прочете.';
+
+  @override
+  String get appReasonEngine => 'Енджинът спря.';
+
+  @override
+  String get appMateUnavoidable => 'Матът вече е неизбежен';
+
+  @override
+  String get appLostMate => 'Пропуснат форсиран мат';
+
+  @override
+  String get appLevelStandard => 'Стандартно';
+
+  @override
+  String get appLevelCustom => 'По избор';
+
+  @override
+  String get appTime => 'Време';
 }

@@ -158,9 +158,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get preferencesPgnLetter => 'Kirjaimet (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Pelillisiä lisäasetuksia';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Kuinka siirrät nappuloita?';
 
   @override
@@ -833,4 +830,369 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Normaalia shakkia itse määriteltävän aseman pohjalta';
+
+  @override
+  String get inaccuracy => 'Epätarkkuus';
+
+  @override
+  String get mistake => 'Virhe';
+
+  @override
+  String get blunder => 'Vakava virhe';
+
+  @override
+  String get victory => 'Voitto';
+
+  @override
+  String get defeat => 'Tappio';
+
+  @override
+  String get appTitle => 'Analysoi Chess.com-pelejä Stockfishilla';
+
+  @override
+  String get appRunsOnDevice => 'Toimii laitteellasi';
+
+  @override
+  String get appUsername => 'Chess.com-käyttäjänimi';
+
+  @override
+  String get appLoadGames => 'Lataa pelit';
+
+  @override
+  String get appUsernameRules => 'Käyttäjänimessä on vain kirjaimia, numeroita, - ja _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com-sivustolla ei ole pelaajaa nimeltä ”$param”.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Vaihda pelaajaa';
+
+  @override
+  String get appAnotherUsername => 'Toinen Chess.com-käyttäjänimi';
+
+  @override
+  String get appAddPlayer => 'Lisää pelaaja';
+
+  @override
+  String get appGamesNotLoaded => 'Pelejä ei voitu ladata Chess.com-sivustolta. Tarkista yhteytesi.';
+
+  @override
+  String get appAll => 'Kaikki';
+
+  @override
+  String get appDaily => 'Päivittäiset';
+
+  @override
+  String get appOffline => 'Chess.com ei ole tavoitettavissa: nämä pelit ovat jo tällä laitteella.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com päivitti viimeksi: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Tässä ovat kaikki pelit.';
+
+  @override
+  String get appNoRecentGames => 'Ei viimeaikaisia pelejä.';
+
+  @override
+  String get appNoOtherRecentGames => 'Ei muita viimeaikaisia pelejä.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Vanhempia pelejä ei voitu ladata.';
+
+  @override
+  String get appLookFurtherBack => 'Etsi kauempaa';
+
+  @override
+  String get appNotSupported => 'Ei tuettu';
+
+  @override
+  String get appAnalyzeGame => 'Analysoi tämä peli';
+
+  @override
+  String get appCancelAnalysis => 'Peruuta analyysi';
+
+  @override
+  String get appOpenOnChessCom => 'Avaa Chess.com-sivustolla';
+
+  @override
+  String get appPausedForBoard => 'Keskeytetty, kun lauta käyttää moottoria';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Analysoidaan asemaa $current/$total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Analysoidaan peliä $current/$total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess-pilvi';
+
+  @override
+  String get appWaitingForTurn => 'Tämä peli odottaa vuoroaan.';
+
+  @override
+  String get appAnalyzeNow => 'Analysoi nyt';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analyysi: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analysoi uudelleen: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Vaihda tasoa';
+
+  @override
+  String get appGetLichessAnalysis => 'Hae analyysi Lichess-palvelusta';
+
+  @override
+  String get appAnalysisLevel => 'Analyysin taso';
+
+  @override
+  String get appLevelQuick => 'Nopea';
+
+  @override
+  String get appLevelQuickInfo => 'Löytää ilmeiset virheet';
+
+  @override
+  String get appLevelStandardInfo => 'Hyvä tasapaino';
+
+  @override
+  String get appLevelStrong => 'Vahva';
+
+  @override
+  String get appLevelStrongInfo => 'Samankaltainen kuin Lichess-analyysi';
+
+  @override
+  String get appLevelDeep => 'Syvä';
+
+  @override
+  String get appLevelDeepInfo => 'Monimutkaisiin asemiin';
+
+  @override
+  String get appLevelMaximum => 'Suurin';
+
+  @override
+  String get appLevelMaximumInfo => 'Hidas ja kuluttaa paljon akkua';
+
+  @override
+  String get appLevelCustomInfo => 'Aseta oma raja';
+
+  @override
+  String get appCustomLimit => 'Oma raja';
+
+  @override
+  String get appNodes => 'Solmut';
+
+  @override
+  String appNodesX(String param) {
+    return '$param solmua';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Solmuja asemaa kohden';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param solmua asemaa kohden';
+  }
+
+  @override
+  String get appDepth => 'Syvyys';
+
+  @override
+  String get appTimePerPosition => 'Aika asemaa kohden';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param asemaa kohden';
+  }
+
+  @override
+  String get appComputing => 'Laskenta';
+
+  @override
+  String get appProcessorCores => 'Suorittimen ytimet';
+
+  @override
+  String get appProcessorCoresInfo => 'Useampi ydin on nopeampi ja kuluttaa enemmän akkua.';
+
+  @override
+  String get appProcessorCoresShared => 'Myös analyysilauta käyttää näitä.';
+
+  @override
+  String get appUseLichessCloud => 'Käytä Lichess-pilveä';
+
+  @override
+  String get appUseLichessCloudInfo => 'Hakee tunnettujen avausten syvät arviot lichess.org-sivustolta laskemisen sijaan. Asemat lähetetään Lichess-palveluun ilman nimeäsi.';
+
+  @override
+  String get appImportQuestion => 'Tuodaanko tämä peli Lichess-palveluun?';
+
+  @override
+  String get appImportInfo => 'Lichess voi analysoida pelin palvelimillaan, mutta se tarvitsee pelistä kopion. Kaikki, joilla on kopion osoite, voivat nähdä sen, eikä sitä voi poistaa.';
+
+  @override
+  String get appImport => 'Tuo';
+
+  @override
+  String get appLichessAnalysisReceived => 'Tämä on nyt Lichess-palvelun analyysi.';
+
+  @override
+  String get appNotAnalyzedYet => 'Ei vielä analysoitu';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Avaa peli Lichess-palvelussa, kirjaudu sisään ja napauta ”$param”. Kun analyysi on valmis, palaa tänne ja hae se uudelleen.';
+  }
+
+  @override
+  String get appOpenLichess => 'Avaa Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Liikaa pyyntöjä Lichess-palveluun. Yritä uudelleen minuutin kuluttua.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess hylkäsi pyynnön ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess ei ole tavoitettavissa.';
+
+  @override
+  String get appAnalysis => 'Analyysi';
+
+  @override
+  String get appBoardEngine => 'Analyysilaudan moottori';
+
+  @override
+  String get appAppearance => 'Ulkoasu';
+
+  @override
+  String get appData => 'Tiedot';
+
+  @override
+  String get appDeleteAnalyses => 'Poista analyysit';
+
+  @override
+  String get appDeleteAllAnalyses => 'Poista kaikki analyysit';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Analysoituja pelejä: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock on vapaa ohjelmisto (GPL-3.0), joka on tehty Lichess Mobile -sovelluksen koodista ja käyttää Stockfish-moottoria. Se ei ole sidoksissa Lichess- tai Chess.com-palveluun.';
+
+  @override
+  String get appOriginalCode => 'Alkuperäinen Lichess Mobile -koodi';
+
+  @override
+  String get appLicenses => 'Lisenssit';
+
+  @override
+  String get appMovingPieces => 'Nappuloiden siirtäminen';
+
+  @override
+  String get appSameAsDevice => 'Sama kuin laitteessa';
+
+  @override
+  String get appMasterGames => 'Mestarien pelit';
+
+  @override
+  String get appExplorerError => 'Avaustietoja ei voitu ladata.';
+
+  @override
+  String get appNotInTablebase => 'Asemaa ei ole loppupelitietokannassa.';
+
+  @override
+  String get appTablebaseError => 'Loppupelitietokannan tietoja ei voitu ladata.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Voitto tai tasapeli 50 siirron säännöllä';
+
+  @override
+  String get appLossOr50MoveDraw => 'Tappio tai tasapeli 50 siirron säännöllä';
+
+  @override
+  String get appDownloadingNnue => 'Ladataan NNUE-tiedostoa';
+
+  @override
+  String get appDownloadNnue => 'Lataa NNUE-tiedosto';
+
+  @override
+  String get appDeleteNnue => 'Poista käyttökelvottomat NNUE-tiedostot';
+
+  @override
+  String get appDeleteNnueInfo => 'Moottori ei voi käyttää joitakin tämän laitteen NNUE-tiedostoja. Niiden poistaminen vapauttaa tilaa, ja voit ladata ne uudelleen.';
+
+  @override
+  String get appEngineEvaluation => 'Moottorin arvio';
+
+  @override
+  String get appEngineStopped => 'Shakkimoottori lakkasi vastaamasta. Käynnistä sovellus uudelleen, jotta voit taas käyttää sitä.';
+
+  @override
+  String get appGreen => 'Vihreä';
+
+  @override
+  String get appRed => 'Punainen';
+
+  @override
+  String get appBlue => 'Sininen';
+
+  @override
+  String get appYellow => 'Keltainen';
+
+  @override
+  String get appDimBoard => 'Himmennä lauta tummassa tilassa';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Ei käytettävissä, kun ”$param” on päällä';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Peliä ei voitu analysoida.';
+
+  @override
+  String get appReasonNoMoves => 'Siinä ei ole siirtoja.';
+
+  @override
+  String get appReasonVariant => 'Tätä shakkimuunnelmaa ei tueta.';
+
+  @override
+  String get appReasonUnreadable => 'Tätä peliä ei voitu lukea.';
+
+  @override
+  String get appReasonEngine => 'Moottori pysähtyi.';
+
+  @override
+  String get appMateUnavoidable => 'Matti on nyt väistämätön';
+
+  @override
+  String get appLostMate => 'Pakotettu mattisarja menetettiin';
+
+  @override
+  String get appLevelStandard => 'Normaali';
+
+  @override
+  String get appLevelCustom => 'Mukautettu';
+
+  @override
+  String get appTime => 'Aika';
 }

@@ -158,9 +158,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get preferencesPgnLetter => 'Bogstaver (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Spiladfærd';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Hvordan flytter du brikker?';
 
   @override
@@ -833,4 +830,369 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Standard skak fra en brugerdefineret position';
+
+  @override
+  String get inaccuracy => 'Unøjagtighed';
+
+  @override
+  String get mistake => 'Fejl';
+
+  @override
+  String get blunder => 'Brøler';
+
+  @override
+  String get victory => 'Sejr';
+
+  @override
+  String get defeat => 'Nederlag';
+
+  @override
+  String get appTitle => 'Analysér Chess.com-partier med Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Kører på din enhed';
+
+  @override
+  String get appUsername => 'Brugernavn på Chess.com';
+
+  @override
+  String get appLoadGames => 'Indlæs partier';
+
+  @override
+  String get appUsernameRules => 'Et brugernavn har kun bogstaver, cifre, - og _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Der er ingen spiller med navnet “$param” på Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Skift spiller';
+
+  @override
+  String get appAnotherUsername => 'Andet brugernavn på Chess.com';
+
+  @override
+  String get appAddPlayer => 'Tilføj spiller';
+
+  @override
+  String get appGamesNotLoaded => 'Partierne kunne ikke indlæses fra Chess.com. Tjek din forbindelse.';
+
+  @override
+  String get appAll => 'Alle';
+
+  @override
+  String get appDaily => 'Daglige';
+
+  @override
+  String get appOffline => 'Chess.com kan ikke nås: Dette er de partier, der allerede er på enheden.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Senest opdateret af Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Det er alle partierne.';
+
+  @override
+  String get appNoRecentGames => 'Ingen nylige partier.';
+
+  @override
+  String get appNoOtherRecentGames => 'Ingen andre nylige partier.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Ældre partier kunne ikke indlæses.';
+
+  @override
+  String get appLookFurtherBack => 'Søg længere tilbage';
+
+  @override
+  String get appNotSupported => 'Ikke understøttet';
+
+  @override
+  String get appAnalyzeGame => 'Analysér dette parti';
+
+  @override
+  String get appCancelAnalysis => 'Annullér analysen';
+
+  @override
+  String get appOpenOnChessCom => 'Åbn på Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Sat på pause, mens brættet bruger skakmotoren';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Analyserer stilling $current af $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Analyserer parti $current af $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess-skyen';
+
+  @override
+  String get appWaitingForTurn => 'Dette parti venter på sin tur.';
+
+  @override
+  String get appAnalyzeNow => 'Analysér det nu';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analyse af $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analysér igen: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Skift niveau';
+
+  @override
+  String get appGetLichessAnalysis => 'Hent analysen fra Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Analyseniveau';
+
+  @override
+  String get appLevelQuick => 'Hurtig';
+
+  @override
+  String get appLevelQuickInfo => 'Finder de åbenlyse fejl';
+
+  @override
+  String get appLevelStandardInfo => 'En god balance';
+
+  @override
+  String get appLevelStrong => 'Stærk';
+
+  @override
+  String get appLevelStrongInfo => 'Svarer til en analyse fra Lichess';
+
+  @override
+  String get appLevelDeep => 'Dyb';
+
+  @override
+  String get appLevelDeepInfo => 'Til komplekse stillinger';
+
+  @override
+  String get appLevelMaximum => 'Maksimal';
+
+  @override
+  String get appLevelMaximumInfo => 'Langsom og hård ved batteriet';
+
+  @override
+  String get appLevelCustomInfo => 'Sæt din egen grænse';
+
+  @override
+  String get appCustomLimit => 'Egen grænse';
+
+  @override
+  String get appNodes => 'Noder';
+
+  @override
+  String appNodesX(String param) {
+    return '$param noder';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Noder pr. stilling';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param noder pr. stilling';
+  }
+
+  @override
+  String get appDepth => 'Dybde';
+
+  @override
+  String get appTimePerPosition => 'Tid pr. stilling';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param pr. stilling';
+  }
+
+  @override
+  String get appComputing => 'Beregning';
+
+  @override
+  String get appProcessorCores => 'Processorkerner';
+
+  @override
+  String get appProcessorCoresInfo => 'Flere kerner er hurtigere og bruger mere batteri.';
+
+  @override
+  String get appProcessorCoresShared => 'Bruges også af analysebrættet.';
+
+  @override
+  String get appUseLichessCloud => 'Brug Lichess-skyen';
+
+  @override
+  String get appUseLichessCloudInfo => 'Henter dybe vurderinger af kendte åbninger fra lichess.org i stedet for at beregne dem. Stillingerne sendes til Lichess uden dit navn.';
+
+  @override
+  String get appImportQuestion => 'Importér dette parti til Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess kan analysere partiet på sine servere, men har brug for en kopi af det. Alle med kopiens adresse kan se den, og den kan ikke slettes.';
+
+  @override
+  String get appImport => 'Importér';
+
+  @override
+  String get appLichessAnalysisReceived => 'Dette er nu analysen fra Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Endnu ikke analyseret';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Åbn partiet på Lichess, log ind, og tryk på “$param”. Når analysen er færdig, så kom tilbage og hent den igen.';
+  }
+
+  @override
+  String get appOpenLichess => 'Åbn Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'For mange forespørgsler til Lichess. Prøv igen om et minut.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess afviste forespørgslen ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess kunne ikke nås.';
+
+  @override
+  String get appAnalysis => 'Analyse';
+
+  @override
+  String get appBoardEngine => 'Analysebrættets skakmotor';
+
+  @override
+  String get appAppearance => 'Udseende';
+
+  @override
+  String get appData => 'Data';
+
+  @override
+  String get appDeleteAnalyses => 'Slet analyserne';
+
+  @override
+  String get appDeleteAllAnalyses => 'Slet alle analyserne';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Analyserede partier: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock er fri software (GPL-3.0), lavet ud fra koden til Lichess Mobile og med Stockfish. Den er ikke tilknyttet Lichess eller Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Oprindelig kode til Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Licenser';
+
+  @override
+  String get appMovingPieces => 'Flytning af brikker';
+
+  @override
+  String get appSameAsDevice => 'Samme som enheden';
+
+  @override
+  String get appMasterGames => 'Mesterpartier';
+
+  @override
+  String get appExplorerError => 'Data fra åbningsudforskeren kunne ikke indlæses.';
+
+  @override
+  String get appNotInTablebase => 'Stillingen er ikke i slutspilsdatabasen.';
+
+  @override
+  String get appTablebaseError => 'Data fra slutspilsdatabasen kunne ikke indlæses.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Gevinst eller remis efter 50-træks-reglen';
+
+  @override
+  String get appLossOr50MoveDraw => 'Tab eller remis efter 50-træks-reglen';
+
+  @override
+  String get appDownloadingNnue => 'Downloader NNUE-fil';
+
+  @override
+  String get appDownloadNnue => 'Download NNUE-fil';
+
+  @override
+  String get appDeleteNnue => 'Slet ubrugelige NNUE-filer';
+
+  @override
+  String get appDeleteNnueInfo => 'Nogle NNUE-filer på denne enhed kan ikke bruges af skakmotoren. Hvis du sletter dem, frigøres der plads, og du kan downloade dem igen.';
+
+  @override
+  String get appEngineEvaluation => 'Skakmotorens vurdering';
+
+  @override
+  String get appEngineStopped => 'Skakmotoren svarer ikke længere. Genstart appen for at bruge den igen.';
+
+  @override
+  String get appGreen => 'Grøn';
+
+  @override
+  String get appRed => 'Rød';
+
+  @override
+  String get appBlue => 'Blå';
+
+  @override
+  String get appYellow => 'Gul';
+
+  @override
+  String get appDimBoard => 'Dæmp brættet i mørk tilstand';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Ikke tilgængelig, mens “$param” er slået til';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Partiet kunne ikke analyseres.';
+
+  @override
+  String get appReasonNoMoves => 'Det har ingen træk.';
+
+  @override
+  String get appReasonVariant => 'Denne skakvariant understøttes ikke.';
+
+  @override
+  String get appReasonUnreadable => 'Dette parti kunne ikke læses.';
+
+  @override
+  String get appReasonEngine => 'Skakmotoren stoppede.';
+
+  @override
+  String get appMateUnavoidable => 'Skakmat er nu uundgåelig';
+
+  @override
+  String get appLostMate => 'Tabte en tvungen matsekvens';
+
+  @override
+  String get appLevelStandard => 'Standard';
+
+  @override
+  String get appLevelCustom => 'Tilpasset';
+
+  @override
+  String get appTime => 'Tid';
 }

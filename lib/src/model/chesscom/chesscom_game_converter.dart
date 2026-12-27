@@ -1,4 +1,7 @@
+import 'dart:ui' show Locale;
+
 import 'package:dartchess/dartchess.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game.dart';
 import 'package:lichess_mobile/src/model/chesscom/lila_analysis.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
@@ -6,9 +9,12 @@ import 'package:lichess_mobile/src/model/common/speed.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 
 /// Raised for a game that the analysis board cannot show.
-class const UnsupportedChessComGame(final String reason) implements Exception {
+class const UnsupportedChessComGame(
+  /// Why, for the user.
+  final String Function(AppLocalizations l10n) reason,
+) implements Exception {
   @override
-  String toString() => reason;
+  String toString() => reason(lookupAppLocalizations(const Locale('en')));
 }
 
 /// Converts a chess.com game to the JSON that Lichess exports for its own games.
@@ -17,7 +23,7 @@ class const UnsupportedChessComGame(final String reason) implements Exception {
 Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
   final variant = game.variant;
   if (variant == null) {
-    throw const UnsupportedChessComGame('This chess variant is not supported.');
+    throw UnsupportedChessComGame((l10n) => l10n.appReasonVariant);
   }
 
   final PgnGame<PgnNodeData> pgn;
@@ -26,7 +32,7 @@ Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
     pgn = PgnGame.parsePgn(game.pgn);
     initialPosition = initialPositionOf(variant, game.initialFen);
   } catch (_) {
-    throw const UnsupportedChessComGame('This game could not be read.');
+    throw UnsupportedChessComGame((l10n) => l10n.appReasonUnreadable);
   }
 
   Position position = initialPosition;
@@ -36,7 +42,7 @@ Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
   for (final node in pgn.moves.mainline()) {
     final move = position.parseSan(node.san);
     if (move == null) {
-      throw UnsupportedChessComGame('This game has a move that could not be read: ${node.san}');
+      throw UnsupportedChessComGame((l10n) => l10n.appReasonUnreadable);
     }
     final (next, san) = position.makeSan(move);
     sans.add(san);

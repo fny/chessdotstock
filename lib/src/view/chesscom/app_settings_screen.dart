@@ -47,32 +47,32 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
               children: [
                 SettingsListTile(
                   icon: const Icon(Icons.person_search_outlined),
-                  settingsLabel: const Text('Switch player'),
+                  settingsLabel: Text(context.l10n.appSwitchPlayer),
                   settingsValue: username,
                   onTap: () => showSwitchPlayerSheet(context, ref),
                 ),
               ],
             ),
           ListSection(
-            header: const SettingsSectionTitle('Analysis'),
+            header: SettingsSectionTitle(context.l10n.appAnalysis),
             hasLeading: true,
             children: [
               SettingsListTile(
                 icon: const Icon(Icons.insights_outlined),
-                settingsLabel: const Text('Analysis Level'),
-                settingsValue: strength.label,
+                settingsLabel: Text(context.l10n.appAnalysisLevel),
+                settingsValue: strength.label(context.l10n),
                 onTap: () => Navigator.of(context).push(PrecomputeSettingsScreen.buildRoute()),
               ),
               SettingsListTile(
                 icon: const Icon(Icons.memory_outlined),
-                settingsLabel: const Text('Analysis board engine'),
+                settingsLabel: Text(context.l10n.appBoardEngine),
                 settingsValue: engine.shortLabel,
                 onTap: () => Navigator.of(context).push(EngineSettingsScreen.buildRoute()),
               ),
             ],
           ),
           ListSection(
-            header: const SettingsSectionTitle('Appearance'),
+            header: SettingsSectionTitle(context.l10n.appAppearance),
             hasLeading: true,
             children: [
               ListTile(
@@ -99,19 +99,17 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
             ],
           ),
           ListSection(
-            header: const SettingsSectionTitle('Data'),
+            header: SettingsSectionTitle(context.l10n.appData),
             hasLeading: true,
             children: [
               ListTile(
                 enabled: analysisCount > 0,
                 leading: const Icon(Icons.delete_outline),
-                title: const Text('Delete the analyses'),
-                subtitle: Text(
-                  analysisCount == 1 ? '1 analyzed game' : '$analysisCount analyzed games',
-                ),
+                title: Text(context.l10n.appDeleteAnalyses),
+                subtitle: Text(context.l10n.appAnalyzedGames('$analysisCount')),
                 onTap: () => showConfirmDialog<void>(
                   context,
-                  title: const Text('Delete all the analyses'),
+                  title: Text(context.l10n.appDeleteAllAnalyses),
                   isDestructiveAction: true,
                   onConfirm: () {
                     ref.read(localAnalysisServiceProvider.notifier).cancelAll();
@@ -127,8 +125,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
             footer: Padding(
               padding: const EdgeInsets.fromLTRB(16.0, 10.0, 16.0, 0.0),
               child: Text(
-                'ChessDotStock is free software (GPL-3.0), made from the code of Lichess Mobile and '
-                'with Stockfish. It is not affiliated with Lichess or Chess.com.',
+                context.l10n.appAboutInfo,
                 style: TextStyle(fontSize: 13, color: ColorScheme.of(context).onSurfaceVariant),
               ),
             ),
@@ -145,7 +142,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.fork_right),
-                title: const Text('Original Lichess Mobile code'),
+                title: Text(context.l10n.appOriginalCode),
                 onTap: () => launchUrl(
                   Uri.parse('https://github.com/lichess-org/mobile'),
                   mode: LaunchMode.externalApplication,
@@ -161,7 +158,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.description_outlined),
-                title: const Text('Licenses'),
+                title: Text(context.l10n.appLicenses),
                 onTap: () => showLicensePage(
                   context: context,
                   applicationName: 'ChessDotStock',

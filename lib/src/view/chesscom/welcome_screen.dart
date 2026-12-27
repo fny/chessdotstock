@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/chesscom/username_form.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,25 +33,25 @@ class const WelcomeScreen({super.key}) extends ConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 24.0),
-                  const Padding(
+                  Padding(
                     // Keeps "with Stockfish" together on the second line on the widest phones.
-                    padding: EdgeInsets.symmetric(horizontal: 8.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
                     child: Text(
-                      'Analyze Chess.com Games with Stockfish',
-                      style: TextStyle(fontSize: 26, fontWeight: .bold),
+                      context.l10n.appTitle,
+                      style: const TextStyle(fontSize: 26, fontWeight: .bold),
                       textAlign: .center,
                     ),
                   ),
                   const SizedBox(height: 8.0),
                   Text(
-                    'Runs on your device',
+                    context.l10n.appRunsOnDevice,
                     textAlign: .center,
                     style: TextStyle(color: ColorScheme.of(context).onSurfaceVariant),
                   ),
                   const SizedBox(height: 32.0),
                   UsernameForm(
-                    label: 'Chess.com username',
-                    buttonLabel: 'Load games',
+                    label: context.l10n.appUsername,
+                    buttonLabel: context.l10n.appLoadGames,
                     onFound: ref.read(chessComPreferencesProvider.notifier).setUsername,
                   ),
                 ],

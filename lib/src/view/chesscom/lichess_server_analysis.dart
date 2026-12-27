@@ -24,6 +24,7 @@ Future<void> getLichessServerAnalysis(BuildContext context, WidgetRef ref, GameI
   final games = ref.read(gameRepositoryProvider);
   final localAnalysis = ref.read(localAnalysisServiceProvider.notifier);
   final snackBar = SnackBarPresenter.of(context);
+  final l10n = context.l10n;
   try {
     final storage = await ref.read(chessComStorageProvider.future);
     var lichessId = await storage.getLichessId(gameId);
@@ -32,11 +33,9 @@ Future<void> getLichessServerAnalysis(BuildContext context, WidgetRef ref, GameI
       if (!context.mounted) return;
       final accepted = await _ask(
         context,
-        title: 'Import this game to Lichess?',
-        content:
-            'Lichess can analyze the game on its servers, but it needs a copy of it. Anyone with '
-            'the address of the copy will be able to see it, and it cannot be deleted.',
-        action: 'Import',
+        title: l10n.appImportQuestion,
+        content: l10n.appImportInfo,
+        action: l10n.appImport,
       );
       if (!accepted) return;
       final game = await storage.getGame(gameId);
@@ -50,18 +49,16 @@ Future<void> getLichessServerAnalysis(BuildContext context, WidgetRef ref, GameI
     if (analysis != null) {
       localAnalysis.cancel(gameId);
       await analyses.add(gameId, analysis, refresh: true);
-      snackBar.show('This is now the analysis from Lichess.', type: SnackBarType.success);
+      snackBar.show(l10n.appLichessAnalysisReceived, type: SnackBarType.success);
       return;
     }
 
     if (!context.mounted) return;
     final accepted = await _ask(
       context,
-      title: 'Not analyzed yet',
-      content:
-          'Open the game on Lichess, sign in, and tap “Request a computer analysis”. Once it is '
-          'done, come back and get the analysis again.',
-      action: 'Open Lichess',
+      title: l10n.appNotAnalyzedYet,
+      content: l10n.appNotAnalyzedYetInfo(l10n.requestAComputerAnalysis),
+      action: l10n.appOpenLichess,
     );
     if (accepted) {
       await launchUrl(lichessGameUri(lichessId), mode: LaunchMode.externalApplication);
@@ -69,12 +66,12 @@ Future<void> getLichessServerAnalysis(BuildContext context, WidgetRef ref, GameI
   } on ServerException catch (e) {
     snackBar.show(
       e.statusCode == 429
-          ? 'Too many requests to Lichess. Try again in a minute.'
-          : 'Lichess refused the request (${e.statusCode}).',
+          ? l10n.appLichessTooManyRequests
+          : l10n.appLichessRefused('${e.statusCode}'),
       type: SnackBarType.error,
     );
   } catch (_) {
-    snackBar.show('Lichess could not be reached.', type: SnackBarType.error);
+    snackBar.show(l10n.appLichessUnreachable, type: SnackBarType.error);
   }
 }
 

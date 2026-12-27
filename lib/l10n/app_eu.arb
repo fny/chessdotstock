@@ -48,7 +48,6 @@
   "preferencesPgnPieceNotation": "Jokaldien idazketa",
   "preferencesChessPieceSymbol": "Xake piezen ikurra",
   "preferencesPgnLetter": "Hizkiak (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Partidaren portaera",
   "preferencesHowDoYouMovePieces": "Nola mugitzen dituzu piezak?",
   "preferencesDragPiece": "Pieza arrastatuta",
   "puzzleGoodMove": "Jokaldi ona",
@@ -228,5 +227,10 @@
   "variantCrazyhouse": "Auto-fitxa-pasa",
   "variantCrazyhouseTitle": "Harrapatutako piezak berriz ere xake-taulak jarri ditzakezu jokaldi bat egin beharrean.",
   "variantFromPosition": "Posizio jakin batetik",
-  "variantFromPositionTitle": "Xake estandarra posizio jakin batetik abiatuta"
+  "variantFromPositionTitle": "Xake estandarra posizio jakin batetik abiatuta",
+  "inaccuracy": "Akats txikia",
+  "mistake": "Akatsa",
+  "blunder": "Hanka-sartzea",
+  "victory": "Garaipena",
+  "defeat": "Porrota"
 }

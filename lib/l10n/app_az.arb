@@ -17,7 +17,6 @@
   "preferencesPgnPieceNotation": "Şahmat notasiyası",
   "preferencesChessPieceSymbol": "Şahmat fiqur simvolu",
   "preferencesPgnLetter": "Hərf (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Oyun seçimləri",
   "preferencesHowDoYouMovePieces": "Fiqurları necə hərəkət etdirəcəksiniz?",
   "preferencesDragPiece": "Fiquru sürüşdürərək",
   "puzzleGoodMove": "Yaxşı gediş",
@@ -147,5 +146,10 @@
   "nbSeconds": "{count, plural, =1{{count} saniyə} other{{count} saniyə}}",
   "studyPgnTags": "PGN etiketləri",
   "studyNext": "Növbəti",
-  "timeagoRightNow": "indicə"
+  "timeagoRightNow": "indicə",
+  "inaccuracy": "Qeyri-dəqiqlik",
+  "mistake": "Səhv",
+  "blunder": "Kobud Səhv",
+  "victory": "Qələbə",
+  "defeat": "Məğlubiyyət"
 }

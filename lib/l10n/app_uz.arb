@@ -48,7 +48,6 @@
   "preferencesPgnPieceNotation": "Yuriş notatsiyasi",
   "preferencesChessPieceSymbol": "Şaxmat dona simvoli",
   "preferencesPgnLetter": "Harflar (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Öyin sozlamalari",
   "preferencesHowDoYouMovePieces": "Donalarni qanday yurasiz?",
   "preferencesDragPiece": "Donani suriş orqali",
   "puzzleGoodMove": "Yaxşi yuriş",
@@ -227,5 +226,10 @@
   "variantCrazyhouse": "Kreyzihaus",
   "variantCrazyhouseTitle": "Donani yuriş örniga yeyilgan donalarni taxtaga joylaştirişingiz mumkin.",
   "variantFromPosition": "Belgilangan pozitsiyadan",
-  "variantFromPositionTitle": "Belgilangan pozitsiyadan standart şaxmat"
+  "variantFromPositionTitle": "Belgilangan pozitsiyadan standart şaxmat",
+  "inaccuracy": "Noaniqlik",
+  "mistake": "Xato",
+  "blunder": "Qöpol xato",
+  "victory": "Ğalaba",
+  "defeat": "Mağlubiyat"
 }

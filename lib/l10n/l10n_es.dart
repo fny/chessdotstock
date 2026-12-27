@@ -158,9 +158,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get preferencesPgnLetter => 'Inicial (en inglés) de la pieza (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Comportamiento del juego';
-
-  @override
   String get preferencesHowDoYouMovePieces => '¿Cómo quieres mover las piezas?';
 
   @override
@@ -833,4 +830,369 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Ajedrez estándar desde una posición personalizada';
+
+  @override
+  String get inaccuracy => 'Imprecisión';
+
+  @override
+  String get mistake => 'Error';
+
+  @override
+  String get blunder => 'Error grave';
+
+  @override
+  String get victory => 'Victoria';
+
+  @override
+  String get defeat => 'Derrota';
+
+  @override
+  String get appTitle => 'Analiza partidas de Chess.com con Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Funciona en tu dispositivo';
+
+  @override
+  String get appUsername => 'Usuario de Chess.com';
+
+  @override
+  String get appLoadGames => 'Cargar partidas';
+
+  @override
+  String get appUsernameRules => 'Un nombre de usuario solo tiene letras, dígitos, - y _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'No hay ningún jugador llamado «$param» en Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Cambiar de jugador';
+
+  @override
+  String get appAnotherUsername => 'Otro usuario de Chess.com';
+
+  @override
+  String get appAddPlayer => 'Añadir jugador';
+
+  @override
+  String get appGamesNotLoaded => 'No se han podido cargar las partidas de Chess.com. Comprueba tu conexión.';
+
+  @override
+  String get appAll => 'Todas';
+
+  @override
+  String get appDaily => 'Diarias';
+
+  @override
+  String get appOffline => 'No se puede acceder a Chess.com: estas son las partidas que ya están en este dispositivo.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Última actualización de Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Estas son todas las partidas.';
+
+  @override
+  String get appNoRecentGames => 'No hay partidas recientes.';
+
+  @override
+  String get appNoOtherRecentGames => 'No hay más partidas recientes.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'No se han podido cargar partidas más antiguas.';
+
+  @override
+  String get appLookFurtherBack => 'Buscar más atrás';
+
+  @override
+  String get appNotSupported => 'No compatible';
+
+  @override
+  String get appAnalyzeGame => 'Analizar esta partida';
+
+  @override
+  String get appCancelAnalysis => 'Cancelar el análisis';
+
+  @override
+  String get appOpenOnChessCom => 'Abrir en Chess.com';
+
+  @override
+  String get appPausedForBoard => 'En pausa mientras el tablero usa el módulo';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Analizando la posición $current de $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Analizando la partida $current de $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Nube de Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Esta partida está esperando su turno.';
+
+  @override
+  String get appAnalyzeNow => 'Analizar ahora';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Análisis de $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analizar de nuevo: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Cambiar el nivel';
+
+  @override
+  String get appGetLichessAnalysis => 'Obtener el análisis de Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Nivel de análisis';
+
+  @override
+  String get appLevelQuick => 'Rápido';
+
+  @override
+  String get appLevelQuickInfo => 'Encuentra los errores evidentes';
+
+  @override
+  String get appLevelStandardInfo => 'Un buen equilibrio';
+
+  @override
+  String get appLevelStrong => 'Fuerte';
+
+  @override
+  String get appLevelStrongInfo => 'Similar a un análisis de Lichess';
+
+  @override
+  String get appLevelDeep => 'Profundo';
+
+  @override
+  String get appLevelDeepInfo => 'Para posiciones complejas';
+
+  @override
+  String get appLevelMaximum => 'Máximo';
+
+  @override
+  String get appLevelMaximumInfo => 'Lento y con mucho consumo de batería';
+
+  @override
+  String get appLevelCustomInfo => 'Define tu propio límite';
+
+  @override
+  String get appCustomLimit => 'Límite personalizado';
+
+  @override
+  String get appNodes => 'Nodos';
+
+  @override
+  String appNodesX(String param) {
+    return '$param nodos';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Nodos por posición';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param nodos por posición';
+  }
+
+  @override
+  String get appDepth => 'Profundidad';
+
+  @override
+  String get appTimePerPosition => 'Tiempo por posición';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param por posición';
+  }
+
+  @override
+  String get appComputing => 'Cálculo';
+
+  @override
+  String get appProcessorCores => 'Núcleos del procesador';
+
+  @override
+  String get appProcessorCoresInfo => 'Más núcleos son más rápidos y gastan más batería.';
+
+  @override
+  String get appProcessorCoresShared => 'También los usa el tablero de análisis.';
+
+  @override
+  String get appUseLichessCloud => 'Usar la nube de Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Toma de lichess.org evaluaciones profundas de aperturas conocidas en lugar de calcularlas. Las posiciones se envían a Lichess sin tu nombre.';
+
+  @override
+  String get appImportQuestion => '¿Importar esta partida a Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess puede analizar la partida en sus servidores, pero necesita una copia. Cualquiera que tenga la dirección de la copia podrá verla, y no se puede eliminar.';
+
+  @override
+  String get appImport => 'Importar';
+
+  @override
+  String get appLichessAnalysisReceived => 'Este es ahora el análisis de Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Aún no analizada';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Abre la partida en Lichess, inicia sesión y toca «$param». Cuando termine, vuelve y obtén el análisis de nuevo.';
+  }
+
+  @override
+  String get appOpenLichess => 'Abrir Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Demasiadas solicitudes a Lichess. Inténtalo de nuevo en un minuto.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess ha rechazado la solicitud ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'No se ha podido acceder a Lichess.';
+
+  @override
+  String get appAnalysis => 'Análisis';
+
+  @override
+  String get appBoardEngine => 'Módulo del tablero de análisis';
+
+  @override
+  String get appAppearance => 'Apariencia';
+
+  @override
+  String get appData => 'Datos';
+
+  @override
+  String get appDeleteAnalyses => 'Eliminar los análisis';
+
+  @override
+  String get appDeleteAllAnalyses => 'Eliminar todos los análisis';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Partidas analizadas: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock es software libre (GPL-3.0), hecho a partir del código de Lichess Mobile y con Stockfish. No está afiliado a Lichess ni a Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Código original de Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Licencias';
+
+  @override
+  String get appMovingPieces => 'Mover las piezas';
+
+  @override
+  String get appSameAsDevice => 'Igual que el dispositivo';
+
+  @override
+  String get appMasterGames => 'Partidas de maestros';
+
+  @override
+  String get appExplorerError => 'No se han podido cargar los datos del explorador de aperturas.';
+
+  @override
+  String get appNotInTablebase => 'La posición no está en la tabla de finales.';
+
+  @override
+  String get appTablebaseError => 'No se han podido cargar los datos de la tabla de finales.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Victoria o tablas por 50 movimientos';
+
+  @override
+  String get appLossOr50MoveDraw => 'Derrota o tablas por 50 movimientos';
+
+  @override
+  String get appDownloadingNnue => 'Descargando el archivo NNUE';
+
+  @override
+  String get appDownloadNnue => 'Descargar el archivo NNUE';
+
+  @override
+  String get appDeleteNnue => 'Eliminar los archivos NNUE inutilizables';
+
+  @override
+  String get appDeleteNnueInfo => 'El módulo no puede usar algunos archivos NNUE de este dispositivo. Al eliminarlos se libera espacio y puedes volver a descargarlos.';
+
+  @override
+  String get appEngineEvaluation => 'Evaluación del módulo';
+
+  @override
+  String get appEngineStopped => 'El módulo de ajedrez ha dejado de responder. Reinicia la aplicación para volver a usarlo.';
+
+  @override
+  String get appGreen => 'Verde';
+
+  @override
+  String get appRed => 'Rojo';
+
+  @override
+  String get appBlue => 'Azul';
+
+  @override
+  String get appYellow => 'Amarillo';
+
+  @override
+  String get appDimBoard => 'Atenuar el tablero en modo oscuro';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'No disponible mientras «$param» esté activado';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'No se ha podido analizar la partida.';
+
+  @override
+  String get appReasonNoMoves => 'No tiene movimientos.';
+
+  @override
+  String get appReasonVariant => 'Esta variante de ajedrez no es compatible.';
+
+  @override
+  String get appReasonUnreadable => 'No se ha podido leer esta partida.';
+
+  @override
+  String get appReasonEngine => 'El módulo se ha detenido.';
+
+  @override
+  String get appMateUnavoidable => 'El jaque mate es ahora inevitable';
+
+  @override
+  String get appLostMate => 'Se perdió una secuencia de mate forzado';
+
+  @override
+  String get appLevelStandard => 'Estándar';
+
+  @override
+  String get appLevelCustom => 'Personalizado';
+
+  @override
+  String get appTime => 'Tiempo';
 }

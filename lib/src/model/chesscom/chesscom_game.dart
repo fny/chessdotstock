@@ -2,17 +2,24 @@ import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
 import 'package:dartchess/dartchess.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/speed.dart';
 import 'package:meta/meta.dart';
 
 /// The time classes of chess.com, with the Lichess speed they are shown as.
-enum ChessComTimeClass(final String label, final Speed speed) {
-  bullet('Bullet', Speed.bullet),
-  blitz('Blitz', Speed.blitz),
-  rapid('Rapid', Speed.rapid),
-  daily('Daily', Speed.correspondence),
+enum ChessComTimeClass(final Speed speed) {
+  bullet(Speed.bullet),
+  blitz(Speed.blitz),
+  rapid(Speed.rapid),
+  daily(Speed.correspondence);
+
+  String label(AppLocalizations l10n) => switch (this) {
+    // Not "Correspondence", which is the name on Lichess.
+    daily => l10n.appDaily,
+    _ => speed.label(l10n),
+  };
 }
 
 /// A player of a [ChessComGame].
@@ -181,8 +188,8 @@ class const ChessComGame(final Map<String, dynamic> json) {
   String? get eco => _pgnTag('ECO');
 
   /// The time control as it is usually written: `3+2`, `10+0`, `½+0` or `3 days/move`.
-  String get clockLabel {
-    if (daysPerTurn case final days?) return days == 1 ? '1 day/move' : '$days days/move';
+  String clockLabel(AppLocalizations l10n) {
+    if (daysPerTurn case final days?) return l10n.nbDays(days);
     if (clock case (:final initial, :final increment)?) {
       final minutes = switch (initial) {
         15 => '¼',
@@ -193,7 +200,7 @@ class const ChessComGame(final Map<String, dynamic> json) {
       };
       return '$minutes+$increment';
     }
-    return timeClass.label;
+    return timeClass.label(l10n);
   }
 
   /// The clock of a live game, in seconds.

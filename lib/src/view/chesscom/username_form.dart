@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_repository.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A field for a chess.com username, which checks that there is such a player.
@@ -30,7 +31,7 @@ class _UsernameFormState() extends ConsumerState<UsernameForm> {
     final username = _controller.text.trim();
     if (_isLoading || username.isEmpty) return;
     if (!RegExp(r'^[\w-]+$').hasMatch(username)) {
-      setState(() => _error = 'A username only has letters, digits, - and _.');
+      setState(() => _error = context.l10n.appUsernameRules);
       return;
     }
 
@@ -44,7 +45,7 @@ class _UsernameFormState() extends ConsumerState<UsernameForm> {
       if (mounted) {
         setState(() {
           _isLoading = false;
-          _error = e.toString();
+          _error = context.l10n.appPlayerNotFound(e.username);
         });
       }
       return;

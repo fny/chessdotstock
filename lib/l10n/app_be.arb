@@ -39,7 +39,6 @@
   "preferencesPgnPieceNotation": "Натацыя рухаў",
   "preferencesChessPieceSymbol": "Сымбаль шахматнай фігуры",
   "preferencesPgnLetter": "Літара (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Гульнявыя паводзіны",
   "preferencesHowDoYouMovePieces": "Як вы перасоўваеце фігуры?",
   "preferencesDragPiece": "Перацягваннем фігуры",
   "puzzleGoodMove": "Добры ход",
@@ -210,5 +209,10 @@
   "variantCrazyhouse": "Шведкі на дваіх",
   "variantCrazyhouseTitle": "Збітыя фігуры можна вярнуць на дошку замест хода.",
   "variantFromPosition": "З пазіцыі",
-  "variantFromPositionTitle": "Звычайныя шахматы з сваёй пазіцыяй"
+  "variantFromPositionTitle": "Звычайныя шахматы з сваёй пазіцыяй",
+  "inaccuracy": "Недакладнасць",
+  "mistake": "Памылка",
+  "blunder": "Грубая памылка",
+  "victory": "Перамога",
+  "defeat": "Параза"
 }

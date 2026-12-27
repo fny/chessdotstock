@@ -9,24 +9,24 @@ class AppLocalizationsHe extends AppLocalizations {
   AppLocalizationsHe([String locale = 'he']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'שחור AMOLED';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
+    return 'להוריד את קובץ ה-NNUE ($param)?';
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'מיקום הלוח במצב לרוחב';
 
   @override
   String get mobileBoardSettings => 'הגדרות לוח';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'מנוע שחמט';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'בחירת רקע מותאם אישית';
 
   @override
   String get mobileClearButton => 'ניקוי';
@@ -35,16 +35,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileCustomizeButton => 'התאימו אישית';
 
   @override
-  String get mobileNextMistake => 'Next mistake';
+  String get mobileNextMistake => 'הטעות הבאה';
 
   @override
   String get mobileOkButton => 'בסדר';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Opening Explorer is not available offline.';
+  String get mobileOpeningExplorerNotAvailableOffline => 'סייר הפתיחות אינו זמין במצב לא מקוון.';
 
   @override
-  String get mobilePgnCopied => 'PGN copied.';
+  String get mobilePgnCopied => 'ה-PGN הועתק.';
 
   @override
   String get mobilePositionLeft => 'שמאל';
@@ -56,46 +56,46 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobilePrefMagnifyDraggedPiece => 'הגדלת הכלי הנגרר';
 
   @override
-  String get mobilePreviousPage => 'Previous';
+  String get mobilePreviousPage => 'הקודם';
 
   @override
-  String get mobileServerAnalysis => 'Server analysis';
+  String get mobileServerAnalysis => 'ניתוח בשרת';
 
   @override
-  String get mobileSettingsCustomBackgroundPresets => 'Presets';
+  String get mobileSettingsCustomBackgroundPresets => 'רקעים מוכנים';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'צבע הצורות המצוירות';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
+  String get mobileSettingsDrawnShapeColorHelp => 'הצבע הזה משמש לצורות שמציירים ביד בשתי אצבעות.';
 
   @override
-  String get mobileSettingsPickAnImageSwipeToDisplay => 'Swipe to display other backgrounds';
+  String get mobileSettingsPickAnImageSwipeToDisplay => 'יש להחליק כדי להציג רקעים אחרים';
 
   @override
-  String get mobileSettingsPieceShiftMethodEither => 'Either tap or drag';
+  String get mobileSettingsPieceShiftMethodEither => 'הקשה או גרירה';
 
   @override
-  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tap two squares';
+  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'הקשה על שתי משבצות';
 
   @override
-  String get mobileSettingsShapeDrawing => 'Shape drawing';
+  String get mobileSettingsShapeDrawing => 'ציור צורות';
 
   @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.';
+  String get mobileSettingsShapeDrawingSubtitle => 'ציור צורות בשתי אצבעות: מחזיקים אצבע אחת על משבצת ריקה וגוררים אצבע אחרת כדי לצייר צורה.';
 
   @override
-  String get mobileSettingsShowBorder => 'Show border';
+  String get mobileSettingsShowBorder => 'הצגת מסגרת';
 
   @override
-  String get mobileSettingsTouchFeedback => 'Touch feedback';
+  String get mobileSettingsTouchFeedback => 'רטט במגע';
 
   @override
-  String get mobileSettingsTouchFeedbackSubtitle => 'When enabled, the device will vibrate shortly when you move or capture a piece.';
+  String get mobileSettingsTouchFeedbackSubtitle => 'כשהאפשרות פועלת, המכשיר ירטוט קצרות בעת הזזה או הכאה של כלי.';
 
   @override
-  String get mobileShare => 'Share';
+  String get mobileShare => 'שיתוף';
 
   @override
   String get mobileShareGamePGN => 'שיתוף ה־PGN';
@@ -104,7 +104,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileShareGameURL => 'שיתוף הקישור למשחק';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'שיתוף ה-PGN של הניתוח המקומי';
 
   @override
   String get mobileSharePositionAsFEN => 'שיתוף העמדה כ־FEN';
@@ -113,22 +113,22 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileShowComments => 'הצגת הערות';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'הצגת המשכי המנוע';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'הצגת מד ההערכה';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'לוח קטן';
 
   @override
   String get mobileSomethingWentWrong => 'משהו השתבש.';
 
   @override
-  String get mobileStopShowingThreat => 'Stop showing threat';
+  String get mobileStopShowingThreat => 'הפסקת הצגת האיום';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTablebaseOffline => 'מאגר הסיומים אינו זמין במצב לא מקוון.';
 
   @override
   String get mobileTheme => 'עיצוב';
@@ -158,9 +158,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get preferencesPgnLetter => 'אות (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'התנהגות המשחק';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'איך מזיזים את הכלים?';
 
   @override
@@ -182,7 +179,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get waiting => 'ממתין';
 
   @override
-  String get strength => 'רמת קושי';
+  String get strength => 'עוצמה';
 
   @override
   String get checkmate => 'מט';
@@ -286,7 +283,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get copyVariationPgn => 'העתקת ה־PGN של נגזרת השחמט';
 
   @override
-  String get copyMainLinePgn => 'Copy main line PGN';
+  String get copyMainLinePgn => 'העתקת ה-PGN של ההמשך הראשי';
 
   @override
   String get move => 'מסע';
@@ -346,10 +343,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get multipleLines => 'המשכים מקבילים';
 
   @override
-  String get searchTime => 'Search time';
+  String get searchTime => 'זמן חיפוש';
 
   @override
-  String get searchTimeDescription => 'Set time to evaluate fresh positions';
+  String get searchTimeDescription => 'הגדרת הזמן להערכת עמדות חדשות';
 
   @override
   String get moveTimes => 'זמני המהלכים';
@@ -358,7 +355,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get flipBoard => 'סיבוב הלוח';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'הגדרות המנוע';
 
   @override
   String get threefoldRepetition => 'חזרה משולשת';
@@ -382,10 +379,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get cancel => 'ביטול';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get whiteRanOutOfTime => 'ללבן נגמר הזמן';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get blackRanOutOfTime => 'לשחור נגמר הזמן';
 
   @override
   String get accept => 'הסכמה';
@@ -424,7 +421,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get advancedSettings => 'הגדרות מתקדמות';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'עצירה';
 
   @override
   String get movesPlayed => 'מהלכים ששוחקו';
@@ -644,7 +641,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'הסרה';
 
   @override
   String get studyPgnTags => 'תוויות PGN';
@@ -794,59 +791,424 @@ class AppLocalizationsHe extends AppLocalizations {
   String get variantStandard => 'רגיל';
 
   @override
-  String get variantStandardTitle => 'Standard rules of chess (FIDE)';
+  String get variantStandardTitle => 'חוקי השחמט הרגילים (FIDE)';
 
   @override
   String get variantChess960 => 'Chess960';
 
   @override
-  String get variantChess960Title => 'The starting position of the home rank pieces is randomized.';
+  String get variantChess960Title => 'עמדת הפתיחה של הכלים בשורה הראשונה נקבעת באקראי.';
 
   @override
-  String get variantKingOfTheHill => 'King of the Hill';
+  String get variantKingOfTheHill => 'מלך הגבעה';
 
   @override
   String get variantKingOfTheHillTitle => 'לבוא את המלך שלך למרכז כדי לנצח.';
 
   @override
-  String get variantThreeCheck => 'Three-Check';
+  String get variantThreeCheck => 'שלושה שחים';
 
   @override
-  String get variantThreeCheckTitle => 'Check your opponent 3 times to win the game.';
+  String get variantThreeCheckTitle => 'כדי לנצח יש לתת ליריב שח 3 פעמים.';
 
   @override
-  String get variantAntichess => 'Antichess';
+  String get variantAntichess => 'אנטי-שחמט';
 
   @override
-  String get variantAntichessTitle => 'Lose all your pieces (or get stalemated) to win the game.';
+  String get variantAntichessTitle => 'כדי לנצח יש לאבד את כל הכלים (או להגיע לפט).';
 
   @override
-  String get variantAtomic => 'Atomic';
+  String get variantAtomic => 'אטומי';
 
   @override
-  String get variantAtomicTitle => 'Nuke your opponent\'s king to win.';
+  String get variantAtomicTitle => 'כדי לנצח יש לפוצץ את המלך של היריב.';
 
   @override
-  String get variantHorde => 'Horde';
+  String get variantHorde => 'עדר';
 
   @override
-  String get variantHordeTitle => 'One side has a large number of pawns, the other has a normal army.';
+  String get variantHordeTitle => 'לצד אחד יש הרבה רגלים, ולצד השני צבא רגיל.';
 
   @override
-  String get variantRacingKings => 'Racing Kings';
+  String get variantRacingKings => 'מרוץ המלכים';
 
   @override
-  String get variantRacingKingsTitle => 'Get your king to the other side of the board to win.';
+  String get variantRacingKingsTitle => 'כדי לנצח יש להביא את המלך לצד השני של הלוח.';
 
   @override
   String get variantCrazyhouse => 'Crazyhouse';
 
   @override
-  String get variantCrazyhouseTitle => 'Captured pieces can be dropped back on the board instead of moving a piece.';
+  String get variantCrazyhouseTitle => 'במקום להזיז כלי, אפשר להחזיר ללוח כלים שהוכו.';
 
   @override
-  String get variantFromPosition => 'From Position';
+  String get variantFromPosition => 'מעמדה נתונה';
 
   @override
-  String get variantFromPositionTitle => 'Standard chess from a custom position';
+  String get variantFromPositionTitle => 'שחמט רגיל מעמדה מותאמת אישית';
+
+  @override
+  String get inaccuracy => 'אי־דיוק';
+
+  @override
+  String get mistake => 'שגיאה';
+
+  @override
+  String get blunder => 'טעות גסה';
+
+  @override
+  String get victory => 'ניצחון';
+
+  @override
+  String get defeat => 'הפסד';
+
+  @override
+  String get appTitle => 'ניתוח משחקים מ-Chess.com עם Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'פועל על המכשיר שלך';
+
+  @override
+  String get appUsername => 'שם משתמש ב-Chess.com';
+
+  @override
+  String get appLoadGames => 'טעינת משחקים';
+
+  @override
+  String get appUsernameRules => 'שם משתמש מכיל רק אותיות, ספרות, - ו-_.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'אין שחקן בשם ”$param“ ב-Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'החלפת שחקן';
+
+  @override
+  String get appAnotherUsername => 'שם משתמש אחר ב-Chess.com';
+
+  @override
+  String get appAddPlayer => 'הוספת שחקן';
+
+  @override
+  String get appGamesNotLoaded => 'לא ניתן היה לטעון את המשחקים מ-Chess.com. כדאי לבדוק את החיבור.';
+
+  @override
+  String get appAll => 'הכול';
+
+  @override
+  String get appDaily => 'יומי';
+
+  @override
+  String get appOffline => 'אין גישה ל-Chess.com: אלה המשחקים שכבר נמצאים במכשיר.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'עדכון אחרון של Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'אלה כל המשחקים.';
+
+  @override
+  String get appNoRecentGames => 'אין משחקים אחרונים.';
+
+  @override
+  String get appNoOtherRecentGames => 'אין משחקים אחרונים נוספים.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'לא ניתן היה לטעון משחקים ישנים יותר.';
+
+  @override
+  String get appLookFurtherBack => 'חיפוש מוקדם יותר';
+
+  @override
+  String get appNotSupported => 'לא נתמך';
+
+  @override
+  String get appAnalyzeGame => 'ניתוח המשחק הזה';
+
+  @override
+  String get appCancelAnalysis => 'ביטול הניתוח';
+
+  @override
+  String get appOpenOnChessCom => 'פתיחה ב-Chess.com';
+
+  @override
+  String get appPausedForBoard => 'מושהה בזמן שהלוח משתמש במנוע';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'מנתח עמדה $current מתוך $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'מנתח משחק $current מתוך $total';
+  }
+
+  @override
+  String get appLichessCloud => 'הענן של Lichess';
+
+  @override
+  String get appWaitingForTurn => 'המשחק הזה ממתין לתורו.';
+
+  @override
+  String get appAnalyzeNow => 'ניתוח עכשיו';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'ניתוח מאת $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'ניתוח מחדש: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'שינוי הרמה';
+
+  @override
+  String get appGetLichessAnalysis => 'קבלת הניתוח מ-Lichess';
+
+  @override
+  String get appAnalysisLevel => 'רמת הניתוח';
+
+  @override
+  String get appLevelQuick => 'מהירה';
+
+  @override
+  String get appLevelQuickInfo => 'מוצאת את הטעויות הבולטות';
+
+  @override
+  String get appLevelStandardInfo => 'איזון טוב';
+
+  @override
+  String get appLevelStrong => 'חזקה';
+
+  @override
+  String get appLevelStrongInfo => 'דומה לניתוח של Lichess';
+
+  @override
+  String get appLevelDeep => 'עמוקה';
+
+  @override
+  String get appLevelDeepInfo => 'לעמדות מורכבות';
+
+  @override
+  String get appLevelMaximum => 'מרבית';
+
+  @override
+  String get appLevelMaximumInfo => 'איטית וצורכת הרבה סוללה';
+
+  @override
+  String get appLevelCustomInfo => 'הגדרת מגבלה משלך';
+
+  @override
+  String get appCustomLimit => 'מגבלה מותאמת אישית';
+
+  @override
+  String get appNodes => 'צמתים';
+
+  @override
+  String appNodesX(String param) {
+    return '$param צמתים';
+  }
+
+  @override
+  String get appNodesPerPosition => 'צמתים לעמדה';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param צמתים לעמדה';
+  }
+
+  @override
+  String get appDepth => 'עומק';
+
+  @override
+  String get appTimePerPosition => 'זמן לעמדה';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param לעמדה';
+  }
+
+  @override
+  String get appComputing => 'חישוב';
+
+  @override
+  String get appProcessorCores => 'ליבות מעבד';
+
+  @override
+  String get appProcessorCoresInfo => 'יותר ליבות מהירות יותר וצורכות יותר סוללה.';
+
+  @override
+  String get appProcessorCoresShared => 'גם לוח הניתוח משתמש בהן.';
+
+  @override
+  String get appUseLichessCloud => 'שימוש בענן של Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'לוקח הערכות עמוקות של פתיחות מוכרות מ-lichess.org במקום לחשב אותן. העמדות נשלחות ל-Lichess ללא שמך.';
+
+  @override
+  String get appImportQuestion => 'לייבא את המשחק הזה ל-Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess יכול לנתח את המשחק בשרתים שלו, אבל הוא צריך עותק שלו. כל מי שיש לו את כתובת העותק יוכל לראות אותו, ולא ניתן למחוק אותו.';
+
+  @override
+  String get appImport => 'ייבוא';
+
+  @override
+  String get appLichessAnalysisReceived => 'זהו כעת הניתוח מ-Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'עדיין לא נותח';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'יש לפתוח את המשחק ב-Lichess, להתחבר ולהקיש על ”$param“. כשהניתוח יסתיים, אפשר לחזור לכאן ולקבל אותו שוב.';
+  }
+
+  @override
+  String get appOpenLichess => 'פתיחת Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'יותר מדי בקשות ל-Lichess. אפשר לנסות שוב בעוד דקה.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess דחה את הבקשה ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'לא ניתן היה להגיע ל-Lichess.';
+
+  @override
+  String get appAnalysis => 'ניתוח';
+
+  @override
+  String get appBoardEngine => 'המנוע של לוח הניתוח';
+
+  @override
+  String get appAppearance => 'מראה';
+
+  @override
+  String get appData => 'נתונים';
+
+  @override
+  String get appDeleteAnalyses => 'מחיקת הניתוחים';
+
+  @override
+  String get appDeleteAllAnalyses => 'מחיקת כל הניתוחים';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'משחקים שנותחו: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock היא תוכנה חופשית (GPL-3.0), שנבנתה מהקוד של Lichess Mobile ועם Stockfish. היא אינה קשורה ל-Lichess או ל-Chess.com.';
+
+  @override
+  String get appOriginalCode => 'הקוד המקורי של Lichess Mobile';
+
+  @override
+  String get appLicenses => 'רישיונות';
+
+  @override
+  String get appMovingPieces => 'הזזת כלים';
+
+  @override
+  String get appSameAsDevice => 'כמו במכשיר';
+
+  @override
+  String get appMasterGames => 'משחקי אמנים';
+
+  @override
+  String get appExplorerError => 'לא ניתן היה לטעון את נתוני הפתיחות.';
+
+  @override
+  String get appNotInTablebase => 'העמדה אינה במאגר הסיומים.';
+
+  @override
+  String get appTablebaseError => 'לא ניתן היה לטעון את נתוני מאגר הסיומים.';
+
+  @override
+  String get appWinOr50MoveDraw => 'ניצחון או תיקו לפי כלל 50 המסעים';
+
+  @override
+  String get appLossOr50MoveDraw => 'הפסד או תיקו לפי כלל 50 המסעים';
+
+  @override
+  String get appDownloadingNnue => 'מוריד קובץ NNUE';
+
+  @override
+  String get appDownloadNnue => 'הורדת קובץ NNUE';
+
+  @override
+  String get appDeleteNnue => 'מחיקת קובצי NNUE שאינם שמישים';
+
+  @override
+  String get appDeleteNnueInfo => 'המנוע לא יכול להשתמש בחלק מקובצי ה-NNUE במכשיר הזה. מחיקתם מפנה מקום ומאפשרת להוריד אותם שוב.';
+
+  @override
+  String get appEngineEvaluation => 'הערכת המנוע';
+
+  @override
+  String get appEngineStopped => 'מנוע השחמט הפסיק להגיב. יש להפעיל מחדש את האפליקציה כדי להשתמש בו שוב.';
+
+  @override
+  String get appGreen => 'ירוק';
+
+  @override
+  String get appRed => 'אדום';
+
+  @override
+  String get appBlue => 'כחול';
+
+  @override
+  String get appYellow => 'צהוב';
+
+  @override
+  String get appDimBoard => 'עמעום הלוח במצב כהה';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'לא זמין כאשר ”$param“ פועל';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'לא ניתן היה לנתח את המשחק.';
+
+  @override
+  String get appReasonNoMoves => 'אין בו מסעים.';
+
+  @override
+  String get appReasonVariant => 'גרסת השחמט הזו אינה נתמכת.';
+
+  @override
+  String get appReasonUnreadable => 'לא ניתן היה לקרוא את המשחק הזה.';
+
+  @override
+  String get appReasonEngine => 'המנוע נעצר.';
+
+  @override
+  String get appMateUnavoidable => 'המט כעת בלתי נמנע';
+
+  @override
+  String get appLostMate => 'הוחמץ רצף מט כפוי';
+
+  @override
+  String get appLevelStandard => 'רגילה';
+
+  @override
+  String get appLevelCustom => 'מותאמת אישית';
+
+  @override
+  String get appTime => 'זמן';
 }

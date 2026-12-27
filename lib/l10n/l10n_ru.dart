@@ -158,9 +158,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get preferencesPgnLetter => 'Буква фигуры (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Настройки игры';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Как вы передвигаете фигуры?';
 
   @override
@@ -182,7 +179,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get waiting => 'Ожидание';
 
   @override
-  String get strength => 'Сложность';
+  String get strength => 'Сила';
 
   @override
   String get checkmate => 'Мат';
@@ -865,4 +862,369 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Стандартные шахматы с заданной позиции';
+
+  @override
+  String get inaccuracy => 'Неточность';
+
+  @override
+  String get mistake => 'Ошибка';
+
+  @override
+  String get blunder => 'Зевок';
+
+  @override
+  String get victory => 'Победа';
+
+  @override
+  String get defeat => 'Поражение';
+
+  @override
+  String get appTitle => 'Анализ партий Chess.com со Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Работает на вашем устройстве';
+
+  @override
+  String get appUsername => 'Имя пользователя на Chess.com';
+
+  @override
+  String get appLoadGames => 'Загрузить партии';
+
+  @override
+  String get appUsernameRules => 'Имя пользователя состоит только из букв, цифр, - и _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'На Chess.com нет игрока с именем «$param».';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Сменить игрока';
+
+  @override
+  String get appAnotherUsername => 'Другое имя пользователя на Chess.com';
+
+  @override
+  String get appAddPlayer => 'Добавить игрока';
+
+  @override
+  String get appGamesNotLoaded => 'Не удалось загрузить партии с Chess.com. Проверьте подключение.';
+
+  @override
+  String get appAll => 'Все';
+
+  @override
+  String get appDaily => 'Ежедневные';
+
+  @override
+  String get appOffline => 'Chess.com недоступен: показаны партии, которые уже есть на этом устройстве.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Последнее обновление на Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Это все партии.';
+
+  @override
+  String get appNoRecentGames => 'Недавних партий нет.';
+
+  @override
+  String get appNoOtherRecentGames => 'Других недавних партий нет.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Не удалось загрузить более старые партии.';
+
+  @override
+  String get appLookFurtherBack => 'Искать более ранние';
+
+  @override
+  String get appNotSupported => 'Не поддерживается';
+
+  @override
+  String get appAnalyzeGame => 'Анализировать эту партию';
+
+  @override
+  String get appCancelAnalysis => 'Отменить анализ';
+
+  @override
+  String get appOpenOnChessCom => 'Открыть на Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Приостановлено, пока доска использует движок';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Анализ позиции $current из $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Анализ партии $current из $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Облако Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Эта партия ждёт своей очереди.';
+
+  @override
+  String get appAnalyzeNow => 'Анализировать сейчас';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Анализ: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Анализировать снова: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Изменить уровень';
+
+  @override
+  String get appGetLichessAnalysis => 'Получить анализ с Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Уровень анализа';
+
+  @override
+  String get appLevelQuick => 'Быстрый';
+
+  @override
+  String get appLevelQuickInfo => 'Находит очевидные ошибки';
+
+  @override
+  String get appLevelStandardInfo => 'Хороший баланс';
+
+  @override
+  String get appLevelStrong => 'Сильный';
+
+  @override
+  String get appLevelStrongInfo => 'Похож на анализ Lichess';
+
+  @override
+  String get appLevelDeep => 'Глубокий';
+
+  @override
+  String get appLevelDeepInfo => 'Для сложных позиций';
+
+  @override
+  String get appLevelMaximum => 'Максимальный';
+
+  @override
+  String get appLevelMaximumInfo => 'Медленно и сильно расходует батарею';
+
+  @override
+  String get appLevelCustomInfo => 'Задайте своё ограничение';
+
+  @override
+  String get appCustomLimit => 'Своё ограничение';
+
+  @override
+  String get appNodes => 'Узлы';
+
+  @override
+  String appNodesX(String param) {
+    return 'Узлов: $param';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Узлов на позицию';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'Узлов на позицию: $param';
+  }
+
+  @override
+  String get appDepth => 'Глубина';
+
+  @override
+  String get appTimePerPosition => 'Время на позицию';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param на позицию';
+  }
+
+  @override
+  String get appComputing => 'Вычисления';
+
+  @override
+  String get appProcessorCores => 'Ядра процессора';
+
+  @override
+  String get appProcessorCoresInfo => 'Чем больше ядер, тем быстрее анализ и больше расход батареи.';
+
+  @override
+  String get appProcessorCoresShared => 'Используются и на доске анализа.';
+
+  @override
+  String get appUseLichessCloud => 'Использовать облако Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Берёт глубокие оценки известных дебютов с lichess.org, а не вычисляет их. Позиции отправляются на Lichess без вашего имени.';
+
+  @override
+  String get appImportQuestion => 'Импортировать эту партию на Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess может проанализировать партию на своих серверах, но ему нужна её копия. Её сможет увидеть любой, у кого есть адрес копии, и удалить её нельзя.';
+
+  @override
+  String get appImport => 'Импортировать';
+
+  @override
+  String get appLichessAnalysisReceived => 'Теперь это анализ с Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Ещё не проанализирована';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Откройте партию на Lichess, войдите в аккаунт и нажмите «$param». Когда анализ будет готов, вернитесь и получите его снова.';
+  }
+
+  @override
+  String get appOpenLichess => 'Открыть Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Слишком много запросов к Lichess. Повторите попытку через минуту.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess отклонил запрос ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Не удалось связаться с Lichess.';
+
+  @override
+  String get appAnalysis => 'Анализ';
+
+  @override
+  String get appBoardEngine => 'Движок доски анализа';
+
+  @override
+  String get appAppearance => 'Внешний вид';
+
+  @override
+  String get appData => 'Данные';
+
+  @override
+  String get appDeleteAnalyses => 'Удалить анализы';
+
+  @override
+  String get appDeleteAllAnalyses => 'Удалить все анализы';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Проанализировано партий: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock — свободная программа (GPL-3.0) на основе кода Lichess Mobile и с движком Stockfish. Она не связана ни с Lichess, ни с Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Исходный код Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Лицензии';
+
+  @override
+  String get appMovingPieces => 'Перемещение фигур';
+
+  @override
+  String get appSameAsDevice => 'Как на устройстве';
+
+  @override
+  String get appMasterGames => 'Партии мастеров';
+
+  @override
+  String get appExplorerError => 'Не удалось загрузить данные базы дебютов.';
+
+  @override
+  String get appNotInTablebase => 'Позиции нет в базе эндшпилей.';
+
+  @override
+  String get appTablebaseError => 'Не удалось загрузить данные базы эндшпилей.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Победа или ничья по правилу 50 ходов';
+
+  @override
+  String get appLossOr50MoveDraw => 'Поражение или ничья по правилу 50 ходов';
+
+  @override
+  String get appDownloadingNnue => 'Загрузка файла NNUE';
+
+  @override
+  String get appDownloadNnue => 'Загрузить файл NNUE';
+
+  @override
+  String get appDeleteNnue => 'Удалить непригодные файлы NNUE';
+
+  @override
+  String get appDeleteNnueInfo => 'Некоторые файлы NNUE на этом устройстве не подходят для движка. Если удалить их, освободится место и их можно будет загрузить снова.';
+
+  @override
+  String get appEngineEvaluation => 'Оценка движка';
+
+  @override
+  String get appEngineStopped => 'Шахматный движок перестал отвечать. Перезапустите приложение, чтобы снова им пользоваться.';
+
+  @override
+  String get appGreen => 'Зелёный';
+
+  @override
+  String get appRed => 'Красный';
+
+  @override
+  String get appBlue => 'Синий';
+
+  @override
+  String get appYellow => 'Жёлтый';
+
+  @override
+  String get appDimBoard => 'Затемнять доску в тёмном режиме';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Недоступно, пока включено «$param»';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Не удалось проанализировать партию.';
+
+  @override
+  String get appReasonNoMoves => 'В ней нет ходов.';
+
+  @override
+  String get appReasonVariant => 'Этот вариант шахмат не поддерживается.';
+
+  @override
+  String get appReasonUnreadable => 'Не удалось прочитать эту партию.';
+
+  @override
+  String get appReasonEngine => 'Движок остановился.';
+
+  @override
+  String get appMateUnavoidable => 'Мат теперь неизбежен';
+
+  @override
+  String get appLostMate => 'Упущен форсированный мат';
+
+  @override
+  String get appLevelStandard => 'Стандартный';
+
+  @override
+  String get appLevelCustom => 'Свой';
+
+  @override
+  String get appTime => 'Время';
 }

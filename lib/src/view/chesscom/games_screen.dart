@@ -71,7 +71,7 @@ class _GamesScreenState() extends ConsumerState<GamesScreen> {
       appBar: PlatformAppBar(
         title: Semantics(
           button: true,
-          hint: 'Switch player',
+          hint: context.l10n.appSwitchPlayer,
           child: GestureDetector(
             behavior: .opaque,
             onTap: () => showSwitchPlayerSheet(context, ref),
@@ -128,7 +128,6 @@ class _GamesScreenState() extends ConsumerState<GamesScreen> {
               }
               return _Footer(
                 state: value,
-                filter: _filter,
                 isEmpty: games.isEmpty,
                 loadsByItself: _countAtLastLoad == null || games.length > _countAtLastLoad!,
                 onLoadMore: () => _loadMore(games.length),
@@ -145,17 +144,17 @@ class _GamesScreenState() extends ConsumerState<GamesScreen> {
               children: [
                 Text(
                   error is ChessComPlayerNotFound
-                      ? error.toString()
-                      : 'The games could not be loaded from chess.com. Check your connection.',
+                      ? context.l10n.appPlayerNotFound(error.username)
+                      : context.l10n.appGamesNotLoaded,
                   textAlign: .center,
                 ),
                 FilledButton.tonal(
                   onPressed: () => ref.invalidate(chessComGamesControllerProvider(widget.username)),
-                  child: const Text('Try again'),
+                  child: Text(context.l10n.retry),
                 ),
                 TextButton(
                   onPressed: () => showSwitchPlayerSheet(context, ref),
-                  child: const Text('Switch player'),
+                  child: Text(context.l10n.appSwitchPlayer),
                 ),
               ],
             ),
@@ -186,12 +185,7 @@ class const _Filters({
             children: [
               for (final timeClass in [null, ...ChessComTimeClass.values])
                 ChoiceChip(
-                  label: Text(switch (timeClass) {
-                    null => 'All',
-                    // Not "Correspondence", which is the name on Lichess.
-                    .daily => timeClass.label,
-                    _ => timeClass.speed.label(context.l10n),
-                  }),
+                  label: Text(timeClass?.label(context.l10n) ?? context.l10n.appAll),
                   showCheckmark: false,
                   selected: timeClass == selected,
                   onSelected: (_) => onSelected(timeClass),
@@ -200,15 +194,12 @@ class const _Filters({
           ),
         ),
         if (isOffline)
-          const Padding(
-            padding: Styles.bodyPadding,
-            child: Text('Chess.com is out of reach: these are the games already on this device.'),
-          )
+          Padding(padding: Styles.bodyPadding, child: Text(context.l10n.appOffline))
         else if (updatedAt case final updatedAt?)
           Padding(
             padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 4.0),
             child: Text(
-              'Chess.com updated this list ${_updateLabel(updatedAt)}',
+              context.l10n.appLastUpdate(_updateLabel(updatedAt)),
               style: TextStyle(fontSize: 13.0, color: textShade(context, Styles.subtitleOpacity)),
             ),
           ),
@@ -217,18 +208,17 @@ class const _Filters({
   }
 }
 
-/// The time of an update, with its day if it was not today: `at 10:09 PM`, `on Dec 24 at 10:09 PM`.
+/// The time of an update, with its day if it was not today: `10:09 PM`, `Dec 24, 10:09 PM`.
 String _updateLabel(DateTime date) {
   final time = DateFormat.jm().format(date);
   return DateUtils.isSameDay(date, DateTime.now())
-      ? 'at $time'
-      : 'on ${DateFormat.MMMd().format(date)} at $time';
+      ? time
+      : '${DateFormat.MMMd().format(date)}, $time';
 }
 
 /// The end of the list, which loads older games when it is scrolled into view.
 class const _Footer({
   required final ChessComGamesState state,
-  required final ChessComTimeClass? filter,
   required final bool isEmpty,
   required final bool loadsByItself,
   required final VoidCallback onLoadMore,
@@ -239,28 +229,28 @@ class const _Footer({
       WidgetsBinding.instance.addPostFrameCallback((_) => onLoadMore());
     }
 
-    final games = filter == null ? 'games' : '${filter!.label.toLowerCase()} games';
-
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 24.0, horizontal: 16.0),
       child: Column(
         spacing: 8.0,
         children: [
           if (!state.hasMore)
-            Text(isEmpty ? 'No $games.' : 'These are all the $games.')
+            Text(isEmpty ? context.l10n.noGameFound : context.l10n.appAllGamesShown)
           else if (state.isLoadingMore || (loadsByItself && state.loadMoreError == null))
             const CircularProgressIndicator.adaptive()
           else ...[
             Text(
               state.loadMoreError != null
-                  ? 'Older games could not be loaded.'
+                  ? context.l10n.appOlderGamesNotLoaded
                   : isEmpty
-                  ? 'No recent $games.'
-                  : 'No other recent $games.',
+                  ? context.l10n.appNoRecentGames
+                  : context.l10n.appNoOtherRecentGames,
             ),
             FilledButton.tonal(
               onPressed: onLoadMore,
-              child: Text(state.loadMoreError != null ? 'Try again' : 'Look further back'),
+              child: Text(
+                state.loadMoreError != null ? context.l10n.retry : context.l10n.appLookFurtherBack,
+              ),
             ),
           ],
         ],

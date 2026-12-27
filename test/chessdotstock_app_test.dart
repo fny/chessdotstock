@@ -28,11 +28,11 @@ void main() {
       await tester.pumpWidget(await makeTestProviderScope(tester, child: const ChessdotstockApp()));
       await tester.pump();
 
-      expect(find.text('Analyze Chess.com Games with Stockfish'), findsOneWidget);
+      expect(find.text(lookupAppLocalizations(expected).appTitle), findsOneWidget);
       final context = tester.element(find.byType(WelcomeScreen));
       expect(Localizations.localeOf(context), expected);
       if (expected.languageCode == 'en') {
-        expect(context.l10n.preferencesGameBehavior, 'Game behavior');
+        expect(context.l10n.appTitle, 'Analyze Chess.com Games with Stockfish');
       }
     });
   }
@@ -86,13 +86,13 @@ void main() {
     expect(Intl.defaultLocale, 'fr');
 
     await tester.scrollUntilVisible(
-      find.text('Same as the device'),
+      find.text("Comme l'appareil"),
       -200,
       scrollable: find.byType(Scrollable).last,
     );
-    await tester.ensureVisible(find.text('Same as the device'));
+    await tester.ensureVisible(find.text("Comme l'appareil"));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Same as the device'));
+    await tester.tap(find.text("Comme l'appareil"));
     await tester.pumpAndSettle();
     expect(Localizations.localeOf(tester.element(find.byType(LanguageScreen))), const Locale('en'));
     expect(Intl.defaultLocale, 'en_US');

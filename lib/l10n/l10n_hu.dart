@@ -9,24 +9,24 @@ class AppLocalizationsHu extends AppLocalizations {
   AppLocalizationsHu([String locale = 'hu']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'AMOLED fekete';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
+    return 'Biztosan letöltöd az NNUE-fájlt ($param)?';
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'A tábla helye fekvő módban';
 
   @override
   String get mobileBoardSettings => 'Sakktábla-beállítások';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'Sakkmotor';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'Egyéni háttér választása';
 
   @override
   String get mobileClearButton => 'Törlés';
@@ -35,7 +35,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileCustomizeButton => 'Testreszabás';
 
   @override
-  String get mobileNextMistake => 'Next mistake';
+  String get mobileNextMistake => 'Következő hiba';
 
   @override
   String get mobileOkButton => 'OKÉ';
@@ -44,7 +44,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileOpeningExplorerNotAvailableOffline => 'A megnyitás böngésző nem elérhető offline módban.';
 
   @override
-  String get mobilePgnCopied => 'PGN copied.';
+  String get mobilePgnCopied => 'PGN másolva.';
 
   @override
   String get mobilePositionLeft => 'Bal';
@@ -65,10 +65,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileSettingsCustomBackgroundPresets => 'Téma előbeállítások';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'Rajzolt alakzatok színe';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
+  String get mobileSettingsDrawnShapeColorHelp => 'Ez a szín a két ujjal, kézzel rajzolt alakzatokhoz használatos.';
 
   @override
   String get mobileSettingsPickAnImageSwipeToDisplay => 'Húzd oldalra több háttér megjelenítéséhez';
@@ -95,7 +95,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileSettingsTouchFeedbackSubtitle => 'Az eszköz rezgést ad figurák mozgatásakor és ütésekor.';
 
   @override
-  String get mobileShare => 'Share';
+  String get mobileShare => 'Megosztás';
 
   @override
   String get mobileShareGamePGN => 'PGN megosztása';
@@ -104,7 +104,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileShareGameURL => 'Játszma URL megosztása';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'A helyi elemzés PGN-jének megosztása';
 
   @override
   String get mobileSharePositionAsFEN => 'Állás megosztása FEN-ként';
@@ -113,13 +113,13 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileShowComments => 'Megjegyzések megjelenítése';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'A motor változatainak megjelenítése';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'Értékelősáv megjelenítése';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'Kis tábla';
 
   @override
   String get mobileSomethingWentWrong => 'Hiba történt.';
@@ -128,7 +128,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileStopShowingThreat => 'Ne mutasd a fenyegetéseket';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTablebaseOffline => 'A végjáték-adatbázis offline nem érhető el.';
 
   @override
   String get mobileTheme => 'Megjelenés';
@@ -158,9 +158,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get preferencesPgnLetter => 'Betű (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Játék működése';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Hogyan mozgatod a figurákat?';
 
   @override
@@ -182,7 +179,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get waiting => 'Várakozás';
 
   @override
-  String get strength => 'Nehézség';
+  String get strength => 'Erősség';
 
   @override
   String get checkmate => 'Sakk-matt';
@@ -358,7 +355,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get flipBoard => 'Tábla megfordítása';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'Motorbeállítások';
 
   @override
   String get threefoldRepetition => 'Háromszori állásismétlés';
@@ -382,10 +379,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get cancel => 'Mégse';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get whiteRanOutOfTime => 'Világos ideje lejárt';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get blackRanOutOfTime => 'Sötét ideje lejárt';
 
   @override
   String get accept => 'Elfogad';
@@ -424,7 +421,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get advancedSettings => 'Haladó beállítások';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'Leállítás';
 
   @override
   String get movesPlayed => 'Lépések száma';
@@ -639,7 +636,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'Eltávolítás';
 
   @override
   String get studyPgnTags => 'PGN címkék';
@@ -817,7 +814,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get variantHordeTitle => 'Világos nagy számú gyaloggal kezd, sötétnek minden bábuja megvan.';
 
   @override
-  String get variantRacingKings => 'Racing Kings';
+  String get variantRacingKings => 'Királyverseny';
 
   @override
   String get variantRacingKingsTitle => 'Juttasd királyod a tábla túloldalára a győzelemért.';
@@ -829,8 +826,373 @@ class AppLocalizationsHu extends AppLocalizations {
   String get variantCrazyhouseTitle => 'A leütött bábukat vissza lehet helyezni a táblára egy lépés helyett.';
 
   @override
-  String get variantFromPosition => 'From Position';
+  String get variantFromPosition => 'Adott állásból';
 
   @override
-  String get variantFromPositionTitle => 'Standard chess from a custom position';
+  String get variantFromPositionTitle => 'Hagyományos sakk egyéni állásból';
+
+  @override
+  String get inaccuracy => 'Pontatlanság';
+
+  @override
+  String get mistake => 'Hiba';
+
+  @override
+  String get blunder => 'Baklövés';
+
+  @override
+  String get victory => 'Győzelem';
+
+  @override
+  String get defeat => 'Vereség';
+
+  @override
+  String get appTitle => 'Chess.com-játszmák elemzése a Stockfish motorral';
+
+  @override
+  String get appRunsOnDevice => 'Az eszközödön fut';
+
+  @override
+  String get appUsername => 'Chess.com-felhasználónév';
+
+  @override
+  String get appLoadGames => 'Játszmák betöltése';
+
+  @override
+  String get appUsernameRules => 'A felhasználónév csak betűket, számjegyeket, - és _ jelet tartalmaz.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Nincs „$param” nevű játékos a Chess.com oldalon.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Játékosváltás';
+
+  @override
+  String get appAnotherUsername => 'Másik Chess.com-felhasználónév';
+
+  @override
+  String get appAddPlayer => 'Játékos hozzáadása';
+
+  @override
+  String get appGamesNotLoaded => 'A játszmákat nem sikerült betölteni a Chess.com oldalról. Ellenőrizd a kapcsolatot.';
+
+  @override
+  String get appAll => 'Összes';
+
+  @override
+  String get appDaily => 'Napi';
+
+  @override
+  String get appOffline => 'A Chess.com nem érhető el: ezek a játszmák már az eszközön vannak.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'A Chess.com utolsó frissítése: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Ez az összes játszma.';
+
+  @override
+  String get appNoRecentGames => 'Nincsenek friss játszmák.';
+
+  @override
+  String get appNoOtherRecentGames => 'Nincs több friss játszma.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'A régebbi játszmákat nem sikerült betölteni.';
+
+  @override
+  String get appLookFurtherBack => 'Keresés régebbre';
+
+  @override
+  String get appNotSupported => 'Nem támogatott';
+
+  @override
+  String get appAnalyzeGame => 'Játszma elemzése';
+
+  @override
+  String get appCancelAnalysis => 'Elemzés megszakítása';
+
+  @override
+  String get appOpenOnChessCom => 'Megnyitás a Chess.com oldalon';
+
+  @override
+  String get appPausedForBoard => 'Szünetel, amíg a tábla használja a motort';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Állás elemzése: $current / $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Játszma elemzése: $current / $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess-felhő';
+
+  @override
+  String get appWaitingForTurn => 'Ez a játszma a sorára vár.';
+
+  @override
+  String get appAnalyzeNow => 'Elemzés most';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Elemzés: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Újraelemzés: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Szint módosítása';
+
+  @override
+  String get appGetLichessAnalysis => 'Elemzés lekérése a Lichess oldalról';
+
+  @override
+  String get appAnalysisLevel => 'Elemzés szintje';
+
+  @override
+  String get appLevelQuick => 'Gyors';
+
+  @override
+  String get appLevelQuickInfo => 'Megtalálja a nyilvánvaló hibákat';
+
+  @override
+  String get appLevelStandardInfo => 'Jó egyensúly';
+
+  @override
+  String get appLevelStrong => 'Erős';
+
+  @override
+  String get appLevelStrongInfo => 'Hasonló a Lichess elemzéséhez';
+
+  @override
+  String get appLevelDeep => 'Mély';
+
+  @override
+  String get appLevelDeepInfo => 'Összetett állásokhoz';
+
+  @override
+  String get appLevelMaximum => 'Maximális';
+
+  @override
+  String get appLevelMaximumInfo => 'Lassú, és erősen meríti az akkumulátort';
+
+  @override
+  String get appLevelCustomInfo => 'Állíts be saját korlátot';
+
+  @override
+  String get appCustomLimit => 'Egyéni korlát';
+
+  @override
+  String get appNodes => 'Csomópontok';
+
+  @override
+  String appNodesX(String param) {
+    return '$param csomópont';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Csomópontok állásonként';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param csomópont állásonként';
+  }
+
+  @override
+  String get appDepth => 'Mélység';
+
+  @override
+  String get appTimePerPosition => 'Idő állásonként';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param állásonként';
+  }
+
+  @override
+  String get appComputing => 'Számítás';
+
+  @override
+  String get appProcessorCores => 'Processzormagok';
+
+  @override
+  String get appProcessorCoresInfo => 'Több mag gyorsabb, és jobban meríti az akkumulátort.';
+
+  @override
+  String get appProcessorCoresShared => 'Az elemzőtábla is ezeket használja.';
+
+  @override
+  String get appUseLichessCloud => 'A Lichess-felhő használata';
+
+  @override
+  String get appUseLichessCloudInfo => 'Az ismert megnyitások mély értékeléseit a lichess.org oldalról veszi át, ahelyett hogy kiszámolná őket. Az állásokat a neved nélkül küldi el a Lichess felé.';
+
+  @override
+  String get appImportQuestion => 'Importálod ezt a játszmát a Lichess oldalra?';
+
+  @override
+  String get appImportInfo => 'A Lichess a saját szerverein elemezheti a játszmát, de szüksége van egy másolatra. Bárki láthatja, aki ismeri a másolat címét, és nem törölhető.';
+
+  @override
+  String get appImport => 'Importálás';
+
+  @override
+  String get appLichessAnalysisReceived => 'Ez most már a Lichess elemzése.';
+
+  @override
+  String get appNotAnalyzedYet => 'Még nincs elemezve';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Nyisd meg a játszmát a Lichess oldalon, jelentkezz be, és koppints erre: „$param”. Ha elkészült, térj vissza, és kérd le újra az elemzést.';
+  }
+
+  @override
+  String get appOpenLichess => 'Lichess megnyitása';
+
+  @override
+  String get appLichessTooManyRequests => 'Túl sok kérés a Lichess felé. Próbáld újra egy perc múlva.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'A Lichess elutasította a kérést ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'A Lichess nem érhető el.';
+
+  @override
+  String get appAnalysis => 'Elemzés';
+
+  @override
+  String get appBoardEngine => 'Az elemzőtábla motorja';
+
+  @override
+  String get appAppearance => 'Kinézet';
+
+  @override
+  String get appData => 'Adatok';
+
+  @override
+  String get appDeleteAnalyses => 'Elemzések törlése';
+
+  @override
+  String get appDeleteAllAnalyses => 'Minden elemzés törlése';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Elemzett játszmák: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'A ChessDotStock szabad szoftver (GPL-3.0), amely a Lichess Mobile kódjából és a Stockfish motorral készült. Nem áll kapcsolatban a Lichess vagy a Chess.com oldallal.';
+
+  @override
+  String get appOriginalCode => 'Az eredeti Lichess Mobile-kód';
+
+  @override
+  String get appLicenses => 'Licencek';
+
+  @override
+  String get appMovingPieces => 'Bábuk mozgatása';
+
+  @override
+  String get appSameAsDevice => 'Az eszközzel megegyező';
+
+  @override
+  String get appMasterGames => 'Mesterjátszmák';
+
+  @override
+  String get appExplorerError => 'A megnyitási adatokat nem sikerült betölteni.';
+
+  @override
+  String get appNotInTablebase => 'Az állás nincs a végjáték-adatbázisban.';
+
+  @override
+  String get appTablebaseError => 'A végjáték-adatbázis adatait nem sikerült betölteni.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Győzelem vagy döntetlen az 50 lépéses szabállyal';
+
+  @override
+  String get appLossOr50MoveDraw => 'Vereség vagy döntetlen az 50 lépéses szabállyal';
+
+  @override
+  String get appDownloadingNnue => 'NNUE-fájl letöltése folyamatban';
+
+  @override
+  String get appDownloadNnue => 'NNUE-fájl letöltése';
+
+  @override
+  String get appDeleteNnue => 'Használhatatlan NNUE-fájlok törlése';
+
+  @override
+  String get appDeleteNnueInfo => 'A motor nem tudja használni az eszközön lévő egyes NNUE-fájlokat. A törlésük helyet szabadít fel, és újra letöltheted őket.';
+
+  @override
+  String get appEngineEvaluation => 'A motor értékelése';
+
+  @override
+  String get appEngineStopped => 'A sakkmotor nem válaszol. Indítsd újra az alkalmazást, hogy ismét használhasd.';
+
+  @override
+  String get appGreen => 'Zöld';
+
+  @override
+  String get appRed => 'Piros';
+
+  @override
+  String get appBlue => 'Kék';
+
+  @override
+  String get appYellow => 'Sárga';
+
+  @override
+  String get appDimBoard => 'Tábla sötétítése sötét módban';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Nem érhető el, amíg a „$param” be van kapcsolva';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'A játszmát nem sikerült elemezni.';
+
+  @override
+  String get appReasonNoMoves => 'Nincsenek benne lépések.';
+
+  @override
+  String get appReasonVariant => 'Ez a sakkváltozat nem támogatott.';
+
+  @override
+  String get appReasonUnreadable => 'Ezt a játszmát nem sikerült beolvasni.';
+
+  @override
+  String get appReasonEngine => 'A motor leállt.';
+
+  @override
+  String get appMateUnavoidable => 'A matt már elkerülhetetlen';
+
+  @override
+  String get appLostMate => 'Elszalasztott kényszerített matt';
+
+  @override
+  String get appLevelStandard => 'Normál';
+
+  @override
+  String get appLevelCustom => 'Egyéni';
+
+  @override
+  String get appTime => 'Idő';
 }

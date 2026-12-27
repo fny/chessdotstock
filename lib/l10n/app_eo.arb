@@ -36,7 +36,6 @@
   "preferencesPgnPieceNotation": "Mova notado",
   "preferencesChessPieceSymbol": "Ŝakpecaj simboloj",
   "preferencesPgnLetter": "Litero (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Luda konduto",
   "preferencesHowDoYouMovePieces": "Kiel movi pecojn?",
   "preferencesDragPiece": "Ŝovi pecon",
   "puzzleGoodMove": "Bona movo",
@@ -215,5 +214,10 @@
   "variantCrazyhouse": "Frenezeja",
   "variantCrazyhouseTitle": "Kaptitaj pecoj povas esti metitaj denove en la tabulon, anstataŭ fari movon.",
   "variantFromPosition": "Ekde specifa pozicio",
-  "variantFromPositionTitle": "Normala ŝako, komencante el specifa pozicio"
+  "variantFromPositionTitle": "Normala ŝako, komencante el specifa pozicio",
+  "inaccuracy": "Erareto",
+  "mistake": "Eraro",
+  "blunder": "Erarego",
+  "victory": "Venko!",
+  "defeat": "Malvenko"
 }

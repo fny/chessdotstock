@@ -33,7 +33,6 @@
   "preferencesPgnPieceNotation": "Жүрісті жазу тәртібі",
   "preferencesChessPieceSymbol": "Тас таңбасы",
   "preferencesPgnLetter": "Әріптер (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Ойын тәртібі",
   "preferencesHowDoYouMovePieces": "Тасты қалай жүресіз?",
   "preferencesDragPiece": "Тасты тартып",
   "puzzleGoodMove": "Жақсы жүріс",
@@ -185,5 +184,10 @@
   "timeagoNbHoursAgo": "{count, plural, =1{{count} сағат бұрын} other{{count} сағат бұрын}}",
   "timeagoNbDaysAgo": "{count, plural, =1{{count} күн бұрын} other{{count} күн бұрын}}",
   "timeagoNbWeeksAgo": "{count, plural, =1{{count} апта бұрын} other{{count} апта бұрын}}",
-  "timeagoNbMonthsAgo": "{count, plural, =1{{count} ай бұрын} other{{count} ай бұрын}}"
+  "timeagoNbMonthsAgo": "{count, plural, =1{{count} ай бұрын} other{{count} ай бұрын}}",
+  "inaccuracy": "Жеңіл қате",
+  "mistake": "Қателік",
+  "blunder": "Өрескел қателік",
+  "victory": "Жеңіс",
+  "defeat": "Жеңіліс"
 }

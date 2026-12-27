@@ -37,8 +37,8 @@ class const ChessComGameTile({
 
     final (result, resultLabel, color) = switch (game.winner) {
       null => ('½', context.l10n.draw, textShade(context, Styles.subtitleOpacity)),
-      final winner when winner == side => ('▲', 'Won', context.lichessColors.green),
-      _ => ('▼', 'Lost', context.lichessColors.red),
+      final winner when winner == side => ('▲', context.l10n.victory, context.lichessColors.green),
+      _ => ('▼', context.l10n.defeat, context.lichessColors.red),
     };
 
     return ListTile(
@@ -54,16 +54,16 @@ class const ChessComGameTile({
         actions: [
           if (!isRunning && !isWaiting && analysis == null)
             BottomSheetAction(
-              makeLabel: (_) => const Text('Analyze this game'),
+              makeLabel: (context) => Text(context.l10n.appAnalyzeGame),
               onPressed: () => ref.read(localAnalysisServiceProvider.notifier).enqueue([id]),
             ),
           if (isRunning || isWaiting)
             BottomSheetAction(
-              makeLabel: (_) => const Text('Cancel the analysis'),
+              makeLabel: (context) => Text(context.l10n.appCancelAnalysis),
               onPressed: () => ref.read(localAnalysisServiceProvider.notifier).cancel(id),
             ),
           BottomSheetAction(
-            makeLabel: (_) => const Text('Open on chess.com'),
+            makeLabel: (context) => Text(context.l10n.appOpenOnChessCom),
             onPressed: () => launchUrl(Uri.parse(game.url), mode: LaunchMode.externalApplication),
           ),
         ],
@@ -90,9 +90,9 @@ class const ChessComGameTile({
       ),
       subtitle: Text(
         [
-          game.clockLabel,
+          game.clockLabel(context.l10n),
           relativeDate(context.l10n, game.endTime, shortDate: false),
-          if (variant == null) 'Not supported' else ?game.openingName,
+          if (variant == null) context.l10n.appNotSupported else ?game.openingName,
         ].join(' • '),
         maxLines: 1,
         overflow: .ellipsis,
@@ -111,7 +111,7 @@ class const ChessComGameTile({
               semanticLabel: context.l10n.waiting,
             )
           else if (accuracy != null)
-            Text('$accuracy%', semanticsLabel: 'Accuracy: $accuracy%'),
+            Text('$accuracy%', semanticsLabel: '${context.l10n.accuracy}: $accuracy%'),
           Text(
             result,
             semanticsLabel: resultLabel,

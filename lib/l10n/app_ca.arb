@@ -48,7 +48,6 @@
   "preferencesPgnPieceNotation": "Notació de les jugades",
   "preferencesChessPieceSymbol": "Símbol de la peça",
   "preferencesPgnLetter": "Lletra (R, D, T, A, C)",
-  "preferencesGameBehavior": "Comportament durant la partida",
   "preferencesHowDoYouMovePieces": "Com mous les peces?",
   "preferencesDragPiece": "Mou una peça",
   "puzzleGoodMove": "Bona jugada",
@@ -228,5 +227,10 @@
   "variantCrazyhouse": "Passa peces",
   "variantCrazyhouseTitle": "Les peces capturades es poden tornar a ficar al tauler en comptes de moure una peça.",
   "variantFromPosition": "Des de la posició",
-  "variantFromPositionTitle": "Escacs estàndard des d'una posició personalitzada"
+  "variantFromPositionTitle": "Escacs estàndard des d'una posició personalitzada",
+  "inaccuracy": "Imprecisió",
+  "mistake": "Errada",
+  "blunder": "Errada greu",
+  "victory": "Victòria",
+  "defeat": "Derrota"
 }

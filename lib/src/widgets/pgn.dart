@@ -5,12 +5,14 @@ import 'package:dynamic_system_colors/dynamic_system_colors.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/common/uci.dart';
 import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/duration.dart';
+import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/rate_limit.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -248,6 +250,7 @@ class _DebouncedPgnTreeViewState() extends ConsumerState<DebouncedPgnTreeView> {
         shouldShowComputerAnalysis: widget.shouldShowComputerAnalysis,
         shouldShowAnnotations: widget.shouldShowAnnotations,
         shouldShowComments: widget.shouldShowComments,
+        l10n: context.l10n,
         currentMoveKey: currentMoveKey,
         pathToCurrentMove: pathToCurrentMove,
         pathToLiveMove: pathToLiveMove,
@@ -288,6 +291,9 @@ typedef _PgnTreeViewParams = ({
 
   /// How the moves in the tree should be displayed.
   PgnTreeDisplayMode displayMode,
+
+  /// The language of the comments of the computer analysis.
+  AppLocalizations l10n,
 
   /// Key that will we assigned to the widget corresponding to [pathToCurrentMove].
   /// Can be used e.g. to ensure that the current move is visible on the screen.
@@ -466,6 +472,7 @@ class _PgnTreeViewState() extends State<_PgnTreeView> {
           oldWidget.params.shouldShowComputerAnalysis != widget.params.shouldShowComputerAnalysis ||
           oldWidget.params.shouldShowComments != widget.params.shouldShowComments ||
           oldWidget.params.shouldShowAnnotations != widget.params.shouldShowAnnotations ||
+          oldWidget.params.l10n != widget.params.l10n ||
           oldWidget.params.displayMode != widget.params.displayMode,
     );
   }
@@ -487,7 +494,9 @@ class _PgnTreeViewState() extends State<_PgnTreeView> {
               horizontal: kViewHorizontalPadding,
             ),
             child: Text.rich(
-              TextSpan(children: _comments(rootComments, textStyle: _baseTextStyle)),
+              TextSpan(
+                children: _comments(rootComments, l10n: context.l10n, textStyle: _baseTextStyle),
+              ),
             ),
           ),
         ...subtrees
@@ -586,7 +595,7 @@ List<InlineSpan> _moveWithComment(
       ),
     ),
     if (params.shouldShowComments && branch.hasTextComment)
-      ..._comments(branch.textComments, textStyle: textStyle),
+      ..._comments(branch.textComments, l10n: params.l10n, textStyle: textStyle),
   ];
 }
 
@@ -780,7 +789,13 @@ class const _TwoColumnMainlinePart({
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8, horizontal: kViewHorizontalPadding),
             child: Text.rich(
-              TextSpan(children: _comments(lastBranch!.textComments, textStyle: textStyle)),
+              TextSpan(
+                children: _comments(
+                  lastBranch!.textComments,
+                  l10n: context.l10n,
+                  textStyle: textStyle,
+                ),
+              ),
             ),
           ),
       ],
@@ -1309,7 +1324,11 @@ class const _MoveContextMenu({
               horizontal: 16.0,
               vertical: kCommentVerticalPadding,
             ),
-            child: Text(branch.textComments.join(' ')),
+            child: Text(
+              branch.textComments
+                  .map((comment) => analysisCommentLabel(context.l10n, comment))
+                  .join(' '),
+            ),
           ),
         const PlatformDivider(indent: 0),
         if (lineInfo.type != _LineType.mainline) ...[
@@ -1362,10 +1381,14 @@ class const _MoveContextMenu({
   }
 }
 
-List<TextSpan> _comments(Iterable<String> comments, {required TextStyle textStyle}) => comments
+List<TextSpan> _comments(
+  Iterable<String> comments, {
+  required AppLocalizations l10n,
+  required TextStyle textStyle,
+}) => comments
     .map(
       (comment) => TextSpan(
-        text: comment,
+        text: analysisCommentLabel(l10n, comment),
         style: textStyle.copyWith(fontSize: textStyle.fontSize! - 2.0),
       ),
     )

@@ -12,7 +12,6 @@
   "preferencesPgnPieceNotation": "Ėjimų žymėjimas",
   "preferencesChessPieceSymbol": "Šachmatų figūrų simboliai",
   "preferencesPgnLetter": "Raidės (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Žaidimo elgsena",
   "preferencesHowDoYouMovePieces": "Kaip jūs darote ėjimus?",
   "preferencesDragPiece": "Tempiant figūrą",
   "puzzleGoodMove": "Geras ėjimas",
@@ -165,5 +164,10 @@
   "timeagoNbHoursAgo": "{count, plural, =1{Prieš {count} valandą} few{Prieš {count} valandas} many{Prieš {count} valandos} other{Prieš {count} valandų}}",
   "timeagoNbDaysAgo": "{count, plural, =1{Prieš {count} dieną} few{Prieš {count} dienas} many{Prieš {count} dienos} other{Prieš {count} dienų}}",
   "timeagoNbWeeksAgo": "{count, plural, =1{Prieš {count} savaitę} few{Prieš {count} savaites} many{Prieš {count} savaitės} other{Prieš {count} savaičių}}",
-  "timeagoNbMonthsAgo": "{count, plural, =1{Prieš {count} mėnesį} few{Prieš {count} mėnesius} many{Prieš {count} mėnesio} other{Prieš {count} mėnesių}}"
+  "timeagoNbMonthsAgo": "{count, plural, =1{Prieš {count} mėnesį} few{Prieš {count} mėnesius} many{Prieš {count} mėnesio} other{Prieš {count} mėnesių}}",
+  "inaccuracy": "Netikslumas",
+  "mistake": "Klaida",
+  "blunder": "Šiurkšti klaida",
+  "victory": "Pergalė",
+  "defeat": "Pralaimėjimas"
 }

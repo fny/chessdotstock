@@ -141,7 +141,7 @@ class _OpeningExplorerState()
       case AsyncError(:final error):
         debugPrint('SEVERE: [OpeningExplorerView] could not load opening explorer data; $error');
         final message = ref.watch(isDeviceOnlineProvider)
-            ? 'Could not load opening explorer data.'
+            ? context.l10n.appExplorerError
             : context.l10n.mobileOpeningExplorerNotAvailableOffline;
         return _buildListView(children: [ExplorerMessage(message)]);
       case _:

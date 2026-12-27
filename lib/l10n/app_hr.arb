@@ -21,7 +21,6 @@
   "preferencesPgnPieceNotation": "Oznaka poteza",
   "preferencesChessPieceSymbol": "Simbol šahovske figure",
   "preferencesPgnLetter": "Slovo (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Način igre",
   "preferencesHowDoYouMovePieces": "Kako želiš pomicati figure?",
   "preferencesDragPiece": "Povlačenjem figure",
   "puzzleGoodMove": "Dobar potez",
@@ -194,5 +193,10 @@
   "variantCrazyhouse": "Crazyhouse",
   "variantCrazyhouseTitle": "Igrači mogu vratiti pojedene figure na ploču umjesto jednog poteza.",
   "variantFromPosition": "Iz pozicije",
-  "variantFromPositionTitle": "Standardni šah iz prilagođene pozicije"
+  "variantFromPositionTitle": "Standardni šah iz prilagođene pozicije",
+  "inaccuracy": "Nepreciznost",
+  "mistake": "Greška",
+  "blunder": "Gruba greška",
+  "victory": "Pobjeda",
+  "defeat": "Poraz"
 }

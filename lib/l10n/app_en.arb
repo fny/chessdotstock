@@ -55,7 +55,6 @@
   "preferencesPgnPieceNotation": "Move notation",
   "preferencesChessPieceSymbol": "Chess piece symbol",
   "preferencesPgnLetter": "Letter (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Game behavior",
   "preferencesHowDoYouMovePieces": "How do you move pieces?",
   "preferencesDragPiece": "Drag a piece",
   "puzzleGoodMove": "Good move",
@@ -368,5 +367,215 @@
   "variantCrazyhouse": "Crazyhouse",
   "variantCrazyhouseTitle": "Captured pieces can be dropped back on the board instead of moving a piece.",
   "variantFromPosition": "From Position",
-  "variantFromPositionTitle": "Standard chess from a custom position"
+  "variantFromPositionTitle": "Standard chess from a custom position",
+  "inaccuracy": "Inaccuracy",
+  "mistake": "Mistake",
+  "blunder": "Blunder",
+  "victory": "Victory",
+  "defeat": "Defeat",
+  "appTitle": "Analyze Chess.com Games with Stockfish",
+  "appRunsOnDevice": "Runs on your device",
+  "appUsername": "Chess.com username",
+  "appLoadGames": "Load games",
+  "appUsernameRules": "A username only has letters, digits, - and _.",
+  "appPlayerNotFound": "There is no player named “{param}” on Chess.com.",
+  "@appPlayerNotFound": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appSwitchPlayer": "Switch player",
+  "appAnotherUsername": "Another Chess.com username",
+  "appAddPlayer": "Add player",
+  "appGamesNotLoaded": "The games could not be loaded from Chess.com. Check your connection.",
+  "appAll": "All",
+  "appDaily": "Daily",
+  "appOffline": "Chess.com is out of reach: these are the games already on this device.",
+  "appLastUpdate": "Last updated by Chess.com: {param}",
+  "@appLastUpdate": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appAllGamesShown": "These are all the games.",
+  "appNoRecentGames": "No recent games.",
+  "appNoOtherRecentGames": "No other recent games.",
+  "appOlderGamesNotLoaded": "Older games could not be loaded.",
+  "appLookFurtherBack": "Look further back",
+  "appNotSupported": "Not supported",
+  "appAnalyzeGame": "Analyze this game",
+  "appCancelAnalysis": "Cancel the analysis",
+  "appOpenOnChessCom": "Open on Chess.com",
+  "appPausedForBoard": "Paused while the board uses the engine",
+  "appAnalyzingPosition": "Analyzing position {current} of {total}",
+  "@appAnalyzingPosition": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "appAnalyzingGame": "Analyzing game {current} of {total}",
+  "@appAnalyzingGame": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "appLichessCloud": "Lichess cloud",
+  "appWaitingForTurn": "This game is waiting for its turn.",
+  "appAnalyzeNow": "Analyze it now",
+  "appAnalysisBy": "Analysis by {param}",
+  "@appAnalysisBy": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appAnalyzeAgain": "Analyze again: {param}",
+  "@appAnalyzeAgain": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appChangeLevel": "Change the level",
+  "appGetLichessAnalysis": "Get the analysis from Lichess",
+  "appAnalysisLevel": "Analysis Level",
+  "appLevelQuick": "Quick",
+  "appLevelQuickInfo": "Finds the obvious mistakes",
+  "appLevelStandardInfo": "A good balance",
+  "appLevelStrong": "Strong",
+  "appLevelStrongInfo": "Similar to a Lichess analysis",
+  "appLevelDeep": "Deep",
+  "appLevelDeepInfo": "For complex positions",
+  "appLevelMaximum": "Maximum",
+  "appLevelMaximumInfo": "Slow, and hard on the battery",
+  "appLevelCustomInfo": "Set your own limit",
+  "appCustomLimit": "Custom limit",
+  "appNodes": "Nodes",
+  "appNodesX": "{param} nodes",
+  "@appNodesX": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appNodesPerPosition": "Nodes per position",
+  "appNodesPerPositionX": "{param} nodes per position",
+  "@appNodesPerPositionX": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appDepth": "Depth",
+  "appTimePerPosition": "Time per position",
+  "appPerPositionX": "{param} per position",
+  "@appPerPositionX": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appComputing": "Computing",
+  "appProcessorCores": "Processor cores",
+  "appProcessorCoresInfo": "More cores are faster, and use more battery.",
+  "appProcessorCoresShared": "Also used by the analysis board.",
+  "appUseLichessCloud": "Use the Lichess cloud",
+  "appUseLichessCloudInfo": "Takes deep evaluations of known openings from lichess.org instead of computing them. The positions are sent to Lichess, without your name.",
+  "appImportQuestion": "Import this game to Lichess?",
+  "appImportInfo": "Lichess can analyze the game on its servers, but it needs a copy of it. Anyone with the address of the copy will be able to see it, and it cannot be deleted.",
+  "appImport": "Import",
+  "appLichessAnalysisReceived": "This is now the analysis from Lichess.",
+  "appNotAnalyzedYet": "Not analyzed yet",
+  "appNotAnalyzedYetInfo": "Open the game on Lichess, sign in, and tap “{param}”. Once it is done, come back and get the analysis again.",
+  "@appNotAnalyzedYetInfo": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appOpenLichess": "Open Lichess",
+  "appLichessTooManyRequests": "Too many requests to Lichess. Try again in a minute.",
+  "appLichessRefused": "Lichess refused the request ({param}).",
+  "@appLichessRefused": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appLichessUnreachable": "Lichess could not be reached.",
+  "appAnalysis": "Analysis",
+  "appBoardEngine": "Analysis board engine",
+  "appAppearance": "Appearance",
+  "appData": "Data",
+  "appDeleteAnalyses": "Delete the analyses",
+  "appDeleteAllAnalyses": "Delete all the analyses",
+  "appAnalyzedGames": "Analyzed games: {param}",
+  "@appAnalyzedGames": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appAboutInfo": "ChessDotStock is free software (GPL-3.0), made from the code of Lichess Mobile and with Stockfish. It is not affiliated with Lichess or Chess.com.",
+  "appOriginalCode": "Original Lichess Mobile code",
+  "appLicenses": "Licenses",
+  "appMovingPieces": "Moving pieces",
+  "appSameAsDevice": "Same as the device",
+  "appMasterGames": "Games of masters",
+  "appExplorerError": "Could not load opening explorer data.",
+  "appNotInTablebase": "Position not in tablebase.",
+  "appTablebaseError": "Could not load tablebase data.",
+  "appWinOr50MoveDraw": "Win or 50 move draw",
+  "appLossOr50MoveDraw": "Loss or 50 move draw",
+  "appDownloadingNnue": "Downloading NNUE file",
+  "appDownloadNnue": "Download NNUE file",
+  "appDeleteNnue": "Delete unusable NNUE files",
+  "appDeleteNnueInfo": "Some NNUE files on this device cannot be used by the engine. Deleting them frees up space and lets you download them again.",
+  "appEngineEvaluation": "Engine evaluation",
+  "appEngineStopped": "The chess engine stopped responding. Please restart the app to use it again.",
+  "appGreen": "Green",
+  "appRed": "Red",
+  "appBlue": "Blue",
+  "appYellow": "Yellow",
+  "appDimBoard": "Dim board in dark mode",
+  "appDimBoardInfo": "Not available while “{param}” is on",
+  "@appDimBoardInfo": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "appGameNotAnalyzed": "Could not analyze the game.",
+  "appReasonNoMoves": "It has no moves.",
+  "appReasonVariant": "This chess variant is not supported.",
+  "appReasonUnreadable": "This game could not be read.",
+  "appReasonEngine": "The engine stopped.",
+  "appMateUnavoidable": "Checkmate is now unavoidable",
+  "appLostMate": "Lost forced checkmate sequence",
+  "appLevelStandard": "Standard",
+  "appLevelCustom": "Custom",
+  "appTime": "Time"
 }

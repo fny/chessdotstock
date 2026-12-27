@@ -22,7 +22,7 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
     );
 
     return PlatformScaffold(
-      appBar: const PlatformAppBar(title: Text('Analysis Level')),
+      appBar: PlatformAppBar(title: Text(context.l10n.appAnalysisLevel)),
       body: ListView(
         children: [
           ListSection(
@@ -32,12 +32,12 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
               for (final strength in PrecomputeStrength.values)
                 ListTile(
                   selected: strength == prefs.strength,
-                  title: Text(strength.label),
+                  title: Text(strength.label(context.l10n)),
                   subtitle: Text(
                     [
-                      strength.description,
+                      strength.description(context.l10n),
                       if (strength != PrecomputeStrength.custom)
-                        '${nodeCountLabel(strength.nodes)} nodes',
+                        context.l10n.appNodesX(nodeCountLabel(strength.nodes)),
                     ].join(' • '),
                   ),
                   trailing: strength == prefs.strength ? const Icon(Icons.check) : null,
@@ -47,7 +47,7 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
           ),
           if (prefs.strength == PrecomputeStrength.custom)
             ListSection(
-              header: const SettingsSectionTitle('Custom limit'),
+              header: SettingsSectionTitle(context.l10n.appCustomLimit),
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
@@ -56,7 +56,7 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
                     expandedInsets: EdgeInsets.zero,
                     segments: [
                       for (final kind in PrecomputeLimitKind.values)
-                        ButtonSegment(value: kind, label: Text(kind.label)),
+                        ButtonSegment(value: kind, label: Text(kind.label(context.l10n))),
                     ],
                     selected: {prefs.limitKind},
                     onSelectionChanged: (kinds) => notifier.setLimitKind(kinds.first),
@@ -67,21 +67,21 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
                   key: ValueKey(prefs.limitKind),
                   child: switch (prefs.limitKind) {
                     PrecomputeLimitKind.nodes => SliderSettingsTile(
-                      title: const Text('Nodes per position'),
+                      title: Text(context.l10n.appNodesPerPosition),
                       value: prefs.nodes.toDouble(),
                       values: kPrecomputeNodesChoices.map((nodes) => nodes.toDouble()).toList(),
                       labelBuilder: (nodes) => nodeCountLabel(nodes.toInt()),
                       onChangeEnd: (nodes) => notifier.setNodes(nodes.toInt()),
                     ),
                     PrecomputeLimitKind.depth => SliderSettingsTile(
-                      title: const Text('Depth'),
+                      title: Text(context.l10n.appDepth),
                       labelBuilder: (depth) => '${depth.toInt()}',
                       value: prefs.depth.toDouble(),
                       values: kPrecomputeDepthChoices.map((depth) => depth.toDouble()).toList(),
                       onChangeEnd: (depth) => notifier.setDepth(depth.toInt()),
                     ),
                     PrecomputeLimitKind.time => SliderSettingsTile(
-                      title: const Text('Time per position'),
+                      title: Text(context.l10n.appTimePerPosition),
                       value: prefs.milliseconds.toDouble(),
                       values: kPrecomputeTimeChoices.map((time) => time.toDouble()).toList(),
                       labelBuilder: secondsLabel,
@@ -92,13 +92,14 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
               ],
             ),
           ListSection(
-            header: const SettingsSectionTitle('Computing'),
+            header: SettingsSectionTitle(context.l10n.appComputing),
             children: [
               if (maxEngineCores > 1)
                 SliderSettingsTile(
-                  title: const Text('Processor cores'),
+                  title: Text(context.l10n.appProcessorCores),
                   labelBuilder: (cores) => '${cores.toInt()}',
-                  explanation: 'Also used by the analysis board. More cores are faster, and use more battery.',
+                  explanation:
+                      '${context.l10n.appProcessorCoresShared} ${context.l10n.appProcessorCoresInfo}',
                   value: cores.toDouble(),
                   values: List.generate(maxEngineCores, (index) => index + 1.0),
                   onChangeEnd: (cores) => ref
@@ -106,12 +107,8 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
                       .setEngineCores(cores.toInt()),
                 ),
               SwitchSettingTile(
-                title: const Text('Use the Lichess cloud'),
-                subtitle: const Text(
-                  'Takes deep evaluations of known openings from lichess.org instead of computing '
-                  'them. The positions are sent to Lichess, without your name.',
-                  maxLines: 5,
-                ),
+                title: Text(context.l10n.appUseLichessCloud),
+                subtitle: Text(context.l10n.appUseLichessCloudInfo, maxLines: 8),
                 value: prefs.useCloud,
                 onChanged: (_) => notifier.toggleCloud(),
               ),

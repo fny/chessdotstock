@@ -9,30 +9,30 @@ class AppLocalizationsHi extends AppLocalizations {
   AppLocalizationsHi([String locale = 'hi']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'AMOLED काला';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
+    return 'क्या आप वाकई NNUE फ़ाइल ($param) डाउनलोड करना चाहते हैं?';
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'लैंडस्केप मोड में बिसात की जगह';
 
   @override
   String get mobileBoardSettings => 'बोर्ड सेटिंग्स';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'शतरंज इंजन';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'अपनी पसंद की पृष्ठभूमि चुनें';
 
   @override
   String get mobileClearButton => 'सब हटाएं';
 
   @override
-  String get mobileCustomizeButton => 'Customize';
+  String get mobileCustomizeButton => 'अनुकूलित करें';
 
   @override
   String get mobileNextMistake => 'अगली गलती';
@@ -41,10 +41,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileOkButton => 'ठीक है';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Opening Explorer is not available offline.';
+  String get mobileOpeningExplorerNotAvailableOffline => 'ओपनिंग एक्सप्लोरर ऑफ़लाइन उपलब्ध नहीं है।';
 
   @override
-  String get mobilePgnCopied => 'PGN copied.';
+  String get mobilePgnCopied => 'PGN कॉपी हो गया।';
 
   @override
   String get mobilePositionLeft => 'बाएँ';
@@ -65,10 +65,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileSettingsCustomBackgroundPresets => 'प्रीसेट';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'बनाई गई आकृतियों का रंग';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
+  String get mobileSettingsDrawnShapeColorHelp => 'यह रंग दो उँगलियों से हाथ से बनाई गई आकृतियों के लिए है।';
 
   @override
   String get mobileSettingsPickAnImageSwipeToDisplay => 'अन्य पृष्ठभूमि प्रदर्शित करने के लिए स्वाइप करें';
@@ -95,7 +95,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileSettingsTouchFeedbackSubtitle => 'सक्षम होने पर, जब आप कोई मोहरा हटाएंगे या लेंगे तो डिवाइस शीघ्र ही कंपन करेगा।';
 
   @override
-  String get mobileShare => 'Share';
+  String get mobileShare => 'शेयर करें';
 
   @override
   String get mobileShareGamePGN => 'पीजीएन शेयर करें';
@@ -104,7 +104,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileShareGameURL => 'गेम यूआरएल शेयर करें';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'स्थानीय विश्लेषण का PGN शेयर करें';
 
   @override
   String get mobileSharePositionAsFEN => 'पोजीशन एफईएन के तरह शेयर करें';
@@ -113,22 +113,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileShowComments => 'कमेंट्स देखें';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'इंजन की लाइनें दिखाएँ';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'मूल्यांकन गेज दिखाएँ';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'छोटी बिसात';
 
   @override
   String get mobileSomethingWentWrong => 'कुछ गड़बड़ हो गई।';
 
   @override
-  String get mobileStopShowingThreat => 'Stop showing threat';
+  String get mobileStopShowingThreat => 'खतरा दिखाना बंद करें';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTablebaseOffline => 'टेबलबेस ऑफ़लाइन उपलब्ध नहीं है।';
 
   @override
   String get mobileTheme => 'थीम';
@@ -156,9 +156,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get preferencesPgnLetter => 'अक्षर (K, Q, R, B, N)';
-
-  @override
-  String get preferencesGameBehavior => 'खेल का व्यवहार';
 
   @override
   String get preferencesHowDoYouMovePieces => 'आप टुकड़ों को कैसे चलाते हैं?';
@@ -346,10 +343,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get multipleLines => 'एकाधिक पंक्तियाँ';
 
   @override
-  String get searchTime => 'Search time';
+  String get searchTime => 'खोज का समय';
 
   @override
-  String get searchTimeDescription => 'Set time to evaluate fresh positions';
+  String get searchTimeDescription => 'नई स्थितियों के मूल्यांकन का समय तय करें';
 
   @override
   String get moveTimes => 'चाल समय';
@@ -358,13 +355,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get flipBoard => 'बोर्ड पलटें';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'इंजन की सेटिंग';
 
   @override
   String get threefoldRepetition => 'तीन बार दोहराव';
 
   @override
-  String get drawClaimed => 'Draw claimed';
+  String get drawClaimed => 'ड्रॉ का दावा किया गया';
 
   @override
   String get draw => 'खेल बराबरी पे समाप्त';
@@ -382,10 +379,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cancel => 'रद्द करें';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get whiteRanOutOfTime => 'सफ़ेद का समय समाप्त हो गया';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get blackRanOutOfTime => 'काले का समय समाप्त हो गया';
 
   @override
   String get accept => 'स्वीकार करें';
@@ -424,7 +421,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get advancedSettings => 'एडव्हान्स सेटिंग्ज';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'रोकें';
 
   @override
   String get movesPlayed => 'चालें चलायीं';
@@ -454,10 +451,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get averageCentipawnLoss => 'सामान्य हार गया';
 
   @override
-  String get accuracy => 'Accuracy';
+  String get accuracy => 'सटीकता';
 
   @override
-  String get toggleGlyphAnnotations => 'Toggle move annotations';
+  String get toggleGlyphAnnotations => 'चालों के चिह्न दिखाएँ/छिपाएँ';
 
   @override
   String get viewTheSolution => 'समाधान देखें';
@@ -478,13 +475,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dark => 'काला';
 
   @override
-  String get deviceTheme => 'Device theme';
+  String get deviceTheme => 'डिवाइस की थीम';
 
   @override
-  String get board => 'Board';
+  String get board => 'बिसात';
 
   @override
-  String get boardReset => 'Reset colors to default';
+  String get boardReset => 'रंग डिफ़ॉल्ट पर रीसेट करें';
 
   @override
   String get pieceSet => 'मोहरे';
@@ -563,13 +560,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get endgame => 'एंडगेम';
 
   @override
-  String get ultraBullet => 'UltraBullet';
+  String get ultraBullet => 'अल्ट्राबुलेट';
 
   @override
-  String get bullet => 'Bullet';
+  String get bullet => 'बुलेट';
 
   @override
-  String get blitz => 'Blitz';
+  String get blitz => 'ब्लिट्ज़';
 
   @override
   String get rapid => 'रैपिड';
@@ -639,7 +636,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'हटाएँ';
 
   @override
   String get studyPgnTags => 'PGN टैग';
@@ -778,7 +775,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get variantStandard => 'मानक';
 
   @override
-  String get variantStandardTitle => 'Standard rules of chess (FIDE)';
+  String get variantStandardTitle => 'शतरंज के मानक नियम (FIDE)';
 
   @override
   String get variantChess960 => 'Chess960';
@@ -790,47 +787,412 @@ class AppLocalizationsHi extends AppLocalizations {
   String get variantKingOfTheHill => 'पहाड़ी का राजा';
 
   @override
-  String get variantKingOfTheHillTitle => 'Bring your King to the center to win the game.';
+  String get variantKingOfTheHillTitle => 'खेल जीतने के लिए अपने राजा को बीच में लाएँ।';
 
   @override
-  String get variantThreeCheck => 'Three-Check';
+  String get variantThreeCheck => 'तीन शह';
 
   @override
   String get variantThreeCheckTitle => 'गेम जीतने के लिए अपने प्रतिद्वंद्वी को 3 बार जांचें ।';
 
   @override
-  String get variantAntichess => 'Antichess';
+  String get variantAntichess => 'एंटीचेस';
 
   @override
-  String get variantAntichessTitle => 'Lose all your pieces (or get stalemated) to win the game.';
+  String get variantAntichessTitle => 'खेल जीतने के लिए अपने सभी मोहरे गँवा दें (या गतिरोध पाएँ)।';
 
   @override
-  String get variantAtomic => 'Atomic';
+  String get variantAtomic => 'एटॉमिक';
 
   @override
-  String get variantAtomicTitle => 'Nuke your opponent\'s king to win.';
+  String get variantAtomicTitle => 'जीतने के लिए विरोधी के राजा को विस्फोट से उड़ा दें।';
 
   @override
-  String get variantHorde => 'Horde';
+  String get variantHorde => 'होर्ड';
 
   @override
-  String get variantHordeTitle => 'One side has a large number of pawns, the other has a normal army.';
+  String get variantHordeTitle => 'एक पक्ष के पास बहुत सारे प्यादे हैं, दूसरे के पास सामान्य सेना।';
 
   @override
   String get variantRacingKings => 'रेसिंग किंग्स';
 
   @override
-  String get variantRacingKingsTitle => 'Get your king to the other side of the board to win.';
+  String get variantRacingKingsTitle => 'जीतने के लिए अपने राजा को बिसात के दूसरे छोर तक पहुँचाएँ।';
 
   @override
-  String get variantCrazyhouse => 'Crazyhouse';
+  String get variantCrazyhouse => 'क्रेज़ीहाउस';
 
   @override
   String get variantCrazyhouseTitle => 'पकड़े गए टुकड़ों को एक टुकड़े को हिलाने के बजाय बोर्ड पर वापस गिराया जा सकता है ।';
 
   @override
-  String get variantFromPosition => 'From Position';
+  String get variantFromPosition => 'चुनी हुई स्थिति से';
 
   @override
   String get variantFromPositionTitle => 'एक कस्टम स्थिति से मानक शतरंज';
+
+  @override
+  String get inaccuracy => 'गलती';
+
+  @override
+  String get mistake => 'ग़लती';
+
+  @override
+  String get blunder => 'भयंकर गलती';
+
+  @override
+  String get victory => 'जीत!';
+
+  @override
+  String get defeat => 'हार';
+
+  @override
+  String get appTitle => 'Chess.com की बाज़ियों का Stockfish से विश्लेषण करें';
+
+  @override
+  String get appRunsOnDevice => 'आपके डिवाइस पर चलता है';
+
+  @override
+  String get appUsername => 'Chess.com का यूज़रनेम';
+
+  @override
+  String get appLoadGames => 'बाज़ियाँ लोड करें';
+
+  @override
+  String get appUsernameRules => 'यूज़रनेम में केवल अक्षर, अंक, - और _ होते हैं।';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com पर “$param” नाम का कोई खिलाड़ी नहीं है।';
+  }
+
+  @override
+  String get appSwitchPlayer => 'खिलाड़ी बदलें';
+
+  @override
+  String get appAnotherUsername => 'Chess.com का दूसरा यूज़रनेम';
+
+  @override
+  String get appAddPlayer => 'खिलाड़ी जोड़ें';
+
+  @override
+  String get appGamesNotLoaded => 'Chess.com से बाज़ियाँ लोड नहीं हो सकीं। अपना कनेक्शन जाँचें।';
+
+  @override
+  String get appAll => 'सभी';
+
+  @override
+  String get appDaily => 'दैनिक';
+
+  @override
+  String get appOffline => 'Chess.com तक पहुँच नहीं है: ये वे बाज़ियाँ हैं जो पहले से इस डिवाइस पर हैं।';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com का पिछला अपडेट: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'ये सभी बाज़ियाँ हैं।';
+
+  @override
+  String get appNoRecentGames => 'कोई हालिया बाज़ी नहीं।';
+
+  @override
+  String get appNoOtherRecentGames => 'कोई और हालिया बाज़ी नहीं।';
+
+  @override
+  String get appOlderGamesNotLoaded => 'पुरानी बाज़ियाँ लोड नहीं हो सकीं।';
+
+  @override
+  String get appLookFurtherBack => 'और पीछे खोजें';
+
+  @override
+  String get appNotSupported => 'समर्थित नहीं';
+
+  @override
+  String get appAnalyzeGame => 'इस बाज़ी का विश्लेषण करें';
+
+  @override
+  String get appCancelAnalysis => 'विश्लेषण रद्द करें';
+
+  @override
+  String get appOpenOnChessCom => 'Chess.com पर खोलें';
+
+  @override
+  String get appPausedForBoard => 'बिसात के इंजन इस्तेमाल करने तक रुका हुआ है';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return '$total में से स्थिति $current का विश्लेषण हो रहा है';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return '$total में से बाज़ी $current का विश्लेषण हो रहा है';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess क्लाउड';
+
+  @override
+  String get appWaitingForTurn => 'यह बाज़ी अपनी बारी का इंतज़ार कर रही है।';
+
+  @override
+  String get appAnalyzeNow => 'अभी विश्लेषण करें';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'विश्लेषण: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'फिर से विश्लेषण करें: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'स्तर बदलें';
+
+  @override
+  String get appGetLichessAnalysis => 'Lichess से विश्लेषण पाएँ';
+
+  @override
+  String get appAnalysisLevel => 'विश्लेषण का स्तर';
+
+  @override
+  String get appLevelQuick => 'तेज़';
+
+  @override
+  String get appLevelQuickInfo => 'स्पष्ट गलतियाँ ढूँढता है';
+
+  @override
+  String get appLevelStandardInfo => 'अच्छा संतुलन';
+
+  @override
+  String get appLevelStrong => 'मज़बूत';
+
+  @override
+  String get appLevelStrongInfo => 'Lichess के विश्लेषण जैसा';
+
+  @override
+  String get appLevelDeep => 'गहरा';
+
+  @override
+  String get appLevelDeepInfo => 'जटिल स्थितियों के लिए';
+
+  @override
+  String get appLevelMaximum => 'अधिकतम';
+
+  @override
+  String get appLevelMaximumInfo => 'धीमा, और बैटरी ज़्यादा खर्च करता है';
+
+  @override
+  String get appLevelCustomInfo => 'अपनी सीमा तय करें';
+
+  @override
+  String get appCustomLimit => 'अपनी सीमा';
+
+  @override
+  String get appNodes => 'नोड';
+
+  @override
+  String appNodesX(String param) {
+    return '$param नोड';
+  }
+
+  @override
+  String get appNodesPerPosition => 'प्रति स्थिति नोड';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'प्रति स्थिति $param नोड';
+  }
+
+  @override
+  String get appDepth => 'गहराई';
+
+  @override
+  String get appTimePerPosition => 'प्रति स्थिति समय';
+
+  @override
+  String appPerPositionX(String param) {
+    return 'प्रति स्थिति $param';
+  }
+
+  @override
+  String get appComputing => 'गणना';
+
+  @override
+  String get appProcessorCores => 'प्रोसेसर कोर';
+
+  @override
+  String get appProcessorCoresInfo => 'ज़्यादा कोर तेज़ होते हैं और ज़्यादा बैटरी खर्च करते हैं।';
+
+  @override
+  String get appProcessorCoresShared => 'विश्लेषण बिसात भी इनका इस्तेमाल करती है।';
+
+  @override
+  String get appUseLichessCloud => 'Lichess क्लाउड का इस्तेमाल करें';
+
+  @override
+  String get appUseLichessCloudInfo => 'जाने-माने ओपनिंग के गहरे मूल्यांकन खुद गणना करने के बजाय lichess.org से लेता है। स्थितियाँ आपके नाम के बिना Lichess को भेजी जाती हैं।';
+
+  @override
+  String get appImportQuestion => 'यह बाज़ी Lichess में इंपोर्ट करें?';
+
+  @override
+  String get appImportInfo => 'Lichess अपने सर्वर पर बाज़ी का विश्लेषण कर सकता है, लेकिन उसे इसकी एक कॉपी चाहिए। जिसके पास कॉपी का पता होगा वह उसे देख सकेगा, और उसे हटाया नहीं जा सकता।';
+
+  @override
+  String get appImport => 'इंपोर्ट करें';
+
+  @override
+  String get appLichessAnalysisReceived => 'अब यह Lichess का विश्लेषण है।';
+
+  @override
+  String get appNotAnalyzedYet => 'अभी विश्लेषण नहीं हुआ';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Lichess पर बाज़ी खोलें, साइन इन करें और “$param” पर टैप करें। पूरा होने पर वापस आएँ और विश्लेषण फिर से लें।';
+  }
+
+  @override
+  String get appOpenLichess => 'Lichess खोलें';
+
+  @override
+  String get appLichessTooManyRequests => 'Lichess को बहुत ज़्यादा अनुरोध भेजे गए। एक मिनट बाद फिर कोशिश करें।';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess ने अनुरोध अस्वीकार कर दिया ($param)।';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess तक पहुँचा नहीं जा सका।';
+
+  @override
+  String get appAnalysis => 'विश्लेषण';
+
+  @override
+  String get appBoardEngine => 'विश्लेषण बिसात का इंजन';
+
+  @override
+  String get appAppearance => 'दिखावट';
+
+  @override
+  String get appData => 'डेटा';
+
+  @override
+  String get appDeleteAnalyses => 'विश्लेषण हटाएँ';
+
+  @override
+  String get appDeleteAllAnalyses => 'सभी विश्लेषण हटाएँ';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'विश्लेषित बाज़ियाँ: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock एक मुक्त सॉफ़्टवेयर (GPL-3.0) है, जो Lichess Mobile के कोड और Stockfish से बना है। इसका Lichess या Chess.com से कोई संबंध नहीं है।';
+
+  @override
+  String get appOriginalCode => 'Lichess Mobile का मूल कोड';
+
+  @override
+  String get appLicenses => 'लाइसेंस';
+
+  @override
+  String get appMovingPieces => 'मोहरे चलाना';
+
+  @override
+  String get appSameAsDevice => 'डिवाइस जैसा';
+
+  @override
+  String get appMasterGames => 'मास्टर खिलाड़ियों की बाज़ियाँ';
+
+  @override
+  String get appExplorerError => 'ओपनिंग एक्सप्लोरर का डेटा लोड नहीं हो सका।';
+
+  @override
+  String get appNotInTablebase => 'यह स्थिति टेबलबेस में नहीं है।';
+
+  @override
+  String get appTablebaseError => 'टेबलबेस का डेटा लोड नहीं हो सका।';
+
+  @override
+  String get appWinOr50MoveDraw => 'जीत या 50 चालों के नियम से ड्रॉ';
+
+  @override
+  String get appLossOr50MoveDraw => 'हार या 50 चालों के नियम से ड्रॉ';
+
+  @override
+  String get appDownloadingNnue => 'NNUE फ़ाइल डाउनलोड हो रही है';
+
+  @override
+  String get appDownloadNnue => 'NNUE फ़ाइल डाउनलोड करें';
+
+  @override
+  String get appDeleteNnue => 'बेकार NNUE फ़ाइलें हटाएँ';
+
+  @override
+  String get appDeleteNnueInfo => 'इस डिवाइस की कुछ NNUE फ़ाइलें इंजन इस्तेमाल नहीं कर सकता। उन्हें हटाने से जगह खाली होती है और आप उन्हें फिर से डाउनलोड कर सकते हैं।';
+
+  @override
+  String get appEngineEvaluation => 'इंजन का मूल्यांकन';
+
+  @override
+  String get appEngineStopped => 'शतरंज इंजन ने जवाब देना बंद कर दिया है। इसे फिर से इस्तेमाल करने के लिए ऐप दोबारा शुरू करें।';
+
+  @override
+  String get appGreen => 'हरा';
+
+  @override
+  String get appRed => 'लाल';
+
+  @override
+  String get appBlue => 'नीला';
+
+  @override
+  String get appYellow => 'पीला';
+
+  @override
+  String get appDimBoard => 'डार्क मोड में बिसात मंद करें';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return '“$param” चालू रहने पर उपलब्ध नहीं';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'बाज़ी का विश्लेषण नहीं हो सका।';
+
+  @override
+  String get appReasonNoMoves => 'इसमें कोई चाल नहीं है।';
+
+  @override
+  String get appReasonVariant => 'शतरंज का यह प्रकार समर्थित नहीं है।';
+
+  @override
+  String get appReasonUnreadable => 'यह बाज़ी पढ़ी नहीं जा सकी।';
+
+  @override
+  String get appReasonEngine => 'इंजन रुक गया।';
+
+  @override
+  String get appMateUnavoidable => 'अब शह और मात टल नहीं सकती';
+
+  @override
+  String get appLostMate => 'जबरन मात का क्रम गँवा दिया';
+
+  @override
+  String get appLevelStandard => 'मानक';
+
+  @override
+  String get appLevelCustom => 'कस्टम';
+
+  @override
+  String get appTime => 'समय';
 }

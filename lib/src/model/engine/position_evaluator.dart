@@ -44,10 +44,6 @@ const kEngineBackgroundReleaseDelay = Duration(minutes: 1);
 /// The minimum delay between two engine failure messages shown to the user.
 const _kUserNotificationThrottle = Duration(seconds: 10);
 
-/// The message shown to the user when the engine is gone for good.
-const _kUnrecoverableEngineMessage =
-    'The chess engine stopped responding. Please restart the app to use it again.';
-
 /// The evaluator for one [EvaluationContext] — one game, study, puzzle or offline game.
 ///
 /// Per context rather than app-wide, so results never have to be demultiplexed: a screen watching
@@ -660,7 +656,7 @@ class PositionEvaluator(
       return;
     }
 
-    ref.read(uiEventBusProvider).emit(const ShowErrorEvent(_kUnrecoverableEngineMessage));
+    ref.read(uiEventBusProvider).emit(ShowErrorEvent((l10n) => l10n.appEngineStopped));
     _lastUserNotification = now;
   }
 

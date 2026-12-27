@@ -125,7 +125,7 @@ class _EvalGaugeState() extends State<_EvalGauge> {
       curve: Curves.ease,
       builder: (BuildContext context, double value, Widget? child) {
         return Semantics(
-          label: 'Engine evaluation',
+          label: context.l10n.appEngineEvaluation,
           value: evalDisplay ?? context.l10n.loadingEngine,
           child: RepaintBoundary(
             child: Container(

@@ -37,7 +37,6 @@
   "preferencesPgnPieceNotation": "Zapis potez",
   "preferencesChessPieceSymbol": "Simbol figur",
   "preferencesPgnLetter": "Črke (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Posebnosti igre",
   "preferencesHowDoYouMovePieces": "Kako premikate figure?",
   "preferencesDragPiece": "Potegni figuro",
   "puzzleGoodMove": "Dobra poteza",
@@ -214,5 +213,10 @@
   "variantRacingKings": "Dirkanje kraljev",
   "variantRacingKingsTitle": "Premakni svojega kralja na drugo stran plošče, da zmagaš.",
   "variantCrazyhouse": "Nora hiša",
-  "variantCrazyhouseTitle": "Zajete figure lahko namesto premikanja figure spustite nazaj na šahovnico."
+  "variantCrazyhouseTitle": "Zajete figure lahko namesto premikanja figure spustite nazaj na šahovnico.",
+  "inaccuracy": "Nenatančnost",
+  "mistake": "Napaka",
+  "blunder": "Spodrsljaj",
+  "victory": "Zmaga",
+  "defeat": "Poraz"
 }

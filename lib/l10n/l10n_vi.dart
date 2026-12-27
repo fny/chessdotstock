@@ -9,7 +9,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'Đen AMOLED';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
@@ -156,9 +156,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get preferencesPgnLetter => 'Ký tự (K, Q, R, B, N)';
-
-  @override
-  String get preferencesGameBehavior => 'Thao tác chơi';
 
   @override
   String get preferencesHowDoYouMovePieces => 'Bạn di chuyển quân như thế nào?';
@@ -817,4 +814,369 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Cờ tiêu chuẩn từ một thế trận tùy chỉnh';
+
+  @override
+  String get inaccuracy => 'Không chính xác';
+
+  @override
+  String get mistake => 'Sai lầm';
+
+  @override
+  String get blunder => 'Sai lầm nghiêm trọng';
+
+  @override
+  String get victory => 'Chiến thắng';
+
+  @override
+  String get defeat => 'Thua';
+
+  @override
+  String get appTitle => 'Phân tích ván cờ Chess.com bằng Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Chạy trên thiết bị của bạn';
+
+  @override
+  String get appUsername => 'Tên người dùng Chess.com';
+
+  @override
+  String get appLoadGames => 'Tải ván cờ';
+
+  @override
+  String get appUsernameRules => 'Tên người dùng chỉ gồm chữ cái, chữ số, - và _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Không có người chơi nào tên “$param” trên Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Đổi người chơi';
+
+  @override
+  String get appAnotherUsername => 'Tên người dùng Chess.com khác';
+
+  @override
+  String get appAddPlayer => 'Thêm người chơi';
+
+  @override
+  String get appGamesNotLoaded => 'Không thể tải ván cờ từ Chess.com. Hãy kiểm tra kết nối.';
+
+  @override
+  String get appAll => 'Tất cả';
+
+  @override
+  String get appDaily => 'Hằng ngày';
+
+  @override
+  String get appOffline => 'Không thể truy cập Chess.com: đây là các ván cờ đã có trên thiết bị này.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com cập nhật lần cuối: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Đây là tất cả các ván cờ.';
+
+  @override
+  String get appNoRecentGames => 'Không có ván cờ gần đây.';
+
+  @override
+  String get appNoOtherRecentGames => 'Không còn ván cờ gần đây nào khác.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Không thể tải các ván cờ cũ hơn.';
+
+  @override
+  String get appLookFurtherBack => 'Tìm xa hơn về trước';
+
+  @override
+  String get appNotSupported => 'Không được hỗ trợ';
+
+  @override
+  String get appAnalyzeGame => 'Phân tích ván cờ này';
+
+  @override
+  String get appCancelAnalysis => 'Hủy phân tích';
+
+  @override
+  String get appOpenOnChessCom => 'Mở trên Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Tạm dừng khi bàn cờ đang dùng động cơ';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Đang phân tích thế cờ $current trên $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Đang phân tích ván cờ $current trên $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Đám mây Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Ván cờ này đang chờ đến lượt.';
+
+  @override
+  String get appAnalyzeNow => 'Phân tích ngay';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Phân tích bởi $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Phân tích lại: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Đổi mức độ';
+
+  @override
+  String get appGetLichessAnalysis => 'Lấy phân tích từ Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Mức độ phân tích';
+
+  @override
+  String get appLevelQuick => 'Nhanh';
+
+  @override
+  String get appLevelQuickInfo => 'Tìm ra các lỗi rõ ràng';
+
+  @override
+  String get appLevelStandardInfo => 'Cân bằng tốt';
+
+  @override
+  String get appLevelStrong => 'Mạnh';
+
+  @override
+  String get appLevelStrongInfo => 'Tương tự phân tích của Lichess';
+
+  @override
+  String get appLevelDeep => 'Sâu';
+
+  @override
+  String get appLevelDeepInfo => 'Dành cho thế cờ phức tạp';
+
+  @override
+  String get appLevelMaximum => 'Tối đa';
+
+  @override
+  String get appLevelMaximumInfo => 'Chậm và tốn nhiều pin';
+
+  @override
+  String get appLevelCustomInfo => 'Tự đặt giới hạn';
+
+  @override
+  String get appCustomLimit => 'Giới hạn tùy chỉnh';
+
+  @override
+  String get appNodes => 'Nút';
+
+  @override
+  String appNodesX(String param) {
+    return '$param nút';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Số nút mỗi thế cờ';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param nút mỗi thế cờ';
+  }
+
+  @override
+  String get appDepth => 'Độ sâu';
+
+  @override
+  String get appTimePerPosition => 'Thời gian mỗi thế cờ';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param mỗi thế cờ';
+  }
+
+  @override
+  String get appComputing => 'Tính toán';
+
+  @override
+  String get appProcessorCores => 'Nhân bộ xử lý';
+
+  @override
+  String get appProcessorCoresInfo => 'Nhiều nhân hơn thì nhanh hơn và tốn pin hơn.';
+
+  @override
+  String get appProcessorCoresShared => 'Bàn cờ phân tích cũng dùng thiết lập này.';
+
+  @override
+  String get appUseLichessCloud => 'Dùng đám mây Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Lấy các đánh giá sâu của những khai cuộc phổ biến từ lichess.org thay vì tự tính. Các thế cờ được gửi đến Lichess mà không kèm tên của bạn.';
+
+  @override
+  String get appImportQuestion => 'Nhập ván cờ này vào Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess có thể phân tích ván cờ trên máy chủ của mình, nhưng cần một bản sao. Bất kỳ ai có địa chỉ của bản sao đều xem được, và không thể xóa bản sao đó.';
+
+  @override
+  String get appImport => 'Nhập';
+
+  @override
+  String get appLichessAnalysisReceived => 'Đây hiện là phân tích từ Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Chưa được phân tích';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Mở ván cờ trên Lichess, đăng nhập rồi chạm vào “$param”. Khi hoàn tất, hãy quay lại và lấy phân tích lần nữa.';
+  }
+
+  @override
+  String get appOpenLichess => 'Mở Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Quá nhiều yêu cầu đến Lichess. Hãy thử lại sau một phút.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess đã từ chối yêu cầu ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Không thể kết nối đến Lichess.';
+
+  @override
+  String get appAnalysis => 'Phân tích';
+
+  @override
+  String get appBoardEngine => 'Động cơ của bàn cờ phân tích';
+
+  @override
+  String get appAppearance => 'Hiển thị';
+
+  @override
+  String get appData => 'Dữ liệu';
+
+  @override
+  String get appDeleteAnalyses => 'Xóa các phân tích';
+
+  @override
+  String get appDeleteAllAnalyses => 'Xóa tất cả các phân tích';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Số ván cờ đã phân tích: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock là phần mềm tự do (GPL-3.0), được làm từ mã nguồn của Lichess Mobile và dùng Stockfish. Ứng dụng không liên kết với Lichess hay Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Mã nguồn gốc của Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Giấy phép';
+
+  @override
+  String get appMovingPieces => 'Di chuyển quân cờ';
+
+  @override
+  String get appSameAsDevice => 'Giống thiết bị';
+
+  @override
+  String get appMasterGames => 'Ván cờ của các kiện tướng';
+
+  @override
+  String get appExplorerError => 'Không thể tải dữ liệu khai cuộc.';
+
+  @override
+  String get appNotInTablebase => 'Thế cờ không có trong bảng cờ tàn.';
+
+  @override
+  String get appTablebaseError => 'Không thể tải dữ liệu bảng cờ tàn.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Thắng hoặc hòa theo luật 50 nước';
+
+  @override
+  String get appLossOr50MoveDraw => 'Thua hoặc hòa theo luật 50 nước';
+
+  @override
+  String get appDownloadingNnue => 'Đang tải xuống tệp NNUE';
+
+  @override
+  String get appDownloadNnue => 'Tải xuống tệp NNUE';
+
+  @override
+  String get appDeleteNnue => 'Xóa các tệp NNUE không dùng được';
+
+  @override
+  String get appDeleteNnueInfo => 'Động cơ không thể dùng một số tệp NNUE trên thiết bị này. Xóa chúng sẽ giải phóng dung lượng và cho phép bạn tải lại.';
+
+  @override
+  String get appEngineEvaluation => 'Đánh giá của động cơ';
+
+  @override
+  String get appEngineStopped => 'Động cơ cờ vua đã ngừng phản hồi. Hãy khởi động lại ứng dụng để dùng lại.';
+
+  @override
+  String get appGreen => 'Xanh lá';
+
+  @override
+  String get appRed => 'Đỏ';
+
+  @override
+  String get appBlue => 'Xanh dương';
+
+  @override
+  String get appYellow => 'Vàng';
+
+  @override
+  String get appDimBoard => 'Làm tối bàn cờ ở chế độ tối';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Không khả dụng khi “$param” đang bật';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Không thể phân tích ván cờ.';
+
+  @override
+  String get appReasonNoMoves => 'Ván cờ không có nước đi nào.';
+
+  @override
+  String get appReasonVariant => 'Biến thể cờ vua này không được hỗ trợ.';
+
+  @override
+  String get appReasonUnreadable => 'Không thể đọc ván cờ này.';
+
+  @override
+  String get appReasonEngine => 'Động cơ đã dừng.';
+
+  @override
+  String get appMateUnavoidable => 'Giờ không thể tránh khỏi bị chiếu hết';
+
+  @override
+  String get appLostMate => 'Bỏ lỡ chuỗi chiếu hết bắt buộc';
+
+  @override
+  String get appLevelStandard => 'Tiêu chuẩn';
+
+  @override
+  String get appLevelCustom => 'Tùy chỉnh';
+
+  @override
+  String get appTime => 'Thời gian';
 }

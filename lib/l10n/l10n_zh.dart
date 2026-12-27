@@ -158,9 +158,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get preferencesPgnLetter => '字母 (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => '对局行为';
-
-  @override
   String get preferencesHowDoYouMovePieces => '您想如何移动棋子？';
 
   @override
@@ -817,6 +814,371 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => '来自自定义局面的标准国际象棋';
+
+  @override
+  String get inaccuracy => '失准';
+
+  @override
+  String get mistake => '错着';
+
+  @override
+  String get blunder => '败着';
+
+  @override
+  String get victory => '胜局';
+
+  @override
+  String get defeat => '负局';
+
+  @override
+  String get appTitle => '用 Stockfish 分析 Chess.com 对局';
+
+  @override
+  String get appRunsOnDevice => '在您的设备上运行';
+
+  @override
+  String get appUsername => 'Chess.com 用户名';
+
+  @override
+  String get appLoadGames => '加载对局';
+
+  @override
+  String get appUsernameRules => '用户名只能包含字母、数字、- 和 _。';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com 上没有名为“$param”的棋手。';
+  }
+
+  @override
+  String get appSwitchPlayer => '切换棋手';
+
+  @override
+  String get appAnotherUsername => '其他 Chess.com 用户名';
+
+  @override
+  String get appAddPlayer => '添加棋手';
+
+  @override
+  String get appGamesNotLoaded => '无法从 Chess.com 加载对局。请检查网络连接。';
+
+  @override
+  String get appAll => '全部';
+
+  @override
+  String get appDaily => '每日棋';
+
+  @override
+  String get appOffline => '无法访问 Chess.com：以下是此设备上已有的对局。';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com 上次更新：$param';
+  }
+
+  @override
+  String get appAllGamesShown => '以上是全部对局。';
+
+  @override
+  String get appNoRecentGames => '没有近期对局。';
+
+  @override
+  String get appNoOtherRecentGames => '没有其他近期对局。';
+
+  @override
+  String get appOlderGamesNotLoaded => '无法加载更早的对局。';
+
+  @override
+  String get appLookFurtherBack => '继续往前查找';
+
+  @override
+  String get appNotSupported => '不支持';
+
+  @override
+  String get appAnalyzeGame => '分析此对局';
+
+  @override
+  String get appCancelAnalysis => '取消分析';
+
+  @override
+  String get appOpenOnChessCom => '在 Chess.com 上打开';
+
+  @override
+  String get appPausedForBoard => '棋盘正在使用引擎，分析已暂停';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return '正在分析局面 $current/$total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return '正在分析对局 $current/$total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess 云端';
+
+  @override
+  String get appWaitingForTurn => '此对局正在排队等待。';
+
+  @override
+  String get appAnalyzeNow => '立即分析';
+
+  @override
+  String appAnalysisBy(String param) {
+    return '分析引擎：$param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return '重新分析：$param';
+  }
+
+  @override
+  String get appChangeLevel => '更改级别';
+
+  @override
+  String get appGetLichessAnalysis => '获取 Lichess 的分析';
+
+  @override
+  String get appAnalysisLevel => '分析级别';
+
+  @override
+  String get appLevelQuick => '快速';
+
+  @override
+  String get appLevelQuickInfo => '找出明显的错误';
+
+  @override
+  String get appLevelStandardInfo => '均衡之选';
+
+  @override
+  String get appLevelStrong => '强';
+
+  @override
+  String get appLevelStrongInfo => '与 Lichess 的分析相近';
+
+  @override
+  String get appLevelDeep => '深入';
+
+  @override
+  String get appLevelDeepInfo => '适合复杂局面';
+
+  @override
+  String get appLevelMaximum => '最高';
+
+  @override
+  String get appLevelMaximumInfo => '速度慢，且耗电量大';
+
+  @override
+  String get appLevelCustomInfo => '自行设定限制';
+
+  @override
+  String get appCustomLimit => '自定义限制';
+
+  @override
+  String get appNodes => '节点数';
+
+  @override
+  String appNodesX(String param) {
+    return '$param 节点';
+  }
+
+  @override
+  String get appNodesPerPosition => '每个局面的节点数';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '每个局面 $param 节点';
+  }
+
+  @override
+  String get appDepth => '深度';
+
+  @override
+  String get appTimePerPosition => '每个局面的时间';
+
+  @override
+  String appPerPositionX(String param) {
+    return '每个局面 $param';
+  }
+
+  @override
+  String get appComputing => '计算';
+
+  @override
+  String get appProcessorCores => '处理器核心';
+
+  @override
+  String get appProcessorCoresInfo => '核心越多，速度越快，耗电也越多。';
+
+  @override
+  String get appProcessorCoresShared => '分析棋盘也使用此设置。';
+
+  @override
+  String get appUseLichessCloud => '使用 Lichess 云端';
+
+  @override
+  String get appUseLichessCloudInfo => '从 lichess.org 获取常见开局的深度评估，而不是自行计算。局面会发送给 Lichess，但不包含您的名字。';
+
+  @override
+  String get appImportQuestion => '将此对局导入 Lichess？';
+
+  @override
+  String get appImportInfo => 'Lichess 可以在其服务器上分析此对局，但需要一份副本。任何拥有副本地址的人都能看到它，而且无法删除。';
+
+  @override
+  String get appImport => '导入';
+
+  @override
+  String get appLichessAnalysisReceived => '现在显示的是 Lichess 的分析。';
+
+  @override
+  String get appNotAnalyzedYet => '尚未分析';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return '在 Lichess 上打开此对局，登录后点按“$param”。分析完成后，返回此处重新获取。';
+  }
+
+  @override
+  String get appOpenLichess => '打开 Lichess';
+
+  @override
+  String get appLichessTooManyRequests => '向 Lichess 发送的请求过多。请一分钟后重试。';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess 拒绝了请求（$param）。';
+  }
+
+  @override
+  String get appLichessUnreachable => '无法连接到 Lichess。';
+
+  @override
+  String get appAnalysis => '分析';
+
+  @override
+  String get appBoardEngine => '分析棋盘引擎';
+
+  @override
+  String get appAppearance => '外观';
+
+  @override
+  String get appData => '数据';
+
+  @override
+  String get appDeleteAnalyses => '删除分析';
+
+  @override
+  String get appDeleteAllAnalyses => '删除所有分析';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return '已分析的对局：$param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock 是自由软件（GPL-3.0），基于 Lichess Mobile 的代码并使用 Stockfish 制作。它与 Lichess 或 Chess.com 没有关联。';
+
+  @override
+  String get appOriginalCode => 'Lichess Mobile 原始代码';
+
+  @override
+  String get appLicenses => '许可证';
+
+  @override
+  String get appMovingPieces => '移动棋子';
+
+  @override
+  String get appSameAsDevice => '与设备相同';
+
+  @override
+  String get appMasterGames => '大师对局';
+
+  @override
+  String get appExplorerError => '无法加载开局浏览器数据。';
+
+  @override
+  String get appNotInTablebase => '残局库中没有此局面。';
+
+  @override
+  String get appTablebaseError => '无法加载残局库数据。';
+
+  @override
+  String get appWinOr50MoveDraw => '获胜或因 50 步规则和棋';
+
+  @override
+  String get appLossOr50MoveDraw => '落败或因 50 步规则和棋';
+
+  @override
+  String get appDownloadingNnue => '正在下载 NNUE 文件';
+
+  @override
+  String get appDownloadNnue => '下载 NNUE 文件';
+
+  @override
+  String get appDeleteNnue => '删除无法使用的 NNUE 文件';
+
+  @override
+  String get appDeleteNnueInfo => '引擎无法使用此设备上的部分 NNUE 文件。删除它们可以释放空间，并可重新下载。';
+
+  @override
+  String get appEngineEvaluation => '引擎评估';
+
+  @override
+  String get appEngineStopped => '国际象棋引擎已停止响应。请重新启动应用以继续使用。';
+
+  @override
+  String get appGreen => '绿色';
+
+  @override
+  String get appRed => '红色';
+
+  @override
+  String get appBlue => '蓝色';
+
+  @override
+  String get appYellow => '黄色';
+
+  @override
+  String get appDimBoard => '深色模式下调暗棋盘';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return '“$param”开启时不可用';
+  }
+
+  @override
+  String get appGameNotAnalyzed => '无法分析此对局。';
+
+  @override
+  String get appReasonNoMoves => '对局中没有着法。';
+
+  @override
+  String get appReasonVariant => '不支持此国际象棋变体。';
+
+  @override
+  String get appReasonUnreadable => '无法读取此对局。';
+
+  @override
+  String get appReasonEngine => '引擎已停止。';
+
+  @override
+  String get appMateUnavoidable => '将杀已不可避免';
+
+  @override
+  String get appLostMate => '错失强制将杀';
+
+  @override
+  String get appLevelStandard => '标准';
+
+  @override
+  String get appLevelCustom => '自定义';
+
+  @override
+  String get appTime => '时间';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -880,6 +1242,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileSettingsCustomBackgroundPresets => '預設集';
 
   @override
+  String get mobileSettingsDrawnShapeColor => '繪製圖形的顏色';
+
+  @override
+  String get mobileSettingsDrawnShapeColorHelp => '此顏色用於以兩指手繪的圖形。';
+
+  @override
   String get mobileSettingsPickAnImageSwipeToDisplay => '滑動以顯示其他背景';
 
   @override
@@ -913,16 +1281,31 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileShareGameURL => '分享對局網址';
 
   @override
+  String get mobileShareLocalAnalysisPgn => '分享本機分析的 PGN';
+
+  @override
   String get mobileSharePositionAsFEN => '以 FEN 分享棋局位置';
 
   @override
   String get mobileShowComments => '顯示留言';
 
   @override
+  String get mobileShowEngineLines => '顯示引擎變化';
+
+  @override
+  String get mobileShowEvaluationGauge => '顯示評估條';
+
+  @override
+  String get mobileSmallBoard => '小棋盤';
+
+  @override
   String get mobileSomethingWentWrong => '發生了一些問題。';
 
   @override
   String get mobileStopShowingThreat => '停止顯示威脅';
+
+  @override
+  String get mobileTablebaseOffline => '殘局庫無法離線使用。';
 
   @override
   String get mobileTheme => '佈景主題';
@@ -950,9 +1333,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get preferencesPgnLetter => '字母 (K, Q, R, B, N)';
-
-  @override
-  String get preferencesGameBehavior => '對局行為';
 
   @override
   String get preferencesHowDoYouMovePieces => '移動棋子方式？';
@@ -1218,6 +1598,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get advancedSettings => '進階設定';
 
   @override
+  String get stop => '停止';
+
+  @override
   String get movesPlayed => '步數';
 
   @override
@@ -1425,6 +1808,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String get studyRemove => '移除';
+
+  @override
   String get studyPgnTags => 'PGN 標籤';
 
   @override
@@ -1605,4 +1991,369 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get variantFromPositionTitle => '從自訂局面開始的標準西洋棋';
+
+  @override
+  String get inaccuracy => '輕微失誤';
+
+  @override
+  String get mistake => '錯誤';
+
+  @override
+  String get blunder => '漏著';
+
+  @override
+  String get victory => '勝利';
+
+  @override
+  String get defeat => '戰敗';
+
+  @override
+  String get appTitle => '用 Stockfish 分析 Chess.com 棋局';
+
+  @override
+  String get appRunsOnDevice => '在您的裝置上執行';
+
+  @override
+  String get appUsername => 'Chess.com 使用者名稱';
+
+  @override
+  String get appLoadGames => '載入棋局';
+
+  @override
+  String get appUsernameRules => '使用者名稱只能包含字母、數字、- 和 _。';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com 上沒有名為「$param」的棋手。';
+  }
+
+  @override
+  String get appSwitchPlayer => '切換棋手';
+
+  @override
+  String get appAnotherUsername => '其他 Chess.com 使用者名稱';
+
+  @override
+  String get appAddPlayer => '新增棋手';
+
+  @override
+  String get appGamesNotLoaded => '無法從 Chess.com 載入棋局。請檢查網路連線。';
+
+  @override
+  String get appAll => '全部';
+
+  @override
+  String get appDaily => '每日棋';
+
+  @override
+  String get appOffline => '無法連上 Chess.com：以下是此裝置上已有的棋局。';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com 上次更新：$param';
+  }
+
+  @override
+  String get appAllGamesShown => '以上是所有棋局。';
+
+  @override
+  String get appNoRecentGames => '沒有近期棋局。';
+
+  @override
+  String get appNoOtherRecentGames => '沒有其他近期棋局。';
+
+  @override
+  String get appOlderGamesNotLoaded => '無法載入更早的棋局。';
+
+  @override
+  String get appLookFurtherBack => '繼續往前尋找';
+
+  @override
+  String get appNotSupported => '不支援';
+
+  @override
+  String get appAnalyzeGame => '分析此棋局';
+
+  @override
+  String get appCancelAnalysis => '取消分析';
+
+  @override
+  String get appOpenOnChessCom => '在 Chess.com 上開啟';
+
+  @override
+  String get appPausedForBoard => '棋盤正在使用引擎，分析已暫停';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return '正在分析局面 $current/$total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return '正在分析棋局 $current/$total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess 雲端';
+
+  @override
+  String get appWaitingForTurn => '此棋局正在排隊等候。';
+
+  @override
+  String get appAnalyzeNow => '立即分析';
+
+  @override
+  String appAnalysisBy(String param) {
+    return '分析引擎：$param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return '重新分析：$param';
+  }
+
+  @override
+  String get appChangeLevel => '變更等級';
+
+  @override
+  String get appGetLichessAnalysis => '取得 Lichess 的分析';
+
+  @override
+  String get appAnalysisLevel => '分析等級';
+
+  @override
+  String get appLevelQuick => '快速';
+
+  @override
+  String get appLevelQuickInfo => '找出明顯的錯誤';
+
+  @override
+  String get appLevelStandardInfo => '均衡之選';
+
+  @override
+  String get appLevelStrong => '強';
+
+  @override
+  String get appLevelStrongInfo => '與 Lichess 的分析相近';
+
+  @override
+  String get appLevelDeep => '深入';
+
+  @override
+  String get appLevelDeepInfo => '適合複雜局面';
+
+  @override
+  String get appLevelMaximum => '最高';
+
+  @override
+  String get appLevelMaximumInfo => '速度慢，且耗電量大';
+
+  @override
+  String get appLevelCustomInfo => '自行設定限制';
+
+  @override
+  String get appCustomLimit => '自訂限制';
+
+  @override
+  String get appNodes => '節點數';
+
+  @override
+  String appNodesX(String param) {
+    return '$param 節點';
+  }
+
+  @override
+  String get appNodesPerPosition => '每個局面的節點數';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '每個局面 $param 節點';
+  }
+
+  @override
+  String get appDepth => '深度';
+
+  @override
+  String get appTimePerPosition => '每個局面的時間';
+
+  @override
+  String appPerPositionX(String param) {
+    return '每個局面 $param';
+  }
+
+  @override
+  String get appComputing => '運算';
+
+  @override
+  String get appProcessorCores => '處理器核心';
+
+  @override
+  String get appProcessorCoresInfo => '核心越多，速度越快，耗電也越多。';
+
+  @override
+  String get appProcessorCoresShared => '分析棋盤也使用此設定。';
+
+  @override
+  String get appUseLichessCloud => '使用 Lichess 雲端';
+
+  @override
+  String get appUseLichessCloudInfo => '從 lichess.org 取得常見開局的深度評估，而不是自行計算。局面會傳送給 Lichess，但不包含您的名字。';
+
+  @override
+  String get appImportQuestion => '將此棋局匯入 Lichess？';
+
+  @override
+  String get appImportInfo => 'Lichess 可以在其伺服器上分析此棋局，但需要一份副本。任何擁有副本網址的人都能看到它，而且無法刪除。';
+
+  @override
+  String get appImport => '匯入';
+
+  @override
+  String get appLichessAnalysisReceived => '現在顯示的是 Lichess 的分析。';
+
+  @override
+  String get appNotAnalyzedYet => '尚未分析';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return '在 Lichess 上開啟此棋局，登入後點一下「$param」。分析完成後，返回此處重新取得。';
+  }
+
+  @override
+  String get appOpenLichess => '開啟 Lichess';
+
+  @override
+  String get appLichessTooManyRequests => '向 Lichess 傳送的要求過多。請一分鐘後再試。';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess 拒絕了要求（$param）。';
+  }
+
+  @override
+  String get appLichessUnreachable => '無法連上 Lichess。';
+
+  @override
+  String get appAnalysis => '分析';
+
+  @override
+  String get appBoardEngine => '分析棋盤引擎';
+
+  @override
+  String get appAppearance => '外觀';
+
+  @override
+  String get appData => '資料';
+
+  @override
+  String get appDeleteAnalyses => '刪除分析';
+
+  @override
+  String get appDeleteAllAnalyses => '刪除所有分析';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return '已分析的棋局：$param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock 是自由軟體（GPL-3.0），以 Lichess Mobile 的程式碼為基礎並使用 Stockfish 製作。它與 Lichess 或 Chess.com 沒有關聯。';
+
+  @override
+  String get appOriginalCode => 'Lichess Mobile 原始程式碼';
+
+  @override
+  String get appLicenses => '授權條款';
+
+  @override
+  String get appMovingPieces => '移動棋子';
+
+  @override
+  String get appSameAsDevice => '與裝置相同';
+
+  @override
+  String get appMasterGames => '大師棋局';
+
+  @override
+  String get appExplorerError => '無法載入開局瀏覽器資料。';
+
+  @override
+  String get appNotInTablebase => '殘局庫中沒有此局面。';
+
+  @override
+  String get appTablebaseError => '無法載入殘局庫資料。';
+
+  @override
+  String get appWinOr50MoveDraw => '獲勝或因 50 步規則和棋';
+
+  @override
+  String get appLossOr50MoveDraw => '落敗或因 50 步規則和棋';
+
+  @override
+  String get appDownloadingNnue => '正在下載 NNUE 檔案';
+
+  @override
+  String get appDownloadNnue => '下載 NNUE 檔案';
+
+  @override
+  String get appDeleteNnue => '刪除無法使用的 NNUE 檔案';
+
+  @override
+  String get appDeleteNnueInfo => '引擎無法使用此裝置上的部分 NNUE 檔案。刪除它們可以釋出空間，並可重新下載。';
+
+  @override
+  String get appEngineEvaluation => '引擎評估';
+
+  @override
+  String get appEngineStopped => '西洋棋引擎已停止回應。請重新啟動應用程式以繼續使用。';
+
+  @override
+  String get appGreen => '綠色';
+
+  @override
+  String get appRed => '紅色';
+
+  @override
+  String get appBlue => '藍色';
+
+  @override
+  String get appYellow => '黃色';
+
+  @override
+  String get appDimBoard => '深色模式下調暗棋盤';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return '「$param」開啟時無法使用';
+  }
+
+  @override
+  String get appGameNotAnalyzed => '無法分析此棋局。';
+
+  @override
+  String get appReasonNoMoves => '棋局中沒有棋步。';
+
+  @override
+  String get appReasonVariant => '不支援此西洋棋變體。';
+
+  @override
+  String get appReasonUnreadable => '無法讀取此棋局。';
+
+  @override
+  String get appReasonEngine => '引擎已停止。';
+
+  @override
+  String get appMateUnavoidable => '將死已無法避免';
+
+  @override
+  String get appLostMate => '錯失強制將死';
+
+  @override
+  String get appLevelStandard => '標準';
+
+  @override
+  String get appLevelCustom => '自訂';
+
+  @override
+  String get appTime => '時間';
 }

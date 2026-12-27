@@ -27,7 +27,7 @@ class const LanguageScreen({super.key}) extends ConsumerWidget {
             choices: [null, ..._locales],
             selectedItem: selected,
             titleBuilder: (locale) =>
-                Text(locale == null ? 'Same as the device' : localeName(locale)),
+                Text(locale == null ? context.l10n.appSameAsDevice : localeName(locale)),
             onSelectedItemChanged: ref.read(generalPreferencesProvider.notifier).setLocale,
           ),
         ],

@@ -158,9 +158,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get preferencesPgnLetter => '알파벳 (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => '게임 동작';
-
-  @override
   String get preferencesHowDoYouMovePieces => '기물을 어떻게 움직이나요?';
 
   @override
@@ -182,7 +179,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get waiting => '기다리는 중';
 
   @override
-  String get strength => '난이도';
+  String get strength => '강도';
 
   @override
   String get checkmate => '체크메이트';
@@ -817,4 +814,369 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => '사용자가 지정한 포지션으로 시작하는 일반 체스';
+
+  @override
+  String get inaccuracy => '부정확한 수';
+
+  @override
+  String get mistake => '실수';
+
+  @override
+  String get blunder => '블런더';
+
+  @override
+  String get victory => '승리';
+
+  @override
+  String get defeat => '패배';
+
+  @override
+  String get appTitle => 'Stockfish로 Chess.com 대국 분석';
+
+  @override
+  String get appRunsOnDevice => '내 기기에서 실행됩니다';
+
+  @override
+  String get appUsername => 'Chess.com 사용자 이름';
+
+  @override
+  String get appLoadGames => '대국 불러오기';
+
+  @override
+  String get appUsernameRules => '사용자 이름에는 문자, 숫자, -, _만 사용할 수 있습니다.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com에 “$param”(이)라는 플레이어가 없습니다.';
+  }
+
+  @override
+  String get appSwitchPlayer => '플레이어 변경';
+
+  @override
+  String get appAnotherUsername => '다른 Chess.com 사용자 이름';
+
+  @override
+  String get appAddPlayer => '플레이어 추가';
+
+  @override
+  String get appGamesNotLoaded => 'Chess.com에서 대국을 불러오지 못했습니다. 연결을 확인하세요.';
+
+  @override
+  String get appAll => '전체';
+
+  @override
+  String get appDaily => '데일리';
+
+  @override
+  String get appOffline => 'Chess.com에 연결할 수 없습니다. 이 기기에 이미 있는 대국을 표시합니다.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com 마지막 업데이트: $param';
+  }
+
+  @override
+  String get appAllGamesShown => '모든 대국을 표시했습니다.';
+
+  @override
+  String get appNoRecentGames => '최근 대국이 없습니다.';
+
+  @override
+  String get appNoOtherRecentGames => '다른 최근 대국이 없습니다.';
+
+  @override
+  String get appOlderGamesNotLoaded => '이전 대국을 불러오지 못했습니다.';
+
+  @override
+  String get appLookFurtherBack => '더 이전 대국 찾기';
+
+  @override
+  String get appNotSupported => '지원되지 않음';
+
+  @override
+  String get appAnalyzeGame => '이 대국 분석';
+
+  @override
+  String get appCancelAnalysis => '분석 취소';
+
+  @override
+  String get appOpenOnChessCom => 'Chess.com에서 열기';
+
+  @override
+  String get appPausedForBoard => '보드가 엔진을 사용하는 동안 일시 중지됨';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return '포지션 분석 중: $current/$total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return '대국 분석 중: $current/$total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess 클라우드';
+
+  @override
+  String get appWaitingForTurn => '이 대국은 차례를 기다리고 있습니다.';
+
+  @override
+  String get appAnalyzeNow => '지금 분석';
+
+  @override
+  String appAnalysisBy(String param) {
+    return '분석 엔진: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return '다시 분석: $param';
+  }
+
+  @override
+  String get appChangeLevel => '수준 변경';
+
+  @override
+  String get appGetLichessAnalysis => 'Lichess에서 분석 가져오기';
+
+  @override
+  String get appAnalysisLevel => '분석 수준';
+
+  @override
+  String get appLevelQuick => '빠름';
+
+  @override
+  String get appLevelQuickInfo => '뚜렷한 실수를 찾습니다';
+
+  @override
+  String get appLevelStandardInfo => '적절한 균형';
+
+  @override
+  String get appLevelStrong => '강함';
+
+  @override
+  String get appLevelStrongInfo => 'Lichess 분석과 비슷함';
+
+  @override
+  String get appLevelDeep => '깊음';
+
+  @override
+  String get appLevelDeepInfo => '복잡한 포지션용';
+
+  @override
+  String get appLevelMaximum => '최대';
+
+  @override
+  String get appLevelMaximumInfo => '느리고 배터리 소모가 큼';
+
+  @override
+  String get appLevelCustomInfo => '직접 한도를 설정하세요';
+
+  @override
+  String get appCustomLimit => '사용자 지정 한도';
+
+  @override
+  String get appNodes => '노드';
+
+  @override
+  String appNodesX(String param) {
+    return '$param 노드';
+  }
+
+  @override
+  String get appNodesPerPosition => '포지션당 노드 수';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '포지션당 $param 노드';
+  }
+
+  @override
+  String get appDepth => '깊이';
+
+  @override
+  String get appTimePerPosition => '포지션당 시간';
+
+  @override
+  String appPerPositionX(String param) {
+    return '포지션당 $param';
+  }
+
+  @override
+  String get appComputing => '연산';
+
+  @override
+  String get appProcessorCores => '프로세서 코어';
+
+  @override
+  String get appProcessorCoresInfo => '코어가 많을수록 빠르지만 배터리를 더 많이 사용합니다.';
+
+  @override
+  String get appProcessorCoresShared => '분석 보드에서도 사용됩니다.';
+
+  @override
+  String get appUseLichessCloud => 'Lichess 클라우드 사용';
+
+  @override
+  String get appUseLichessCloudInfo => '잘 알려진 오프닝의 깊은 평가를 직접 계산하지 않고 lichess.org에서 가져옵니다. 포지션은 사용자 이름 없이 Lichess로 전송됩니다.';
+
+  @override
+  String get appImportQuestion => '이 대국을 Lichess로 가져올까요?';
+
+  @override
+  String get appImportInfo => 'Lichess는 자체 서버에서 대국을 분석할 수 있지만 대국의 사본이 필요합니다. 사본의 주소를 아는 사람은 누구나 볼 수 있으며, 사본은 삭제할 수 없습니다.';
+
+  @override
+  String get appImport => '가져오기';
+
+  @override
+  String get appLichessAnalysisReceived => '이제 Lichess의 분석이 표시됩니다.';
+
+  @override
+  String get appNotAnalyzedYet => '아직 분석되지 않음';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Lichess에서 대국을 열고 로그인한 다음 “$param”을(를) 누르세요. 완료되면 돌아와서 분석을 다시 가져오세요.';
+  }
+
+  @override
+  String get appOpenLichess => 'Lichess 열기';
+
+  @override
+  String get appLichessTooManyRequests => 'Lichess에 요청을 너무 많이 보냈습니다. 1분 후에 다시 시도하세요.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess가 요청을 거부했습니다($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess에 연결하지 못했습니다.';
+
+  @override
+  String get appAnalysis => '분석';
+
+  @override
+  String get appBoardEngine => '분석 보드 엔진';
+
+  @override
+  String get appAppearance => '화면 표시';
+
+  @override
+  String get appData => '데이터';
+
+  @override
+  String get appDeleteAnalyses => '분석 삭제';
+
+  @override
+  String get appDeleteAllAnalyses => '모든 분석 삭제';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return '분석한 대국: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock은 Lichess Mobile의 코드와 Stockfish로 만든 자유 소프트웨어(GPL-3.0)입니다. Lichess 또는 Chess.com과 제휴 관계가 없습니다.';
+
+  @override
+  String get appOriginalCode => 'Lichess Mobile 원본 코드';
+
+  @override
+  String get appLicenses => '라이선스';
+
+  @override
+  String get appMovingPieces => '기물 이동';
+
+  @override
+  String get appSameAsDevice => '기기와 동일';
+
+  @override
+  String get appMasterGames => '마스터 대국';
+
+  @override
+  String get appExplorerError => '오프닝 탐색기 데이터를 불러오지 못했습니다.';
+
+  @override
+  String get appNotInTablebase => '테이블베이스에 없는 포지션입니다.';
+
+  @override
+  String get appTablebaseError => '테이블베이스 데이터를 불러오지 못했습니다.';
+
+  @override
+  String get appWinOr50MoveDraw => '승리 또는 50수 규칙 무승부';
+
+  @override
+  String get appLossOr50MoveDraw => '패배 또는 50수 규칙 무승부';
+
+  @override
+  String get appDownloadingNnue => 'NNUE 파일 다운로드 중';
+
+  @override
+  String get appDownloadNnue => 'NNUE 파일 다운로드';
+
+  @override
+  String get appDeleteNnue => '사용할 수 없는 NNUE 파일 삭제';
+
+  @override
+  String get appDeleteNnueInfo => '이 기기의 일부 NNUE 파일은 엔진에서 사용할 수 없습니다. 삭제하면 공간이 확보되고 다시 다운로드할 수 있습니다.';
+
+  @override
+  String get appEngineEvaluation => '엔진 평가';
+
+  @override
+  String get appEngineStopped => '체스 엔진이 응답하지 않습니다. 다시 사용하려면 앱을 다시 시작하세요.';
+
+  @override
+  String get appGreen => '초록색';
+
+  @override
+  String get appRed => '빨간색';
+
+  @override
+  String get appBlue => '파란색';
+
+  @override
+  String get appYellow => '노란색';
+
+  @override
+  String get appDimBoard => '다크 모드에서 보드 어둡게';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return '“$param”이(가) 켜져 있으면 사용할 수 없음';
+  }
+
+  @override
+  String get appGameNotAnalyzed => '대국을 분석하지 못했습니다.';
+
+  @override
+  String get appReasonNoMoves => '기보에 수가 없습니다.';
+
+  @override
+  String get appReasonVariant => '이 체스 변형은 지원되지 않습니다.';
+
+  @override
+  String get appReasonUnreadable => '이 대국을 읽지 못했습니다.';
+
+  @override
+  String get appReasonEngine => '엔진이 중지되었습니다.';
+
+  @override
+  String get appMateUnavoidable => '이제 체크메이트를 피할 수 없습니다';
+
+  @override
+  String get appLostMate => '강제 체크메이트 수순을 놓쳤습니다';
+
+  @override
+  String get appLevelStandard => '표준';
+
+  @override
+  String get appLevelCustom => '사용자 지정';
+
+  @override
+  String get appTime => '시간';
 }

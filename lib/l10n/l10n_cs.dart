@@ -158,9 +158,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get preferencesPgnLetter => 'Anglickými písmeny (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Chování hry';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Způsob provádění tahů';
 
   @override
@@ -182,7 +179,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get waiting => 'Čeká se';
 
   @override
-  String get strength => 'Obtížnost';
+  String get strength => 'Síla';
 
   @override
   String get checkmate => 'Šach mat';
@@ -649,7 +646,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'Odebrat';
 
   @override
   String get studyPgnTags => 'PGN tagy';
@@ -865,4 +862,369 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Standardní šachy z vlastní pozice';
+
+  @override
+  String get inaccuracy => 'Nepřesnost';
+
+  @override
+  String get mistake => 'Chyba';
+
+  @override
+  String get blunder => 'Hrubá chyba';
+
+  @override
+  String get victory => 'Vítězství';
+
+  @override
+  String get defeat => 'Porážka';
+
+  @override
+  String get appTitle => 'Analyzujte partie z Chess.com se Stockfishem';
+
+  @override
+  String get appRunsOnDevice => 'Běží ve vašem zařízení';
+
+  @override
+  String get appUsername => 'Uživatelské jméno na Chess.com';
+
+  @override
+  String get appLoadGames => 'Načíst partie';
+
+  @override
+  String get appUsernameRules => 'Uživatelské jméno obsahuje jen písmena, číslice, - a _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Na Chess.com není žádný hráč se jménem „$param“.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Změnit hráče';
+
+  @override
+  String get appAnotherUsername => 'Jiné uživatelské jméno na Chess.com';
+
+  @override
+  String get appAddPlayer => 'Přidat hráče';
+
+  @override
+  String get appGamesNotLoaded => 'Partie z Chess.com se nepodařilo načíst. Zkontrolujte připojení.';
+
+  @override
+  String get appAll => 'Všechny';
+
+  @override
+  String get appDaily => 'Denní';
+
+  @override
+  String get appOffline => 'Chess.com není dostupný: toto jsou partie, které už v zařízení jsou.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Poslední aktualizace na Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'To jsou všechny partie.';
+
+  @override
+  String get appNoRecentGames => 'Žádné nedávné partie.';
+
+  @override
+  String get appNoOtherRecentGames => 'Žádné další nedávné partie.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Starší partie se nepodařilo načíst.';
+
+  @override
+  String get appLookFurtherBack => 'Hledat dále do minulosti';
+
+  @override
+  String get appNotSupported => 'Nepodporováno';
+
+  @override
+  String get appAnalyzeGame => 'Analyzovat tuto partii';
+
+  @override
+  String get appCancelAnalysis => 'Zrušit analýzu';
+
+  @override
+  String get appOpenOnChessCom => 'Otevřít na Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Pozastaveno, dokud šachovnice používá engine';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Analýza pozice $current z $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Analýza partie $current z $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Cloud Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Tato partie čeká, až na ni přijde řada.';
+
+  @override
+  String get appAnalyzeNow => 'Analyzovat hned';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analýza: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analyzovat znovu: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Změnit úroveň';
+
+  @override
+  String get appGetLichessAnalysis => 'Získat analýzu z Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Úroveň analýzy';
+
+  @override
+  String get appLevelQuick => 'Rychlá';
+
+  @override
+  String get appLevelQuickInfo => 'Najde zjevné chyby';
+
+  @override
+  String get appLevelStandardInfo => 'Dobrý kompromis';
+
+  @override
+  String get appLevelStrong => 'Silná';
+
+  @override
+  String get appLevelStrongInfo => 'Podobná analýze Lichess';
+
+  @override
+  String get appLevelDeep => 'Hluboká';
+
+  @override
+  String get appLevelDeepInfo => 'Pro složité pozice';
+
+  @override
+  String get appLevelMaximum => 'Maximální';
+
+  @override
+  String get appLevelMaximumInfo => 'Pomalá a náročná na baterii';
+
+  @override
+  String get appLevelCustomInfo => 'Nastavte si vlastní limit';
+
+  @override
+  String get appCustomLimit => 'Vlastní limit';
+
+  @override
+  String get appNodes => 'Uzly';
+
+  @override
+  String appNodesX(String param) {
+    return 'Uzly: $param';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Uzly na pozici';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'Uzly na pozici: $param';
+  }
+
+  @override
+  String get appDepth => 'Hloubka';
+
+  @override
+  String get appTimePerPosition => 'Čas na pozici';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param na pozici';
+  }
+
+  @override
+  String get appComputing => 'Výpočet';
+
+  @override
+  String get appProcessorCores => 'Jádra procesoru';
+
+  @override
+  String get appProcessorCoresInfo => 'Více jader je rychlejších a spotřebuje více baterie.';
+
+  @override
+  String get appProcessorCoresShared => 'Používá je i analytická šachovnice.';
+
+  @override
+  String get appUseLichessCloud => 'Používat cloud Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Hluboká hodnocení známých zahájení přebírá z lichess.org, místo aby je počítal. Pozice se na Lichess odesílají bez vašeho jména.';
+
+  @override
+  String get appImportQuestion => 'Importovat tuto partii na Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess může partii analyzovat na svých serverech, ale potřebuje její kopii. Uvidí ji každý, kdo má adresu kopie, a nelze ji smazat.';
+
+  @override
+  String get appImport => 'Importovat';
+
+  @override
+  String get appLichessAnalysisReceived => 'Toto je nyní analýza z Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Zatím neanalyzováno';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Otevřete partii na Lichess, přihlaste se a klepněte na „$param“. Až bude hotovo, vraťte se a získejte analýzu znovu.';
+  }
+
+  @override
+  String get appOpenLichess => 'Otevřít Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Příliš mnoho požadavků na Lichess. Zkuste to znovu za minutu.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess požadavek odmítl ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess není dostupný.';
+
+  @override
+  String get appAnalysis => 'Analýza';
+
+  @override
+  String get appBoardEngine => 'Engine analytické šachovnice';
+
+  @override
+  String get appAppearance => 'Vzhled';
+
+  @override
+  String get appData => 'Data';
+
+  @override
+  String get appDeleteAnalyses => 'Smazat analýzy';
+
+  @override
+  String get appDeleteAllAnalyses => 'Smazat všechny analýzy';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Analyzované partie: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock je svobodný software (GPL-3.0) vytvořený z kódu Lichess Mobile a s enginem Stockfish. Není spojen s Lichess ani Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Původní kód Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Licence';
+
+  @override
+  String get appMovingPieces => 'Tahání figurami';
+
+  @override
+  String get appSameAsDevice => 'Podle zařízení';
+
+  @override
+  String get appMasterGames => 'Partie mistrů';
+
+  @override
+  String get appExplorerError => 'Data průzkumníka zahájení se nepodařilo načíst.';
+
+  @override
+  String get appNotInTablebase => 'Pozice není v databázi koncovek.';
+
+  @override
+  String get appTablebaseError => 'Data databáze koncovek se nepodařilo načíst.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Výhra nebo remíza podle pravidla 50 tahů';
+
+  @override
+  String get appLossOr50MoveDraw => 'Prohra nebo remíza podle pravidla 50 tahů';
+
+  @override
+  String get appDownloadingNnue => 'Stahování souboru NNUE';
+
+  @override
+  String get appDownloadNnue => 'Stáhnout soubor NNUE';
+
+  @override
+  String get appDeleteNnue => 'Smazat nepoužitelné soubory NNUE';
+
+  @override
+  String get appDeleteNnueInfo => 'Některé soubory NNUE v tomto zařízení engine nemůže použít. Jejich smazáním uvolníte místo a budete je moci stáhnout znovu.';
+
+  @override
+  String get appEngineEvaluation => 'Hodnocení enginu';
+
+  @override
+  String get appEngineStopped => 'Šachový engine přestal odpovídat. Chcete-li ho znovu používat, restartujte aplikaci.';
+
+  @override
+  String get appGreen => 'Zelená';
+
+  @override
+  String get appRed => 'Červená';
+
+  @override
+  String get appBlue => 'Modrá';
+
+  @override
+  String get appYellow => 'Žlutá';
+
+  @override
+  String get appDimBoard => 'Ztlumit šachovnici v tmavém režimu';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Není k dispozici, dokud je zapnuto „$param“';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Partii se nepodařilo analyzovat.';
+
+  @override
+  String get appReasonNoMoves => 'Nemá žádné tahy.';
+
+  @override
+  String get appReasonVariant => 'Tato šachová varianta není podporována.';
+
+  @override
+  String get appReasonUnreadable => 'Tuto partii se nepodařilo přečíst.';
+
+  @override
+  String get appReasonEngine => 'Engine se zastavil.';
+
+  @override
+  String get appMateUnavoidable => 'Mat je nyní nevyhnutelný';
+
+  @override
+  String get appLostMate => 'Ztracen vynucený mat';
+
+  @override
+  String get appLevelStandard => 'Standardní';
+
+  @override
+  String get appLevelCustom => 'Vlastní';
+
+  @override
+  String get appTime => 'Čas';
 }

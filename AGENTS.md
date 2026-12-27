@@ -56,7 +56,7 @@ In tests, mock at the HTTP layer (override `httpClientFactoryProvider`) rather t
 
 `lib/l10n/app_*.arb` has the translations of Lichess for the strings that the app uses, and only them. `app_en.arb` is in American English. To use another string of Lichess, copy it to all the files from the same files of Lichess Mobile; remove from all of them a string that is not used any more. Then run `flutter gen-l10n`: its output is in git.
 
-Text that only this app has is written in American English in the widgets, and is not translated.
+The text that only this app has is there too, in the strings whose name starts with `app`. Do not write text for the user in the widgets. A string must be in all the files of the languages of `test/l10n_test.dart`, which are translated completely; the other languages show it in English.
 
 ## Architecture
 

@@ -48,7 +48,6 @@
   "preferencesPgnPieceNotation": "Zugsnotazion",
   "preferencesChessPieceSymbol": "Figure Symbol",
   "preferencesPgnLetter": "Buechschtabe (K - Q - R - B - N)",
-  "preferencesGameBehavior": "Schpil Verhalte",
   "preferencesHowDoYouMovePieces": "Wie wettsch d'Figure bewege?",
   "preferencesDragPiece": "Figur mit em Cörser zieh",
   "puzzleGoodMove": "Guete Zug",
@@ -228,5 +227,10 @@
   "variantCrazyhouse": "Isetz Schach",
   "variantCrazyhouseTitle": "Anschtatt en Zug z'mache, chasch erbüteti Figure isetze.",
   "variantFromPosition": "Ab Schtellig",
-  "variantFromPositionTitle": "Schtandard Schach ab ere usg'wählte Schtellig"
+  "variantFromPositionTitle": "Schtandard Schach ab ere usg'wählte Schtellig",
+  "inaccuracy": "Ung'nauigkeit",
+  "mistake": "Fähler",
+  "blunder": "Grobe Patzer",
+  "victory": "Sieg",
+  "defeat": "Niderlag"
 }

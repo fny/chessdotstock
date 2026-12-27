@@ -158,9 +158,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get preferencesPgnLetter => 'Huruf (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Lingkungan permainan';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Bagaimana Anda melangkahkan bidak?';
 
   @override
@@ -346,10 +343,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get multipleLines => 'Beberapa variasi';
 
   @override
-  String get searchTime => 'Search time';
+  String get searchTime => 'Waktu pencarian';
 
   @override
-  String get searchTimeDescription => 'Set time to evaluate fresh positions';
+  String get searchTimeDescription => 'Atur waktu untuk mengevaluasi posisi baru';
 
   @override
   String get moveTimes => 'Waktu gerak';
@@ -358,7 +355,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get flipBoard => 'Putar papan catur';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'Pengaturan mesin';
 
   @override
   String get threefoldRepetition => 'Pengulangan 3x posisi yang sama';
@@ -382,10 +379,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get cancel => 'Batal';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get whiteRanOutOfTime => 'Putih kehabisan waktu';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get blackRanOutOfTime => 'Hitam kehabisan waktu';
 
   @override
   String get accept => 'Terima';
@@ -424,7 +421,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get advancedSettings => 'Pengaturan lanjutan';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'Hentikan';
 
   @override
   String get movesPlayed => 'Langkah yang dijalankan';
@@ -634,7 +631,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'Hapus';
 
   @override
   String get studyPgnTags => 'Tagar PGN';
@@ -817,4 +814,369 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Catur standar dari posisi kustom';
+
+  @override
+  String get inaccuracy => 'Ketidaktelitian';
+
+  @override
+  String get mistake => 'Kesalahan';
+
+  @override
+  String get blunder => 'Blunder';
+
+  @override
+  String get victory => 'Berhasil';
+
+  @override
+  String get defeat => 'Kalah';
+
+  @override
+  String get appTitle => 'Analisis partai Chess.com dengan Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Berjalan di perangkat Anda';
+
+  @override
+  String get appUsername => 'Nama pengguna Chess.com';
+
+  @override
+  String get appLoadGames => 'Muat partai';
+
+  @override
+  String get appUsernameRules => 'Nama pengguna hanya berisi huruf, angka, - dan _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Tidak ada pemain bernama “$param” di Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Ganti pemain';
+
+  @override
+  String get appAnotherUsername => 'Nama pengguna Chess.com lain';
+
+  @override
+  String get appAddPlayer => 'Tambah pemain';
+
+  @override
+  String get appGamesNotLoaded => 'Partai tidak dapat dimuat dari Chess.com. Periksa koneksi Anda.';
+
+  @override
+  String get appAll => 'Semua';
+
+  @override
+  String get appDaily => 'Harian';
+
+  @override
+  String get appOffline => 'Chess.com tidak dapat dijangkau: ini adalah partai yang sudah ada di perangkat ini.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Terakhir diperbarui oleh Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Ini semua partainya.';
+
+  @override
+  String get appNoRecentGames => 'Tidak ada partai terbaru.';
+
+  @override
+  String get appNoOtherRecentGames => 'Tidak ada partai terbaru lainnya.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Partai yang lebih lama tidak dapat dimuat.';
+
+  @override
+  String get appLookFurtherBack => 'Cari lebih jauh ke belakang';
+
+  @override
+  String get appNotSupported => 'Tidak didukung';
+
+  @override
+  String get appAnalyzeGame => 'Analisis partai ini';
+
+  @override
+  String get appCancelAnalysis => 'Batalkan analisis';
+
+  @override
+  String get appOpenOnChessCom => 'Buka di Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Dijeda selama papan memakai mesin catur';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Menganalisis posisi $current dari $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Menganalisis partai $current dari $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Cloud Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Partai ini sedang menunggu giliran.';
+
+  @override
+  String get appAnalyzeNow => 'Analisis sekarang';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analisis oleh $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analisis lagi: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Ubah tingkat';
+
+  @override
+  String get appGetLichessAnalysis => 'Ambil analisis dari Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Tingkat analisis';
+
+  @override
+  String get appLevelQuick => 'Cepat';
+
+  @override
+  String get appLevelQuickInfo => 'Menemukan kesalahan yang jelas';
+
+  @override
+  String get appLevelStandardInfo => 'Keseimbangan yang baik';
+
+  @override
+  String get appLevelStrong => 'Kuat';
+
+  @override
+  String get appLevelStrongInfo => 'Mirip dengan analisis Lichess';
+
+  @override
+  String get appLevelDeep => 'Dalam';
+
+  @override
+  String get appLevelDeepInfo => 'Untuk posisi yang rumit';
+
+  @override
+  String get appLevelMaximum => 'Maksimum';
+
+  @override
+  String get appLevelMaximumInfo => 'Lambat dan boros baterai';
+
+  @override
+  String get appLevelCustomInfo => 'Tentukan batas Anda sendiri';
+
+  @override
+  String get appCustomLimit => 'Batas khusus';
+
+  @override
+  String get appNodes => 'Node';
+
+  @override
+  String appNodesX(String param) {
+    return '$param node';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Node per posisi';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param node per posisi';
+  }
+
+  @override
+  String get appDepth => 'Kedalaman';
+
+  @override
+  String get appTimePerPosition => 'Waktu per posisi';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param per posisi';
+  }
+
+  @override
+  String get appComputing => 'Komputasi';
+
+  @override
+  String get appProcessorCores => 'Inti prosesor';
+
+  @override
+  String get appProcessorCoresInfo => 'Lebih banyak inti lebih cepat dan memakai lebih banyak baterai.';
+
+  @override
+  String get appProcessorCoresShared => 'Juga dipakai oleh papan analisis.';
+
+  @override
+  String get appUseLichessCloud => 'Gunakan cloud Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Mengambil evaluasi mendalam untuk pembukaan yang dikenal dari lichess.org alih-alih menghitungnya. Posisi dikirim ke Lichess tanpa nama Anda.';
+
+  @override
+  String get appImportQuestion => 'Impor partai ini ke Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess dapat menganalisis partai di servernya, tetapi memerlukan salinannya. Siapa pun yang memiliki alamat salinan itu dapat melihatnya, dan salinan itu tidak dapat dihapus.';
+
+  @override
+  String get appImport => 'Impor';
+
+  @override
+  String get appLichessAnalysisReceived => 'Ini sekarang analisis dari Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Belum dianalisis';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Buka partai di Lichess, masuk, lalu ketuk “$param”. Setelah selesai, kembali ke sini dan ambil analisisnya lagi.';
+  }
+
+  @override
+  String get appOpenLichess => 'Buka Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Terlalu banyak permintaan ke Lichess. Coba lagi dalam satu menit.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess menolak permintaan ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess tidak dapat dijangkau.';
+
+  @override
+  String get appAnalysis => 'Analisis';
+
+  @override
+  String get appBoardEngine => 'Mesin papan analisis';
+
+  @override
+  String get appAppearance => 'Tampilan';
+
+  @override
+  String get appData => 'Data';
+
+  @override
+  String get appDeleteAnalyses => 'Hapus analisis';
+
+  @override
+  String get appDeleteAllAnalyses => 'Hapus semua analisis';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Partai yang dianalisis: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock adalah perangkat lunak bebas (GPL-3.0), dibuat dari kode Lichess Mobile dan dengan Stockfish. Aplikasi ini tidak berafiliasi dengan Lichess atau Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Kode asli Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Lisensi';
+
+  @override
+  String get appMovingPieces => 'Menggerakkan bidak';
+
+  @override
+  String get appSameAsDevice => 'Sama dengan perangkat';
+
+  @override
+  String get appMasterGames => 'Partai para master';
+
+  @override
+  String get appExplorerError => 'Data penjelajah pembukaan tidak dapat dimuat.';
+
+  @override
+  String get appNotInTablebase => 'Posisi tidak ada di tablebase.';
+
+  @override
+  String get appTablebaseError => 'Data tablebase tidak dapat dimuat.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Menang atau seri karena aturan 50 langkah';
+
+  @override
+  String get appLossOr50MoveDraw => 'Kalah atau seri karena aturan 50 langkah';
+
+  @override
+  String get appDownloadingNnue => 'Mengunduh berkas NNUE';
+
+  @override
+  String get appDownloadNnue => 'Unduh berkas NNUE';
+
+  @override
+  String get appDeleteNnue => 'Hapus berkas NNUE yang tidak dapat dipakai';
+
+  @override
+  String get appDeleteNnueInfo => 'Beberapa berkas NNUE di perangkat ini tidak dapat dipakai oleh mesin. Menghapusnya akan mengosongkan ruang dan memungkinkan Anda mengunduhnya lagi.';
+
+  @override
+  String get appEngineEvaluation => 'Evaluasi mesin';
+
+  @override
+  String get appEngineStopped => 'Mesin catur berhenti merespons. Mulai ulang aplikasi untuk memakainya lagi.';
+
+  @override
+  String get appGreen => 'Hijau';
+
+  @override
+  String get appRed => 'Merah';
+
+  @override
+  String get appBlue => 'Biru';
+
+  @override
+  String get appYellow => 'Kuning';
+
+  @override
+  String get appDimBoard => 'Redupkan papan dalam mode gelap';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Tidak tersedia selama “$param” aktif';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Partai tidak dapat dianalisis.';
+
+  @override
+  String get appReasonNoMoves => 'Tidak ada langkah di dalamnya.';
+
+  @override
+  String get appReasonVariant => 'Varian catur ini tidak didukung.';
+
+  @override
+  String get appReasonUnreadable => 'Partai ini tidak dapat dibaca.';
+
+  @override
+  String get appReasonEngine => 'Mesin berhenti.';
+
+  @override
+  String get appMateUnavoidable => 'Skakmat kini tidak terhindarkan';
+
+  @override
+  String get appLostMate => 'Kehilangan rangkaian skakmat paksa';
+
+  @override
+  String get appLevelStandard => 'Standar';
+
+  @override
+  String get appLevelCustom => 'Khusus';
+
+  @override
+  String get appTime => 'Waktu';
 }

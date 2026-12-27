@@ -27,11 +27,11 @@ List<ContextMenuAction> makeChessComGameShareMenuActions(
       onPressed: () => share((game) => ShareParams(uri: Uri.parse(game.url))),
     ),
     ContextMenuAction(
-      label: 'Share the PGN',
+      label: context.l10n.mobileShareGamePGN,
       onPressed: () => share((game) => ShareParams(text: game.pgn)),
     ),
     ContextMenuAction(
-      label: 'Open on chess.com',
+      label: context.l10n.appOpenOnChessCom,
       onPressed: () async {
         final storage = await ref.read(chessComStorageProvider.future);
         final game = await storage.getGame(gameId);

@@ -18,7 +18,6 @@
   "preferencesPgnPieceNotation": "Skuif notasie",
   "preferencesChessPieceSymbol": "Skaakstuk simbool",
   "preferencesPgnLetter": "Letter (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Spel gedrag",
   "preferencesHowDoYouMovePieces": "Hoe beweeg jy stukke?",
   "preferencesDragPiece": "Sleep 'n stuk",
   "puzzleGoodMove": "Goeie skuif",
@@ -168,5 +167,10 @@
   "timeagoNbHoursAgo": "{count, plural, =1{{count} uur gelede} other{{count} ure gelede}}",
   "timeagoNbDaysAgo": "{count, plural, =1{{count} dag gelede} other{{count} dae gelede}}",
   "timeagoNbWeeksAgo": "{count, plural, =1{{count} week gelede} other{{count} weke gelede}}",
-  "timeagoNbMonthsAgo": "{count, plural, =1{{count} maand gelede} other{{count} maande gelede}}"
+  "timeagoNbMonthsAgo": "{count, plural, =1{{count} maand gelede} other{{count} maande gelede}}",
+  "inaccuracy": "Onakkuraatheid",
+  "mistake": "Fout",
+  "blunder": "Flater",
+  "victory": "Oorwinning",
+  "defeat": "Nederlaag"
 }

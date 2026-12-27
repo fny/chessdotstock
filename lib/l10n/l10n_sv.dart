@@ -9,24 +9,24 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'AMOLED-svart';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
+    return 'Vill du verkligen ladda ner NNUE-filen ($param)?';
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'Brädets placering i liggande läge';
 
   @override
   String get mobileBoardSettings => 'Brädinställningar';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'Schackmotor';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'Välj en egen bakgrund';
 
   @override
   String get mobileClearButton => 'Rensa';
@@ -35,13 +35,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mobileCustomizeButton => 'Anpassa';
 
   @override
-  String get mobileNextMistake => 'Next mistake';
+  String get mobileNextMistake => 'Nästa misstag';
 
   @override
   String get mobileOkButton => 'OK';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Opening Explorer is not available offline.';
+  String get mobileOpeningExplorerNotAvailableOffline => 'Öppningsutforskaren är inte tillgänglig offline.';
 
   @override
   String get mobilePgnCopied => 'PNG kopierad.';
@@ -65,37 +65,37 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mobileSettingsCustomBackgroundPresets => 'Förval';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'Färg på ritade former';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
+  String get mobileSettingsDrawnShapeColorHelp => 'Färgen används för former som ritas för hand med två fingrar.';
 
   @override
-  String get mobileSettingsPickAnImageSwipeToDisplay => 'Swipe to display other backgrounds';
+  String get mobileSettingsPickAnImageSwipeToDisplay => 'Svep för att visa andra bakgrunder';
 
   @override
   String get mobileSettingsPieceShiftMethodEither => 'Antingen tryck eller dra';
 
   @override
-  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tap two squares';
+  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tryck på två rutor';
 
   @override
-  String get mobileSettingsShapeDrawing => 'Shape drawing';
+  String get mobileSettingsShapeDrawing => 'Rita former';
 
   @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.';
+  String get mobileSettingsShapeDrawingSubtitle => 'Rita former med två fingrar: håll ett finger på en tom ruta och dra ett annat finger för att rita en form.';
 
   @override
-  String get mobileSettingsShowBorder => 'Show border';
+  String get mobileSettingsShowBorder => 'Visa ram';
 
   @override
-  String get mobileSettingsTouchFeedback => 'Touch feedback';
+  String get mobileSettingsTouchFeedback => 'Vibration vid beröring';
 
   @override
-  String get mobileSettingsTouchFeedbackSubtitle => 'When enabled, the device will vibrate shortly when you move or capture a piece.';
+  String get mobileSettingsTouchFeedbackSubtitle => 'När detta är på vibrerar enheten kort när du flyttar eller slår en pjäs.';
 
   @override
-  String get mobileShare => 'Share';
+  String get mobileShare => 'Dela';
 
   @override
   String get mobileShareGamePGN => 'Dela PGN';
@@ -104,7 +104,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mobileShareGameURL => 'Dela parti-URL';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'Dela PGN för lokal analys';
 
   @override
   String get mobileSharePositionAsFEN => 'Dela position som FEN';
@@ -113,13 +113,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mobileShowComments => 'Visa kommentarer';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'Visa motorns varianter';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'Visa bedömningsmätaren';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'Litet bräde';
 
   @override
   String get mobileSomethingWentWrong => 'Något gick fel.';
@@ -128,7 +128,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mobileStopShowingThreat => 'Sluta visa hot';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTablebaseOffline => 'Slutspelsdatabasen är inte tillgänglig offline.';
 
   @override
   String get mobileTheme => 'Tema';
@@ -156,9 +156,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get preferencesPgnLetter => 'Bokstav (K, Q, R, B, N)';
-
-  @override
-  String get preferencesGameBehavior => 'Spelbeteende';
 
   @override
   String get preferencesHowDoYouMovePieces => 'Flytta pjäser';
@@ -349,7 +346,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get searchTime => 'Söktid';
 
   @override
-  String get searchTimeDescription => 'Set time to evaluate fresh positions';
+  String get searchTimeDescription => 'Ange tiden för att bedöma nya ställningar';
 
   @override
   String get moveTimes => 'Dragtider';
@@ -358,7 +355,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get flipBoard => 'Vänd brädet';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'Motorinställningar';
 
   @override
   String get threefoldRepetition => 'Trefaldig upprepning';
@@ -382,10 +379,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get cancel => 'Avbryt';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get whiteRanOutOfTime => 'Vits tid tog slut';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get blackRanOutOfTime => 'Svarts tid tog slut';
 
   @override
   String get accept => 'Acceptera';
@@ -424,7 +421,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get advancedSettings => 'Avancerade inställningar';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'Stoppa';
 
   @override
   String get movesPlayed => 'Drag spelade';
@@ -639,7 +636,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'Ta bort';
 
   @override
   String get studyPgnTags => 'PGN taggar';
@@ -829,8 +826,373 @@ class AppLocalizationsSv extends AppLocalizations {
   String get variantCrazyhouseTitle => 'Fångade pjäser kan återplaceras på brädet istället för att flytta en pjäs.';
 
   @override
-  String get variantFromPosition => 'From Position';
+  String get variantFromPosition => 'Från ställning';
 
   @override
-  String get variantFromPositionTitle => 'Standard chess from a custom position';
+  String get variantFromPositionTitle => 'Vanligt schack från en egen ställning';
+
+  @override
+  String get inaccuracy => 'Småfel';
+
+  @override
+  String get mistake => 'Misstag';
+
+  @override
+  String get blunder => 'Blunder';
+
+  @override
+  String get victory => 'Vinst';
+
+  @override
+  String get defeat => 'Förlust';
+
+  @override
+  String get appTitle => 'Analysera Chess.com-partier med Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Körs på din enhet';
+
+  @override
+  String get appUsername => 'Användarnamn på Chess.com';
+
+  @override
+  String get appLoadGames => 'Läs in partier';
+
+  @override
+  String get appUsernameRules => 'Ett användarnamn har bara bokstäver, siffror, - och _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Det finns ingen spelare med namnet ”$param” på Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Byt spelare';
+
+  @override
+  String get appAnotherUsername => 'Ett annat användarnamn på Chess.com';
+
+  @override
+  String get appAddPlayer => 'Lägg till spelare';
+
+  @override
+  String get appGamesNotLoaded => 'Partierna kunde inte läsas in från Chess.com. Kontrollera din anslutning.';
+
+  @override
+  String get appAll => 'Alla';
+
+  @override
+  String get appDaily => 'Dagliga';
+
+  @override
+  String get appOffline => 'Chess.com kan inte nås: det här är partierna som redan finns på enheten.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Senast uppdaterad av Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Det här är alla partier.';
+
+  @override
+  String get appNoRecentGames => 'Inga nyligen spelade partier.';
+
+  @override
+  String get appNoOtherRecentGames => 'Inga andra nyligen spelade partier.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Äldre partier kunde inte läsas in.';
+
+  @override
+  String get appLookFurtherBack => 'Sök längre tillbaka';
+
+  @override
+  String get appNotSupported => 'Stöds inte';
+
+  @override
+  String get appAnalyzeGame => 'Analysera det här partiet';
+
+  @override
+  String get appCancelAnalysis => 'Avbryt analysen';
+
+  @override
+  String get appOpenOnChessCom => 'Öppna på Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Pausad medan brädet använder motorn';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Analyserar ställning $current av $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Analyserar parti $current av $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess-molnet';
+
+  @override
+  String get appWaitingForTurn => 'Det här partiet väntar på sin tur.';
+
+  @override
+  String get appAnalyzeNow => 'Analysera nu';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analys av $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analysera igen: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Ändra nivån';
+
+  @override
+  String get appGetLichessAnalysis => 'Hämta analysen från Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Analysnivå';
+
+  @override
+  String get appLevelQuick => 'Snabb';
+
+  @override
+  String get appLevelQuickInfo => 'Hittar de uppenbara misstagen';
+
+  @override
+  String get appLevelStandardInfo => 'En bra balans';
+
+  @override
+  String get appLevelStrong => 'Stark';
+
+  @override
+  String get appLevelStrongInfo => 'Liknar en analys från Lichess';
+
+  @override
+  String get appLevelDeep => 'Djup';
+
+  @override
+  String get appLevelDeepInfo => 'För komplexa ställningar';
+
+  @override
+  String get appLevelMaximum => 'Maximal';
+
+  @override
+  String get appLevelMaximumInfo => 'Långsam och krävande för batteriet';
+
+  @override
+  String get appLevelCustomInfo => 'Ange en egen gräns';
+
+  @override
+  String get appCustomLimit => 'Egen gräns';
+
+  @override
+  String get appNodes => 'Noder';
+
+  @override
+  String appNodesX(String param) {
+    return '$param noder';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Noder per ställning';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param noder per ställning';
+  }
+
+  @override
+  String get appDepth => 'Djup';
+
+  @override
+  String get appTimePerPosition => 'Tid per ställning';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param per ställning';
+  }
+
+  @override
+  String get appComputing => 'Beräkning';
+
+  @override
+  String get appProcessorCores => 'Processorkärnor';
+
+  @override
+  String get appProcessorCoresInfo => 'Fler kärnor är snabbare och drar mer batteri.';
+
+  @override
+  String get appProcessorCoresShared => 'Används även av analysbrädet.';
+
+  @override
+  String get appUseLichessCloud => 'Använd Lichess-molnet';
+
+  @override
+  String get appUseLichessCloudInfo => 'Hämtar djupa bedömningar av kända öppningar från lichess.org i stället för att beräkna dem. Ställningarna skickas till Lichess utan ditt namn.';
+
+  @override
+  String get appImportQuestion => 'Importera det här partiet till Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess kan analysera partiet på sina servrar men behöver en kopia av det. Alla som har kopians adress kan se den, och den kan inte raderas.';
+
+  @override
+  String get appImport => 'Importera';
+
+  @override
+  String get appLichessAnalysisReceived => 'Det här är nu analysen från Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Inte analyserat än';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Öppna partiet på Lichess, logga in och tryck på ”$param”. När analysen är klar kommer du tillbaka och hämtar den igen.';
+  }
+
+  @override
+  String get appOpenLichess => 'Öppna Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'För många förfrågningar till Lichess. Försök igen om en minut.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess avvisade förfrågan ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess kunde inte nås.';
+
+  @override
+  String get appAnalysis => 'Analys';
+
+  @override
+  String get appBoardEngine => 'Analysbrädets motor';
+
+  @override
+  String get appAppearance => 'Utseende';
+
+  @override
+  String get appData => 'Data';
+
+  @override
+  String get appDeleteAnalyses => 'Radera analyserna';
+
+  @override
+  String get appDeleteAllAnalyses => 'Radera alla analyser';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Analyserade partier: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock är fri programvara (GPL-3.0), gjord av koden till Lichess Mobile och med Stockfish. Den är inte knuten till Lichess eller Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Ursprunglig kod för Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Licenser';
+
+  @override
+  String get appMovingPieces => 'Flytta pjäser';
+
+  @override
+  String get appSameAsDevice => 'Samma som enheten';
+
+  @override
+  String get appMasterGames => 'Mästarpartier';
+
+  @override
+  String get appExplorerError => 'Data från öppningsutforskaren kunde inte läsas in.';
+
+  @override
+  String get appNotInTablebase => 'Ställningen finns inte i slutspelsdatabasen.';
+
+  @override
+  String get appTablebaseError => 'Data från slutspelsdatabasen kunde inte läsas in.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Vinst eller remi enligt 50-dragsregeln';
+
+  @override
+  String get appLossOr50MoveDraw => 'Förlust eller remi enligt 50-dragsregeln';
+
+  @override
+  String get appDownloadingNnue => 'Laddar ner NNUE-fil';
+
+  @override
+  String get appDownloadNnue => 'Ladda ner NNUE-fil';
+
+  @override
+  String get appDeleteNnue => 'Radera oanvändbara NNUE-filer';
+
+  @override
+  String get appDeleteNnueInfo => 'Vissa NNUE-filer på den här enheten kan inte användas av motorn. Om du raderar dem frigörs utrymme och du kan ladda ner dem igen.';
+
+  @override
+  String get appEngineEvaluation => 'Motorns bedömning';
+
+  @override
+  String get appEngineStopped => 'Schackmotorn har slutat svara. Starta om appen för att använda den igen.';
+
+  @override
+  String get appGreen => 'Grön';
+
+  @override
+  String get appRed => 'Röd';
+
+  @override
+  String get appBlue => 'Blå';
+
+  @override
+  String get appYellow => 'Gul';
+
+  @override
+  String get appDimBoard => 'Tona ner brädet i mörkt läge';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Inte tillgängligt medan ”$param” är på';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Partiet kunde inte analyseras.';
+
+  @override
+  String get appReasonNoMoves => 'Det har inga drag.';
+
+  @override
+  String get appReasonVariant => 'Den här schackvarianten stöds inte.';
+
+  @override
+  String get appReasonUnreadable => 'Det här partiet kunde inte läsas.';
+
+  @override
+  String get appReasonEngine => 'Motorn stannade.';
+
+  @override
+  String get appMateUnavoidable => 'Schackmatt är nu oundviklig';
+
+  @override
+  String get appLostMate => 'Förlorade en forcerad mattsekvens';
+
+  @override
+  String get appLevelStandard => 'Standard';
+
+  @override
+  String get appLevelCustom => 'Anpassad';
+
+  @override
+  String get appTime => 'Tid';
 }

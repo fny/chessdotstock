@@ -37,7 +37,6 @@
   "preferencesPgnPieceNotation": "Označenie figúr v notácii",
   "preferencesChessPieceSymbol": "Symboly šachových figúr",
   "preferencesPgnLetter": "Písmenová notácia (K, D, V, S, J)",
-  "preferencesGameBehavior": "Nastavenia partie",
   "preferencesHowDoYouMovePieces": "Akým spôsobom ťaháte figúrkami?",
   "preferencesDragPiece": "Presun figúrky",
   "puzzleGoodMove": "Dobrý ťah",
@@ -212,5 +211,10 @@
   "variantCrazyhouse": "Šialený dom",
   "variantCrazyhouseTitle": "Namiesto ťahu Vašou figúrkou môžete figúrku, ktorú ste vzali súperovi použiť ako vlastnú a vrátiť ju späť do hry.",
   "variantFromPosition": "Z pozície",
-  "variantFromPositionTitle": "Štandardný šach z vlastnej pozície"
+  "variantFromPositionTitle": "Štandardný šach z vlastnej pozície",
+  "inaccuracy": "Nepresnosť",
+  "mistake": "Chyba",
+  "blunder": "Hrubá chyba",
+  "victory": "Výhra",
+  "defeat": "Porážka"
 }

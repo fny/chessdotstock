@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/ui_events.dart';
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 
@@ -30,7 +31,7 @@ class UiEventCoordinator(final Ref ref) {
       case ShowErrorEvent(:final message):
         final context = _currentContext;
         if (context != null) {
-          showSnackBar(context, message, type: SnackBarType.error);
+          showSnackBar(context, message(context.l10n), type: SnackBarType.error);
         }
     }
   }

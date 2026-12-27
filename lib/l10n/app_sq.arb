@@ -45,7 +45,6 @@
   "preferencesPgnPieceNotation": "Shënime lëvizjesh",
   "preferencesChessPieceSymbol": "Simboli i figurës së shahut",
   "preferencesPgnLetter": "Shkronja (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Sjellje loje",
   "preferencesHowDoYouMovePieces": "Si i lëvizni figurat?",
   "preferencesDragPiece": "Tërhiqni një figurë",
   "puzzleGoodMove": "Lëvizje e mirë",
@@ -204,5 +203,10 @@
   "variantChess960": "Chess960",
   "variantAntichess": "Antishah",
   "variantFromPosition": "Nga Pozicion",
-  "variantFromPositionTitle": "Shah standard nga një pozicion vetjak"
+  "variantFromPositionTitle": "Shah standard nga një pozicion vetjak",
+  "inaccuracy": "Pasaktësi",
+  "mistake": "Gabim",
+  "blunder": "Gafë",
+  "victory": "Fitore",
+  "defeat": "Humbje"
 }

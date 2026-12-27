@@ -48,7 +48,6 @@
   "preferencesPgnPieceNotation": "Käikude notatsioon",
   "preferencesChessPieceSymbol": "Malendi sümbol",
   "preferencesPgnLetter": "Täht (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Mängu seaded",
   "preferencesHowDoYouMovePieces": "Kuidas malendeid liigutada?",
   "preferencesDragPiece": "Lohista malendit",
   "puzzleGoodMove": "Hea käik",
@@ -227,5 +226,10 @@
   "variantCrazyhouse": "Pealepanemismale",
   "variantCrazyhouseTitle": "Malendi liigutamise asemel saab löödud malendi lauale tagasi panna.",
   "variantFromPosition": "Positsioonilt",
-  "variantFromPositionTitle": "Tavaline male kohandatud positsioonilt"
+  "variantFromPositionTitle": "Tavaline male kohandatud positsioonilt",
+  "inaccuracy": "Ebatäpsus",
+  "mistake": "Eksimus",
+  "blunder": "Viga",
+  "victory": "Võit",
+  "defeat": "Kaotus"
 }

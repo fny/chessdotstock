@@ -120,7 +120,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
               // The name of these games on chess.com.
               timeControlLabel:
                   archivedGame.id.isLocal && archivedGame.meta.speed == .correspondence
-                  ? 'Daily'
+                  ? context.l10n.appDaily
                   : null,
             ),
             null when value != null => VariantAppBarTitle(

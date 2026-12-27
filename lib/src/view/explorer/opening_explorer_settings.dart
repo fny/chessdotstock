@@ -22,7 +22,7 @@ class const OpeningExplorerSettings() extends ConsumerWidget {
       children: [
         Padding(
           padding: _kGroupPadding,
-          child: Text('Games of masters', style: TextTheme.of(context).titleMedium),
+          child: Text(context.l10n.appMasterGames, style: TextTheme.of(context).titleMedium),
         ),
         _DateRangeInputs(
           earliest: MasterDb.earliestDate,

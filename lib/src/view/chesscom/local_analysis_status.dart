@@ -26,7 +26,7 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
       storedAnalysesProvider.select((analyses) => analyses.value?[gameId]),
     );
     final prefs = ref.watch(precomputePreferencesProvider);
-    final limitLabel = prefs.limitLabel;
+    final limitLabel = prefs.limitLabel(context.l10n);
     final captionStyle = TextStyle(fontSize: 13, color: textShade(context, Styles.subtitleOpacity));
 
     // Low enough for each link to be close to what it is about.
@@ -49,8 +49,11 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
                 Expanded(
                   child: Text(
                     progress.isWaitingForEngine
-                        ? 'Paused while the board uses the engine'
-                        : 'Analyzing position ${progress.done} of ${progress.total}',
+                        ? context.l10n.appPausedForBoard
+                        : context.l10n.appAnalyzingPosition(
+                            '${progress.done}',
+                            '${progress.total}',
+                          ),
                   ),
                 ),
                 TextButton(
@@ -63,7 +66,8 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
             Text(
               [
                 limitLabel,
-                if (progress.fromCloud > 0) '${progress.fromCloud} from the Lichess cloud',
+                if (progress.fromCloud > 0)
+                  '${context.l10n.appLichessCloud}: ${progress.fromCloud}',
               ].join(' • '),
               style: captionStyle,
             ),
@@ -78,15 +82,19 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
         mainAxisSize: .min,
         children: [
           if (isWaiting) ...[
-            const Text('This game is waiting for its turn.'),
+            Text(context.l10n.appWaitingForTurn),
             const SizedBox(height: 12.0),
             FilledButton.tonal(
               onPressed: () => service.analyseNow(gameId),
-              child: const Text('Analyze it now'),
+              child: Text(context.l10n.appAnalyzeNow),
             ),
             const SizedBox(height: 8.0),
           ] else if (analysis != null) ...[
-            Text('Analysis by ${analysis.engine}', style: captionStyle, textAlign: .center),
+            Text(
+              context.l10n.appAnalysisBy(analysisEngineLabel(context.l10n, analysis.engine)),
+              style: captionStyle,
+              textAlign: .center,
+            ),
             TextButton(
               style: linkStyle,
               onPressed: () async {
@@ -95,27 +103,27 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
                 await ref.read(archivedGameProvider(gameId).future);
                 service.analyseNow(gameId);
               },
-              child: Text('Analyze again: ${prefs.strength.label}'),
+              child: Text(context.l10n.appAnalyzeAgain(prefs.strength.label(context.l10n))),
             ),
           ] else ...[
             FilledButton.tonal(
               onPressed: () => service.analyseNow(gameId),
-              child: const Text('Analyze this game'),
+              child: Text(context.l10n.appAnalyzeGame),
             ),
             const SizedBox(height: 12.0),
-            Text(prefs.levelLabel, style: captionStyle),
+            Text(prefs.levelLabel(context.l10n), style: captionStyle),
           ],
           if (analysis == null)
             TextButton(
               style: linkStyle,
               onPressed: () => Navigator.of(context).push(PrecomputeSettingsScreen.buildRoute()),
-              child: const Text('Change the level'),
+              child: Text(context.l10n.appChangeLevel),
             ),
           const SizedBox(height: 12.0),
           TextButton(
             style: linkStyle,
             onPressed: () => getLichessServerAnalysis(context, ref, gameId),
-            child: const Text('Get the analysis from Lichess'),
+            child: Text(context.l10n.appGetLichessAnalysis),
           ),
         ],
       ),
@@ -146,9 +154,12 @@ class const LocalAnalysisQueueBar({super.key}) extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       progress?.isWaitingForEngine ?? false
-                          ? 'Analysis paused while the board uses the engine'
-                          : 'Analyzing game ${state.current} of ${state.total}'
-                                '${progress != null && progress.total > 0 ? ' • ${(progress.fraction * 100).round()}%' : ''}',
+                          ? context.l10n.appPausedForBoard
+                          : [
+                              context.l10n.appAnalyzingGame('${state.current}', '${state.total}'),
+                              if (progress != null && progress.total > 0)
+                                '${(progress.fraction * 100).round()}%',
+                            ].join(' • '),
                     ),
                   ),
                   TextButton(

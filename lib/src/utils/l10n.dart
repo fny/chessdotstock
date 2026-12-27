@@ -118,3 +118,26 @@ String localeName(Locale locale) => switch (locale) {
   Locale(languageCode: 'zh') => '简体中文',
   _ => locale.toString(),
 };
+
+final _analysisCommentRegExp = RegExp(
+  r'^(Inaccuracy|Mistake|Blunder|Checkmate is now unavoidable|Lost forced checkmate sequence)\. '
+  r'(\S+) was best\.$',
+);
+
+/// A comment of a computer analysis, which is always in English, in the language of [l10n]. Any
+/// other comment is returned as it is.
+String analysisCommentLabel(AppLocalizations l10n, String comment) {
+  if (l10n.localeName == 'en') return comment;
+  final match = _analysisCommentRegExp.firstMatch(comment);
+  if (match == null) return comment;
+  final judgment = switch (match[1]) {
+    'Inaccuracy' => l10n.inaccuracy,
+    'Mistake' => l10n.mistake,
+    'Blunder' => l10n.blunder,
+    'Checkmate is now unavoidable' => l10n.appMateUnavoidable,
+    _ => l10n.appLostMate,
+  };
+  // The isolates put the words in the right order in a language written from right to left: the
+  // comment is among moves written from left to right, and has one itself (`Nf6+`).
+  return '\u2068$judgment. ${l10n.bestWasX('\u2068${match[2]}\u2069')}.\u2069';
+}

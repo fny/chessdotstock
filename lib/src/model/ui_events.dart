@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 
 /// A request from the model layer for something only the view can do.
 ///
@@ -9,8 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// bus.
 sealed class const UiEvent();
 
-/// Shows an error [message] in a snackbar.
-class const ShowErrorEvent(final String message) extends UiEvent;
+/// Shows an error [message] in a snackbar, in the language of the app.
+class const ShowErrorEvent(final String Function(AppLocalizations l10n) message) extends UiEvent;
 
 /// The channel on which [UiEvent]s travel from the model layer to the view layer.
 final uiEventBusProvider = Provider<UiEventBus>((Ref ref) {

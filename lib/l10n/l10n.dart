@@ -486,12 +486,6 @@ abstract class AppLocalizations {
   /// **'Letter (K, Q, R, B, N)'**
   String get preferencesPgnLetter;
 
-  /// No description provided for @preferencesGameBehavior.
-  ///
-  /// In en, this message translates to:
-  /// **'Game behavior'**
-  String get preferencesGameBehavior;
-
   /// No description provided for @preferencesHowDoYouMovePieces.
   ///
   /// In en, this message translates to:
@@ -1571,6 +1565,684 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Standard chess from a custom position'**
   String get variantFromPositionTitle;
+
+  /// No description provided for @inaccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Inaccuracy'**
+  String get inaccuracy;
+
+  /// No description provided for @mistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistake'**
+  String get mistake;
+
+  /// No description provided for @blunder.
+  ///
+  /// In en, this message translates to:
+  /// **'Blunder'**
+  String get blunder;
+
+  /// No description provided for @victory.
+  ///
+  /// In en, this message translates to:
+  /// **'Victory'**
+  String get victory;
+
+  /// No description provided for @defeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Defeat'**
+  String get defeat;
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze Chess.com Games with Stockfish'**
+  String get appTitle;
+
+  /// No description provided for @appRunsOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on your device'**
+  String get appRunsOnDevice;
+
+  /// No description provided for @appUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess.com username'**
+  String get appUsername;
+
+  /// No description provided for @appLoadGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Load games'**
+  String get appLoadGames;
+
+  /// No description provided for @appUsernameRules.
+  ///
+  /// In en, this message translates to:
+  /// **'A username only has letters, digits, - and _.'**
+  String get appUsernameRules;
+
+  /// No description provided for @appPlayerNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no player named “{param}” on Chess.com.'**
+  String appPlayerNotFound(String param);
+
+  /// No description provided for @appSwitchPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch player'**
+  String get appSwitchPlayer;
+
+  /// No description provided for @appAnotherUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Another Chess.com username'**
+  String get appAnotherUsername;
+
+  /// No description provided for @appAddPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add player'**
+  String get appAddPlayer;
+
+  /// No description provided for @appGamesNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'The games could not be loaded from Chess.com. Check your connection.'**
+  String get appGamesNotLoaded;
+
+  /// No description provided for @appAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get appAll;
+
+  /// No description provided for @appDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get appDaily;
+
+  /// No description provided for @appOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess.com is out of reach: these are the games already on this device.'**
+  String get appOffline;
+
+  /// No description provided for @appLastUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated by Chess.com: {param}'**
+  String appLastUpdate(String param);
+
+  /// No description provided for @appAllGamesShown.
+  ///
+  /// In en, this message translates to:
+  /// **'These are all the games.'**
+  String get appAllGamesShown;
+
+  /// No description provided for @appNoRecentGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent games.'**
+  String get appNoRecentGames;
+
+  /// No description provided for @appNoOtherRecentGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No other recent games.'**
+  String get appNoOtherRecentGames;
+
+  /// No description provided for @appOlderGamesNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Older games could not be loaded.'**
+  String get appOlderGamesNotLoaded;
+
+  /// No description provided for @appLookFurtherBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Look further back'**
+  String get appLookFurtherBack;
+
+  /// No description provided for @appNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Not supported'**
+  String get appNotSupported;
+
+  /// No description provided for @appAnalyzeGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze this game'**
+  String get appAnalyzeGame;
+
+  /// No description provided for @appCancelAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the analysis'**
+  String get appCancelAnalysis;
+
+  /// No description provided for @appOpenOnChessCom.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on Chess.com'**
+  String get appOpenOnChessCom;
+
+  /// No description provided for @appPausedForBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused while the board uses the engine'**
+  String get appPausedForBoard;
+
+  /// No description provided for @appAnalyzingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing position {current} of {total}'**
+  String appAnalyzingPosition(String current, String total);
+
+  /// No description provided for @appAnalyzingGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing game {current} of {total}'**
+  String appAnalyzingGame(String current, String total);
+
+  /// No description provided for @appLichessCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Lichess cloud'**
+  String get appLichessCloud;
+
+  /// No description provided for @appWaitingForTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'This game is waiting for its turn.'**
+  String get appWaitingForTurn;
+
+  /// No description provided for @appAnalyzeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze it now'**
+  String get appAnalyzeNow;
+
+  /// No description provided for @appAnalysisBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis by {param}'**
+  String appAnalysisBy(String param);
+
+  /// No description provided for @appAnalyzeAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze again: {param}'**
+  String appAnalyzeAgain(String param);
+
+  /// No description provided for @appChangeLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the level'**
+  String get appChangeLevel;
+
+  /// No description provided for @appGetLichessAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the analysis from Lichess'**
+  String get appGetLichessAnalysis;
+
+  /// No description provided for @appAnalysisLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis Level'**
+  String get appAnalysisLevel;
+
+  /// No description provided for @appLevelQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get appLevelQuick;
+
+  /// No description provided for @appLevelQuickInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds the obvious mistakes'**
+  String get appLevelQuickInfo;
+
+  /// No description provided for @appLevelStandardInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A good balance'**
+  String get appLevelStandardInfo;
+
+  /// No description provided for @appLevelStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get appLevelStrong;
+
+  /// No description provided for @appLevelStrongInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar to a Lichess analysis'**
+  String get appLevelStrongInfo;
+
+  /// No description provided for @appLevelDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep'**
+  String get appLevelDeep;
+
+  /// No description provided for @appLevelDeepInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'For complex positions'**
+  String get appLevelDeepInfo;
+
+  /// No description provided for @appLevelMaximum.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum'**
+  String get appLevelMaximum;
+
+  /// No description provided for @appLevelMaximumInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow, and hard on the battery'**
+  String get appLevelMaximumInfo;
+
+  /// No description provided for @appLevelCustomInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Set your own limit'**
+  String get appLevelCustomInfo;
+
+  /// No description provided for @appCustomLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom limit'**
+  String get appCustomLimit;
+
+  /// No description provided for @appNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes'**
+  String get appNodes;
+
+  /// No description provided for @appNodesX.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} nodes'**
+  String appNodesX(String param);
+
+  /// No description provided for @appNodesPerPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nodes per position'**
+  String get appNodesPerPosition;
+
+  /// No description provided for @appNodesPerPositionX.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} nodes per position'**
+  String appNodesPerPositionX(String param);
+
+  /// No description provided for @appDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth'**
+  String get appDepth;
+
+  /// No description provided for @appTimePerPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Time per position'**
+  String get appTimePerPosition;
+
+  /// No description provided for @appPerPositionX.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} per position'**
+  String appPerPositionX(String param);
+
+  /// No description provided for @appComputing.
+  ///
+  /// In en, this message translates to:
+  /// **'Computing'**
+  String get appComputing;
+
+  /// No description provided for @appProcessorCores.
+  ///
+  /// In en, this message translates to:
+  /// **'Processor cores'**
+  String get appProcessorCores;
+
+  /// No description provided for @appProcessorCoresInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'More cores are faster, and use more battery.'**
+  String get appProcessorCoresInfo;
+
+  /// No description provided for @appProcessorCoresShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Also used by the analysis board.'**
+  String get appProcessorCoresShared;
+
+  /// No description provided for @appUseLichessCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the Lichess cloud'**
+  String get appUseLichessCloud;
+
+  /// No description provided for @appUseLichessCloudInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes deep evaluations of known openings from lichess.org instead of computing them. The positions are sent to Lichess, without your name.'**
+  String get appUseLichessCloudInfo;
+
+  /// No description provided for @appImportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Import this game to Lichess?'**
+  String get appImportQuestion;
+
+  /// No description provided for @appImportInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Lichess can analyze the game on its servers, but it needs a copy of it. Anyone with the address of the copy will be able to see it, and it cannot be deleted.'**
+  String get appImportInfo;
+
+  /// No description provided for @appImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get appImport;
+
+  /// No description provided for @appLichessAnalysisReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'This is now the analysis from Lichess.'**
+  String get appLichessAnalysisReceived;
+
+  /// No description provided for @appNotAnalyzedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not analyzed yet'**
+  String get appNotAnalyzedYet;
+
+  /// No description provided for @appNotAnalyzedYetInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the game on Lichess, sign in, and tap “{param}”. Once it is done, come back and get the analysis again.'**
+  String appNotAnalyzedYetInfo(String param);
+
+  /// No description provided for @appOpenLichess.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Lichess'**
+  String get appOpenLichess;
+
+  /// No description provided for @appLichessTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests to Lichess. Try again in a minute.'**
+  String get appLichessTooManyRequests;
+
+  /// No description provided for @appLichessRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Lichess refused the request ({param}).'**
+  String appLichessRefused(String param);
+
+  /// No description provided for @appLichessUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Lichess could not be reached.'**
+  String get appLichessUnreachable;
+
+  /// No description provided for @appAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get appAnalysis;
+
+  /// No description provided for @appBoardEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis board engine'**
+  String get appBoardEngine;
+
+  /// No description provided for @appAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appAppearance;
+
+  /// No description provided for @appData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get appData;
+
+  /// No description provided for @appDeleteAnalyses.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the analyses'**
+  String get appDeleteAnalyses;
+
+  /// No description provided for @appDeleteAllAnalyses.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all the analyses'**
+  String get appDeleteAllAnalyses;
+
+  /// No description provided for @appAnalyzedGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzed games: {param}'**
+  String appAnalyzedGames(String param);
+
+  /// No description provided for @appAboutInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'ChessDotStock is free software (GPL-3.0), made from the code of Lichess Mobile and with Stockfish. It is not affiliated with Lichess or Chess.com.'**
+  String get appAboutInfo;
+
+  /// No description provided for @appOriginalCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Original Lichess Mobile code'**
+  String get appOriginalCode;
+
+  /// No description provided for @appLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get appLicenses;
+
+  /// No description provided for @appMovingPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving pieces'**
+  String get appMovingPieces;
+
+  /// No description provided for @appSameAsDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the device'**
+  String get appSameAsDevice;
+
+  /// No description provided for @appMasterGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Games of masters'**
+  String get appMasterGames;
+
+  /// No description provided for @appExplorerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load opening explorer data.'**
+  String get appExplorerError;
+
+  /// No description provided for @appNotInTablebase.
+  ///
+  /// In en, this message translates to:
+  /// **'Position not in tablebase.'**
+  String get appNotInTablebase;
+
+  /// No description provided for @appTablebaseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load tablebase data.'**
+  String get appTablebaseError;
+
+  /// No description provided for @appWinOr50MoveDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Win or 50 move draw'**
+  String get appWinOr50MoveDraw;
+
+  /// No description provided for @appLossOr50MoveDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Loss or 50 move draw'**
+  String get appLossOr50MoveDraw;
+
+  /// No description provided for @appDownloadingNnue.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading NNUE file'**
+  String get appDownloadingNnue;
+
+  /// No description provided for @appDownloadNnue.
+  ///
+  /// In en, this message translates to:
+  /// **'Download NNUE file'**
+  String get appDownloadNnue;
+
+  /// No description provided for @appDeleteNnue.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete unusable NNUE files'**
+  String get appDeleteNnue;
+
+  /// No description provided for @appDeleteNnueInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Some NNUE files on this device cannot be used by the engine. Deleting them frees up space and lets you download them again.'**
+  String get appDeleteNnueInfo;
+
+  /// No description provided for @appEngineEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine evaluation'**
+  String get appEngineEvaluation;
+
+  /// No description provided for @appEngineStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'The chess engine stopped responding. Please restart the app to use it again.'**
+  String get appEngineStopped;
+
+  /// No description provided for @appGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get appGreen;
+
+  /// No description provided for @appRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get appRed;
+
+  /// No description provided for @appBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get appBlue;
+
+  /// No description provided for @appYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get appYellow;
+
+  /// No description provided for @appDimBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim board in dark mode'**
+  String get appDimBoard;
+
+  /// No description provided for @appDimBoardInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available while “{param}” is on'**
+  String appDimBoardInfo(String param);
+
+  /// No description provided for @appGameNotAnalyzed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not analyze the game.'**
+  String get appGameNotAnalyzed;
+
+  /// No description provided for @appReasonNoMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'It has no moves.'**
+  String get appReasonNoMoves;
+
+  /// No description provided for @appReasonVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'This chess variant is not supported.'**
+  String get appReasonVariant;
+
+  /// No description provided for @appReasonUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This game could not be read.'**
+  String get appReasonUnreadable;
+
+  /// No description provided for @appReasonEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'The engine stopped.'**
+  String get appReasonEngine;
+
+  /// No description provided for @appMateUnavoidable.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate is now unavoidable'**
+  String get appMateUnavoidable;
+
+  /// No description provided for @appLostMate.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost forced checkmate sequence'**
+  String get appLostMate;
+
+  /// No description provided for @appLevelStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get appLevelStandard;
+
+  /// No description provided for @appLevelCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get appLevelCustom;
+
+  /// No description provided for @appTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get appTime;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

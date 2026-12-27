@@ -65,7 +65,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileSettingsCustomBackgroundPresets => 'Πρότυπα';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'Χρώμα σχεδιασμένων σχημάτων';
 
   @override
   String get mobileSettingsDrawnShapeColorHelp => 'Αυτό το χρώμα χρησιμοποιείται για τα σχήματα που σχεδιάζονται με το χέρι χρησιμοποιώντας δύο δάχτυλα.';
@@ -156,9 +156,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get preferencesPgnLetter => 'Γράμμα (K, Q, R, B, N)';
-
-  @override
-  String get preferencesGameBehavior => 'Συμπεριφορά παρτίδας';
 
   @override
   String get preferencesHowDoYouMovePieces => 'Πώς θέλετε να μετακινείτε τα κομμάτια;';
@@ -424,7 +421,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get advancedSettings => 'Ρυθμίσεις για προχωρημένους';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'Διακοπή';
 
   @override
   String get movesPlayed => 'Παιγμένες κινήσεις';
@@ -639,7 +636,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'Αφαίρεση';
 
   @override
   String get studyPgnTags => 'Ετικέτες PGN';
@@ -833,4 +830,369 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Κανονικό σκάκι από καθορισμένη θέση';
+
+  @override
+  String get inaccuracy => 'Ανακρίβεια';
+
+  @override
+  String get mistake => 'Λάθος';
+
+  @override
+  String get blunder => 'Σοβαρό σφάλμα';
+
+  @override
+  String get victory => 'Επιτυχία';
+
+  @override
+  String get defeat => 'Ήττα';
+
+  @override
+  String get appTitle => 'Ανάλυση παρτίδων του Chess.com με το Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Εκτελείται στη συσκευή σας';
+
+  @override
+  String get appUsername => 'Όνομα χρήστη στο Chess.com';
+
+  @override
+  String get appLoadGames => 'Φόρτωση παρτίδων';
+
+  @override
+  String get appUsernameRules => 'Ένα όνομα χρήστη έχει μόνο γράμματα, ψηφία, - και _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Δεν υπάρχει παίκτης με το όνομα «$param» στο Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Αλλαγή παίκτη';
+
+  @override
+  String get appAnotherUsername => 'Άλλο όνομα χρήστη στο Chess.com';
+
+  @override
+  String get appAddPlayer => 'Προσθήκη παίκτη';
+
+  @override
+  String get appGamesNotLoaded => 'Δεν ήταν δυνατή η φόρτωση των παρτίδων από το Chess.com. Ελέγξτε τη σύνδεσή σας.';
+
+  @override
+  String get appAll => 'Όλες';
+
+  @override
+  String get appDaily => 'Ημερήσιες';
+
+  @override
+  String get appOffline => 'Το Chess.com δεν είναι προσβάσιμο: αυτές είναι οι παρτίδες που υπάρχουν ήδη στη συσκευή.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Τελευταία ενημέρωση από το Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Αυτές είναι όλες οι παρτίδες.';
+
+  @override
+  String get appNoRecentGames => 'Δεν υπάρχουν πρόσφατες παρτίδες.';
+
+  @override
+  String get appNoOtherRecentGames => 'Δεν υπάρχουν άλλες πρόσφατες παρτίδες.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Δεν ήταν δυνατή η φόρτωση παλαιότερων παρτίδων.';
+
+  @override
+  String get appLookFurtherBack => 'Αναζήτηση πιο πίσω';
+
+  @override
+  String get appNotSupported => 'Δεν υποστηρίζεται';
+
+  @override
+  String get appAnalyzeGame => 'Ανάλυση αυτής της παρτίδας';
+
+  @override
+  String get appCancelAnalysis => 'Ακύρωση της ανάλυσης';
+
+  @override
+  String get appOpenOnChessCom => 'Άνοιγμα στο Chess.com';
+
+  @override
+  String get appPausedForBoard => 'Σε παύση όσο η σκακιέρα χρησιμοποιεί τη μηχανή';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Ανάλυση θέσης $current από $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Ανάλυση παρτίδας $current από $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Cloud του Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Αυτή η παρτίδα περιμένει τη σειρά της.';
+
+  @override
+  String get appAnalyzeNow => 'Ανάλυση τώρα';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Ανάλυση από $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Νέα ανάλυση: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Αλλαγή επιπέδου';
+
+  @override
+  String get appGetLichessAnalysis => 'Λήψη της ανάλυσης από το Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Επίπεδο ανάλυσης';
+
+  @override
+  String get appLevelQuick => 'Γρήγορο';
+
+  @override
+  String get appLevelQuickInfo => 'Βρίσκει τα προφανή λάθη';
+
+  @override
+  String get appLevelStandardInfo => 'Καλή ισορροπία';
+
+  @override
+  String get appLevelStrong => 'Ισχυρό';
+
+  @override
+  String get appLevelStrongInfo => 'Παρόμοιο με ανάλυση του Lichess';
+
+  @override
+  String get appLevelDeep => 'Βαθύ';
+
+  @override
+  String get appLevelDeepInfo => 'Για σύνθετες θέσεις';
+
+  @override
+  String get appLevelMaximum => 'Μέγιστο';
+
+  @override
+  String get appLevelMaximumInfo => 'Αργό και απαιτητικό για την μπαταρία';
+
+  @override
+  String get appLevelCustomInfo => 'Ορίστε το δικό σας όριο';
+
+  @override
+  String get appCustomLimit => 'Προσαρμοσμένο όριο';
+
+  @override
+  String get appNodes => 'Κόμβοι';
+
+  @override
+  String appNodesX(String param) {
+    return '$param κόμβοι';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Κόμβοι ανά θέση';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return '$param κόμβοι ανά θέση';
+  }
+
+  @override
+  String get appDepth => 'Βάθος';
+
+  @override
+  String get appTimePerPosition => 'Χρόνος ανά θέση';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param ανά θέση';
+  }
+
+  @override
+  String get appComputing => 'Υπολογισμός';
+
+  @override
+  String get appProcessorCores => 'Πυρήνες επεξεργαστή';
+
+  @override
+  String get appProcessorCoresInfo => 'Περισσότεροι πυρήνες είναι ταχύτεροι και καταναλώνουν περισσότερη μπαταρία.';
+
+  @override
+  String get appProcessorCoresShared => 'Χρησιμοποιούνται και από τη σκακιέρα ανάλυσης.';
+
+  @override
+  String get appUseLichessCloud => 'Χρήση του cloud του Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Παίρνει βαθιές αξιολογήσεις γνωστών ανοιγμάτων από το lichess.org αντί να τις υπολογίζει. Οι θέσεις στέλνονται στο Lichess χωρίς το όνομά σας.';
+
+  @override
+  String get appImportQuestion => 'Εισαγωγή αυτής της παρτίδας στο Lichess;';
+
+  @override
+  String get appImportInfo => 'Το Lichess μπορεί να αναλύσει την παρτίδα στους διακομιστές του, αλλά χρειάζεται ένα αντίγραφο. Όποιος έχει τη διεύθυνση του αντιγράφου θα μπορεί να το δει, και δεν μπορεί να διαγραφεί.';
+
+  @override
+  String get appImport => 'Εισαγωγή';
+
+  @override
+  String get appLichessAnalysisReceived => 'Αυτή είναι πλέον η ανάλυση από το Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Δεν έχει αναλυθεί ακόμα';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Ανοίξτε την παρτίδα στο Lichess, συνδεθείτε και πατήστε «$param». Όταν ολοκληρωθεί, επιστρέψτε και λάβετε ξανά την ανάλυση.';
+  }
+
+  @override
+  String get appOpenLichess => 'Άνοιγμα του Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Πάρα πολλά αιτήματα στο Lichess. Δοκιμάστε ξανά σε ένα λεπτό.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Το Lichess απέρριψε το αίτημα ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Δεν ήταν δυνατή η σύνδεση με το Lichess.';
+
+  @override
+  String get appAnalysis => 'Ανάλυση';
+
+  @override
+  String get appBoardEngine => 'Μηχανή της σκακιέρας ανάλυσης';
+
+  @override
+  String get appAppearance => 'Προβολή';
+
+  @override
+  String get appData => 'Δεδομένα';
+
+  @override
+  String get appDeleteAnalyses => 'Διαγραφή των αναλύσεων';
+
+  @override
+  String get appDeleteAllAnalyses => 'Διαγραφή όλων των αναλύσεων';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Παρτίδες που αναλύθηκαν: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'Το ChessDotStock είναι ελεύθερο λογισμικό (GPL-3.0), φτιαγμένο από τον κώδικα του Lichess Mobile και με το Stockfish. Δεν συνδέεται με το Lichess ή το Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Αρχικός κώδικας του Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Άδειες χρήσης';
+
+  @override
+  String get appMovingPieces => 'Μετακίνηση κομματιών';
+
+  @override
+  String get appSameAsDevice => 'Ίδια με τη συσκευή';
+
+  @override
+  String get appMasterGames => 'Παρτίδες μετρ';
+
+  @override
+  String get appExplorerError => 'Δεν ήταν δυνατή η φόρτωση των δεδομένων ανοιγμάτων.';
+
+  @override
+  String get appNotInTablebase => 'Η θέση δεν υπάρχει στη βάση φινάλε.';
+
+  @override
+  String get appTablebaseError => 'Δεν ήταν δυνατή η φόρτωση των δεδομένων της βάσης φινάλε.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Νίκη ή ισοπαλία με τον κανόνα των 50 κινήσεων';
+
+  @override
+  String get appLossOr50MoveDraw => 'Ήττα ή ισοπαλία με τον κανόνα των 50 κινήσεων';
+
+  @override
+  String get appDownloadingNnue => 'Λήψη του αρχείου NNUE σε εξέλιξη';
+
+  @override
+  String get appDownloadNnue => 'Λήψη του αρχείου NNUE';
+
+  @override
+  String get appDeleteNnue => 'Διαγραφή άχρηστων αρχείων NNUE';
+
+  @override
+  String get appDeleteNnueInfo => 'Ορισμένα αρχεία NNUE σε αυτή τη συσκευή δεν μπορούν να χρησιμοποιηθούν από τη μηχανή. Η διαγραφή τους ελευθερώνει χώρο και σας επιτρέπει να τα κατεβάσετε ξανά.';
+
+  @override
+  String get appEngineEvaluation => 'Αξιολόγηση της μηχανής';
+
+  @override
+  String get appEngineStopped => 'Η σκακιστική μηχανή σταμάτησε να ανταποκρίνεται. Επανεκκινήστε την εφαρμογή για να τη χρησιμοποιήσετε ξανά.';
+
+  @override
+  String get appGreen => 'Πράσινο';
+
+  @override
+  String get appRed => 'Κόκκινο';
+
+  @override
+  String get appBlue => 'Μπλε';
+
+  @override
+  String get appYellow => 'Κίτρινο';
+
+  @override
+  String get appDimBoard => 'Σκοτείνιασμα σκακιέρας στη σκοτεινή λειτουργία';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Δεν είναι διαθέσιμο όσο είναι ενεργό το «$param»';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Δεν ήταν δυνατή η ανάλυση της παρτίδας.';
+
+  @override
+  String get appReasonNoMoves => 'Δεν έχει κινήσεις.';
+
+  @override
+  String get appReasonVariant => 'Αυτή η παραλλαγή σκακιού δεν υποστηρίζεται.';
+
+  @override
+  String get appReasonUnreadable => 'Δεν ήταν δυνατή η ανάγνωση αυτής της παρτίδας.';
+
+  @override
+  String get appReasonEngine => 'Η μηχανή σταμάτησε.';
+
+  @override
+  String get appMateUnavoidable => 'Το ματ είναι πλέον αναπόφευκτο';
+
+  @override
+  String get appLostMate => 'Χάθηκε αναγκαστικό ματ';
+
+  @override
+  String get appLevelStandard => 'Τυπικό';
+
+  @override
+  String get appLevelCustom => 'Προσαρμοσμένο';
+
+  @override
+  String get appTime => 'Χρόνος';
 }

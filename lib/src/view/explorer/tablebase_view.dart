@@ -47,7 +47,7 @@ class _TablebaseViewState() extends ConsumerState<TablebaseView> with ExplorerRe
       case AsyncData(:final value):
         if (value == null) {
           final message = ref.watch(isDeviceOnlineProvider)
-              ? 'Position not in tablebase.'
+              ? context.l10n.appNotInTablebase
               : context.l10n.mobileTablebaseOffline;
           _lastChildren = null;
           return Center(
@@ -109,7 +109,7 @@ class _TablebaseViewState() extends ConsumerState<TablebaseView> with ExplorerRe
         addMoveSection(
           category: TablebaseCategory.maybeWin,
           headerKey: 'maybeWinMovesHeader',
-          headerChild: const Text('Win or 50 move draw'),
+          headerChild: Text(context.l10n.appWinOr50MoveDraw),
           isWinningForWhite: position.turn == Side.white,
           moveKeyPrefix: 'maybe-win-move',
         );
@@ -137,7 +137,7 @@ class _TablebaseViewState() extends ConsumerState<TablebaseView> with ExplorerRe
         addMoveSection(
           category: TablebaseCategory.maybeLoss,
           headerKey: 'maybeLossMovesHeader',
-          headerChild: const Text('Loss or 50 move draw'),
+          headerChild: Text(context.l10n.appLossOr50MoveDraw),
           isWinningForWhite: position.turn != Side.white,
           moveKeyPrefix: 'maybe-loss-move',
         );
@@ -162,7 +162,7 @@ class _TablebaseViewState() extends ConsumerState<TablebaseView> with ExplorerRe
       case AsyncError(:final error):
         debugPrint('SEVERE: [TablebaseView] could not load tablebase data; $error');
         final message = ref.watch(isDeviceOnlineProvider)
-            ? 'Could not load tablebase data.'
+            ? context.l10n.appTablebaseError
             : context.l10n.mobileTablebaseOffline;
         _lastChildren = null;
         return Center(

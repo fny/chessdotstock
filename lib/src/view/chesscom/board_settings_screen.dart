@@ -75,7 +75,7 @@ class const AnalysisBoardSettingsScreen({super.key}) extends ConsumerWidget {
             ],
           ),
           ListSection(
-            header: const SettingsSectionTitle('Moving pieces'),
+            header: SettingsSectionTitle(context.l10n.appMovingPieces),
             children: [
               SettingsListTile(
                 settingsLabel: Text(context.l10n.preferencesHowDoYouMovePieces),

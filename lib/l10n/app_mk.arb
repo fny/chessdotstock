@@ -14,7 +14,6 @@
   "preferencesPgnPieceNotation": "Запишување на потезите",
   "preferencesChessPieceSymbol": "Симбол на фигурата",
   "preferencesPgnLetter": "Буква (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Начин на играње",
   "preferencesHowDoYouMovePieces": "Како да ги движите фигурите?",
   "preferencesDragPiece": "Влечи ја фигурата",
   "puzzleGoodMove": "Добар потег",
@@ -155,5 +154,10 @@
   "timeagoNbHoursAgo": "{count, plural, =1{пред {count} час} other{Пред {count} часа}}",
   "timeagoNbDaysAgo": "{count, plural, =1{пред {count} ден} other{Пред {count} дена}}",
   "timeagoNbWeeksAgo": "{count, plural, =1{Пред {count} седмица} other{Пред {count} седмици}}",
-  "timeagoNbMonthsAgo": "{count, plural, =1{Пред {count} месец} other{Пред {count} месеци}}"
+  "timeagoNbMonthsAgo": "{count, plural, =1{Пред {count} месец} other{Пред {count} месеци}}",
+  "inaccuracy": "Непрецизност",
+  "mistake": "Грешка",
+  "blunder": "Глупа грешка",
+  "victory": "Победа",
+  "defeat": "Пораз"
 }

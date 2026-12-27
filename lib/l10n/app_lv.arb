@@ -12,7 +12,6 @@
   "preferencesPgnPieceNotation": "Gājienu notācija",
   "preferencesChessPieceSymbol": "Šaha figūras simbols",
   "preferencesPgnLetter": "Burts (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Spēles uzvedība",
   "preferencesHowDoYouMovePieces": "Kā pārvietot figūras?",
   "preferencesDragPiece": "Velkot figūru",
   "puzzleGoodMove": "Labs gājiens",
@@ -162,5 +161,10 @@
   "timeagoNbHoursAgo": "{count, plural, =0{pirms {count} stundām} =1{pirms {count} stundas} other{pirms {count} stundām}}",
   "timeagoNbDaysAgo": "{count, plural, =0{pirms {count} dienām} =1{pirms {count} dienas} other{pirms {count} dienām}}",
   "timeagoNbWeeksAgo": "{count, plural, =0{pirms {count} nedēļām} =1{pirms {count} nedēļas} other{pirms {count} nedēļām}}",
-  "timeagoNbMonthsAgo": "{count, plural, =0{pirms {count} mēnešiem} =1{pirms {count} mēneša} other{pirms {count} mēnešiem}}"
+  "timeagoNbMonthsAgo": "{count, plural, =0{pirms {count} mēnešiem} =1{pirms {count} mēneša} other{pirms {count} mēnešiem}}",
+  "inaccuracy": "Neprecizitāte",
+  "mistake": "Kļūda",
+  "blunder": "Rupja kļūda",
+  "victory": "Uzvara",
+  "defeat": "Zaudējums"
 }

@@ -48,7 +48,6 @@
   "preferencesPgnPieceNotation": "Notación das xogadas",
   "preferencesChessPieceSymbol": "Símbolo da peza de xadrez",
   "preferencesPgnLetter": "Inicial (en inglés) da peza (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Comportamento durante a partida",
   "preferencesHowDoYouMovePieces": "Como moves as pezas?",
   "preferencesDragPiece": "Arrastrando a peza",
   "puzzleGoodMove": "Bo movemento",
@@ -228,5 +227,10 @@
   "variantCrazyhouse": "Casa de loucos",
   "variantCrazyhouseTitle": "Ademais dos movementos convencionais, podes guindar as pezas capturadas no taboleiro.",
   "variantFromPosition": "A partir dunha posición",
-  "variantFromPositionTitle": "Xadrez estándar a partir dunha posición personalizada"
+  "variantFromPositionTitle": "Xadrez estándar a partir dunha posición personalizada",
+  "inaccuracy": "Imprecisión",
+  "mistake": "Erro",
+  "blunder": "Metida de zoca",
+  "victory": "Vitoria",
+  "defeat": "Derrota"
 }

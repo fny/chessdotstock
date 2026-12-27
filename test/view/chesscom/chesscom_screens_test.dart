@@ -166,7 +166,7 @@ void main() {
     expect(find.byIcon(Icons.more_horiz), findsNothing);
     await tester.tap(find.byTooltip('Share'));
     await tester.pumpAndSettle();
-    expect(find.text('Share the PGN'), findsOneWidget);
+    expect(find.text('Share PGN'), findsOneWidget);
     await tester.tapAt(const Offset(200, 500));
     await tester.pumpAndSettle();
     expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
@@ -231,7 +231,7 @@ void main() {
     await tester.pumpWidget(app);
     await tester.pumpAndSettle();
     expect(find.byType(ChessComGameTile), findsOneWidget);
-    expect(find.textContaining('Chess.com updated this list on Dec 2'), findsOneWidget);
+    expect(find.textContaining('Last updated by Chess.com: Dec 2'), findsOneWidget);
 
     Future<void> leaveAndComeBack() async {
       for (final state in <AppLifecycleState>[
@@ -295,7 +295,7 @@ void main() {
     await tester.tap(find.text('Custom'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byType(SegmentedButton<PrecomputeLimitKind>), 200);
-    await tester.tap(find.text(PrecomputeLimitKind.depth.label));
+    await tester.tap(find.text('Depth'));
     await tester.pumpAndSettle();
     expect(container.read(precomputePreferencesProvider).limitKind, PrecomputeLimitKind.depth);
   });

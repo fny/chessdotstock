@@ -45,7 +45,7 @@ Made from commit `272c59a58284cb3646a6259669f8724af4ec3f67` (version 0.33.1).
 - New: `lib/src/chessdotstock_app.dart`, `lib/src/model/chesscom/`, `lib/src/view/chesscom/`, `lib/src/service/local_analysis_service.dart`.
 - Kept: the analysis board, the engine, the opening explorer, the endgame tablebase, the board and sound settings, and the widgets they need.
 - Removed: everything else, with its tests. That is accounts, play, puzzles, studies, tournaments, broadcasts, the board editor, notifications, Firebase, the Android project, the home screen widgets, and the Maia opponents.
-- Translations: only the strings that the app uses were kept. The text that is new in this app is in English only.
+- Translations: only the strings that the app uses were kept. The text that is new in this app was translated by machine into 30 languages, along with the strings that Lichess lacks in them, and has not been reviewed by native speakers. In the other languages, it is in English.
 
 ## Releases
 

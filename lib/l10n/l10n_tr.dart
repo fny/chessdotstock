@@ -158,9 +158,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get preferencesPgnLetter => 'Harf (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Oyun tercihleri';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Taşları nasıl hareket ettirirsin?';
 
   @override
@@ -833,4 +830,369 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Özel pozisyondan standart satranç';
+
+  @override
+  String get inaccuracy => 'Kusurlu hamle';
+
+  @override
+  String get mistake => 'Hata';
+
+  @override
+  String get blunder => 'Vahim hata';
+
+  @override
+  String get victory => 'Zafer';
+
+  @override
+  String get defeat => 'Yenilgi';
+
+  @override
+  String get appTitle => 'Chess.com oyunlarını Stockfish ile analiz et';
+
+  @override
+  String get appRunsOnDevice => 'Cihazında çalışır';
+
+  @override
+  String get appUsername => 'Chess.com kullanıcı adı';
+
+  @override
+  String get appLoadGames => 'Oyunları yükle';
+
+  @override
+  String get appUsernameRules => 'Kullanıcı adında yalnızca harf, rakam, - ve _ bulunur.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com\'da “$param” adlı bir oyuncu yok.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Oyuncu değiştir';
+
+  @override
+  String get appAnotherUsername => 'Başka bir Chess.com kullanıcı adı';
+
+  @override
+  String get appAddPlayer => 'Oyuncu ekle';
+
+  @override
+  String get appGamesNotLoaded => 'Oyunlar Chess.com\'dan yüklenemedi. Bağlantını kontrol et.';
+
+  @override
+  String get appAll => 'Tümü';
+
+  @override
+  String get appDaily => 'Günlük';
+
+  @override
+  String get appOffline => 'Chess.com\'a ulaşılamıyor: bunlar zaten bu cihazda bulunan oyunlar.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com\'un son güncellemesi: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Oyunların tamamı bu kadar.';
+
+  @override
+  String get appNoRecentGames => 'Yakın tarihli oyun yok.';
+
+  @override
+  String get appNoOtherRecentGames => 'Başka yakın tarihli oyun yok.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Daha eski oyunlar yüklenemedi.';
+
+  @override
+  String get appLookFurtherBack => 'Daha geriye bak';
+
+  @override
+  String get appNotSupported => 'Desteklenmiyor';
+
+  @override
+  String get appAnalyzeGame => 'Bu oyunu analiz et';
+
+  @override
+  String get appCancelAnalysis => 'Analizi iptal et';
+
+  @override
+  String get appOpenOnChessCom => 'Chess.com\'da aç';
+
+  @override
+  String get appPausedForBoard => 'Tahta motoru kullanırken duraklatıldı';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Konum analiz ediliyor: $current / $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Oyun analiz ediliyor: $current / $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess bulutu';
+
+  @override
+  String get appWaitingForTurn => 'Bu oyun sırasını bekliyor.';
+
+  @override
+  String get appAnalyzeNow => 'Şimdi analiz et';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analiz: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Yeniden analiz et: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Düzeyi değiştir';
+
+  @override
+  String get appGetLichessAnalysis => 'Analizi Lichess\'ten al';
+
+  @override
+  String get appAnalysisLevel => 'Analiz düzeyi';
+
+  @override
+  String get appLevelQuick => 'Hızlı';
+
+  @override
+  String get appLevelQuickInfo => 'Belirgin hataları bulur';
+
+  @override
+  String get appLevelStandardInfo => 'İyi bir denge';
+
+  @override
+  String get appLevelStrong => 'Güçlü';
+
+  @override
+  String get appLevelStrongInfo => 'Lichess analizine benzer';
+
+  @override
+  String get appLevelDeep => 'Derin';
+
+  @override
+  String get appLevelDeepInfo => 'Karmaşık konumlar için';
+
+  @override
+  String get appLevelMaximum => 'En yüksek';
+
+  @override
+  String get appLevelMaximumInfo => 'Yavaştır ve pili çok tüketir';
+
+  @override
+  String get appLevelCustomInfo => 'Kendi sınırını belirle';
+
+  @override
+  String get appCustomLimit => 'Özel sınır';
+
+  @override
+  String get appNodes => 'Düğüm';
+
+  @override
+  String appNodesX(String param) {
+    return '$param düğüm';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Konum başına düğüm';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'Konum başına $param düğüm';
+  }
+
+  @override
+  String get appDepth => 'Derinlik';
+
+  @override
+  String get appTimePerPosition => 'Konum başına süre';
+
+  @override
+  String appPerPositionX(String param) {
+    return 'Konum başına $param';
+  }
+
+  @override
+  String get appComputing => 'Hesaplama';
+
+  @override
+  String get appProcessorCores => 'İşlemci çekirdekleri';
+
+  @override
+  String get appProcessorCoresInfo => 'Daha çok çekirdek daha hızlıdır ve daha çok pil tüketir.';
+
+  @override
+  String get appProcessorCoresShared => 'Analiz tahtası da bunları kullanır.';
+
+  @override
+  String get appUseLichessCloud => 'Lichess bulutunu kullan';
+
+  @override
+  String get appUseLichessCloudInfo => 'Bilinen açılışların derin değerlendirmelerini hesaplamak yerine lichess.org\'dan alır. Konumlar Lichess\'e adın olmadan gönderilir.';
+
+  @override
+  String get appImportQuestion => 'Bu oyun Lichess\'e aktarılsın mı?';
+
+  @override
+  String get appImportInfo => 'Lichess oyunu kendi sunucularında analiz edebilir, ancak bir kopyasına ihtiyaç duyar. Kopyanın adresine sahip olan herkes onu görebilir ve kopya silinemez.';
+
+  @override
+  String get appImport => 'İçe aktar';
+
+  @override
+  String get appLichessAnalysisReceived => 'Bu artık Lichess\'in analizi.';
+
+  @override
+  String get appNotAnalyzedYet => 'Henüz analiz edilmedi';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Oyunu Lichess\'te aç, giriş yap ve “$param” seçeneğine dokun. Bittiğinde geri dön ve analizi yeniden al.';
+  }
+
+  @override
+  String get appOpenLichess => 'Lichess\'i aç';
+
+  @override
+  String get appLichessTooManyRequests => 'Lichess\'e çok fazla istek gönderildi. Bir dakika sonra yeniden dene.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess isteği reddetti ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess\'e ulaşılamadı.';
+
+  @override
+  String get appAnalysis => 'Analiz';
+
+  @override
+  String get appBoardEngine => 'Analiz tahtasının motoru';
+
+  @override
+  String get appAppearance => 'Görünüm';
+
+  @override
+  String get appData => 'Veriler';
+
+  @override
+  String get appDeleteAnalyses => 'Analizleri sil';
+
+  @override
+  String get appDeleteAllAnalyses => 'Tüm analizleri sil';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Analiz edilen oyunlar: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock, Lichess Mobile kodundan ve Stockfish ile yapılmış özgür bir yazılımdır (GPL-3.0). Lichess veya Chess.com ile bağlantısı yoktur.';
+
+  @override
+  String get appOriginalCode => 'Özgün Lichess Mobile kodu';
+
+  @override
+  String get appLicenses => 'Lisanslar';
+
+  @override
+  String get appMovingPieces => 'Taşları oynatma';
+
+  @override
+  String get appSameAsDevice => 'Cihazla aynı';
+
+  @override
+  String get appMasterGames => 'Usta oyunları';
+
+  @override
+  String get appExplorerError => 'Açılış gezgini verileri yüklenemedi.';
+
+  @override
+  String get appNotInTablebase => 'Konum oyun sonu tablosunda yok.';
+
+  @override
+  String get appTablebaseError => 'Oyun sonu tablosu verileri yüklenemedi.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Kazanç veya 50 hamle kuralıyla beraberlik';
+
+  @override
+  String get appLossOr50MoveDraw => 'Kayıp veya 50 hamle kuralıyla beraberlik';
+
+  @override
+  String get appDownloadingNnue => 'NNUE dosyası indiriliyor';
+
+  @override
+  String get appDownloadNnue => 'NNUE dosyasını indir';
+
+  @override
+  String get appDeleteNnue => 'Kullanılamayan NNUE dosyalarını sil';
+
+  @override
+  String get appDeleteNnueInfo => 'Motor bu cihazdaki bazı NNUE dosyalarını kullanamıyor. Bunları silmek yer açar ve yeniden indirmeni sağlar.';
+
+  @override
+  String get appEngineEvaluation => 'Motor değerlendirmesi';
+
+  @override
+  String get appEngineStopped => 'Satranç motoru yanıt vermeyi durdurdu. Yeniden kullanmak için uygulamayı baştan başlat.';
+
+  @override
+  String get appGreen => 'Yeşil';
+
+  @override
+  String get appRed => 'Kırmızı';
+
+  @override
+  String get appBlue => 'Mavi';
+
+  @override
+  String get appYellow => 'Sarı';
+
+  @override
+  String get appDimBoard => 'Karanlık modda tahtayı karart';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return '“$param” açıkken kullanılamaz';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Oyun analiz edilemedi.';
+
+  @override
+  String get appReasonNoMoves => 'Hiç hamle yok.';
+
+  @override
+  String get appReasonVariant => 'Bu satranç varyantı desteklenmiyor.';
+
+  @override
+  String get appReasonUnreadable => 'Bu oyun okunamadı.';
+
+  @override
+  String get appReasonEngine => 'Motor durdu.';
+
+  @override
+  String get appMateUnavoidable => 'Şah mat artık kaçınılmaz';
+
+  @override
+  String get appLostMate => 'Zorunlu mat dizisi kaçırıldı';
+
+  @override
+  String get appLevelStandard => 'Standart';
+
+  @override
+  String get appLevelCustom => 'Özel';
+
+  @override
+  String get appTime => 'Süre';
 }

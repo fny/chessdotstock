@@ -9,42 +9,42 @@ class AppLocalizationsBn extends AppLocalizations {
   AppLocalizationsBn([String locale = 'bn']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'AMOLED কালো';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
+    return 'আপনি কি সত্যিই NNUE ফাইলটি ($param) ডাউনলোড করতে চান?';
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'ল্যান্ডস্কেপ মোডে বোর্ডের অবস্থান';
 
   @override
   String get mobileBoardSettings => 'বোর্ড সেটিংস';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'দাবা ইঞ্জিন';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'নিজের পছন্দের পটভূমি বেছে নিন';
 
   @override
   String get mobileClearButton => 'মুছে ফেলুন';
 
   @override
-  String get mobileCustomizeButton => 'Customize';
+  String get mobileCustomizeButton => 'কাস্টমাইজ করুন';
 
   @override
-  String get mobileNextMistake => 'Next mistake';
+  String get mobileNextMistake => 'পরবর্তী ভুল';
 
   @override
   String get mobileOkButton => 'কোনো সমস্যা নেই';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Opening Explorer is not available offline.';
+  String get mobileOpeningExplorerNotAvailableOffline => 'ওপেনিং এক্সপ্লোরার অফলাইনে পাওয়া যায় না।';
 
   @override
-  String get mobilePgnCopied => 'PGN copied.';
+  String get mobilePgnCopied => 'PGN কপি হয়েছে।';
 
   @override
   String get mobilePositionLeft => 'বামদিকে';
@@ -53,49 +53,49 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mobilePositionRight => 'ডানদিকে';
 
   @override
-  String get mobilePrefMagnifyDraggedPiece => 'Magnify dragged piece';
+  String get mobilePrefMagnifyDraggedPiece => 'টেনে নেওয়া ঘুঁটি বড় করে দেখান';
 
   @override
-  String get mobilePreviousPage => 'Previous';
+  String get mobilePreviousPage => 'পূর্ববর্তী';
 
   @override
-  String get mobileServerAnalysis => 'Server analysis';
+  String get mobileServerAnalysis => 'সার্ভার বিশ্লেষণ';
 
   @override
-  String get mobileSettingsCustomBackgroundPresets => 'Presets';
+  String get mobileSettingsCustomBackgroundPresets => 'প্রিসেট';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'আঁকা আকৃতির রং';
 
   @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
+  String get mobileSettingsDrawnShapeColorHelp => 'দুই আঙুল দিয়ে হাতে আঁকা আকৃতির জন্য এই রং ব্যবহৃত হয়।';
 
   @override
-  String get mobileSettingsPickAnImageSwipeToDisplay => 'Swipe to display other backgrounds';
+  String get mobileSettingsPickAnImageSwipeToDisplay => 'অন্য পটভূমি দেখতে সোয়াইপ করুন';
 
   @override
-  String get mobileSettingsPieceShiftMethodEither => 'Either tap or drag';
+  String get mobileSettingsPieceShiftMethodEither => 'ট্যাপ করে বা টেনে';
 
   @override
-  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tap two squares';
+  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'দুটি ঘরে ট্যাপ করে';
 
   @override
-  String get mobileSettingsShapeDrawing => 'Shape drawing';
+  String get mobileSettingsShapeDrawing => 'আকৃতি আঁকা';
 
   @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.';
+  String get mobileSettingsShapeDrawingSubtitle => 'দুই আঙুল দিয়ে আকৃতি আঁকুন: একটি আঙুল খালি ঘরে ধরে রাখুন এবং অন্যটি টেনে আকৃতি আঁকুন।';
 
   @override
-  String get mobileSettingsShowBorder => 'Show border';
+  String get mobileSettingsShowBorder => 'সীমানা দেখান';
 
   @override
-  String get mobileSettingsTouchFeedback => 'Touch feedback';
+  String get mobileSettingsTouchFeedback => 'স্পর্শে কম্পন';
 
   @override
-  String get mobileSettingsTouchFeedbackSubtitle => 'When enabled, the device will vibrate shortly when you move or capture a piece.';
+  String get mobileSettingsTouchFeedbackSubtitle => 'চালু থাকলে, ঘুঁটি চাললে বা খেলে ডিভাইসটি অল্প সময় কাঁপবে।';
 
   @override
-  String get mobileShare => 'Share';
+  String get mobileShare => 'শেয়ার করুন';
 
   @override
   String get mobileShareGamePGN => 'PGN শেয়ার করুন';
@@ -104,34 +104,34 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mobileShareGameURL => 'খেলার লিংক শেয়ার করুন';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'স্থানীয় বিশ্লেষণের PGN শেয়ার করুন';
 
   @override
-  String get mobileSharePositionAsFEN => 'Share position as FEN';
+  String get mobileSharePositionAsFEN => 'অবস্থানটি FEN হিসেবে শেয়ার করুন';
 
   @override
   String get mobileShowComments => 'কমেন্টগুলো দেখুন';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'ইঞ্জিনের লাইনগুলো দেখান';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'মূল্যায়ন গেজ দেখান';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'ছোট বোর্ড';
 
   @override
   String get mobileSomethingWentWrong => 'কিছু সমস্যা হয়েছে।';
 
   @override
-  String get mobileStopShowingThreat => 'Stop showing threat';
+  String get mobileStopShowingThreat => 'হুমকি দেখানো বন্ধ করুন';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTablebaseOffline => 'টেবিলবেস অফলাইনে পাওয়া যায় না।';
 
   @override
-  String get mobileTheme => 'Theme';
+  String get mobileTheme => 'থিম';
 
   @override
   String get preferencesDisplay => 'ডিসপ্লে';
@@ -156,9 +156,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get preferencesPgnLetter => 'বর্ণ (কে, কিউ, আর, বি, এন)';
-
-  @override
-  String get preferencesGameBehavior => 'Game behavior';
 
   @override
   String get preferencesHowDoYouMovePieces => 'কিভাবে আপনি টুকরোগুলো সরাবেন?';
@@ -424,7 +421,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get advancedSettings => 'এডভান্সড সেটিংস';
 
   @override
-  String get stop => 'Stop';
+  String get stop => 'থামান';
 
   @override
   String get movesPlayed => 'খেলা সরানো হয়েছে';
@@ -457,7 +454,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get accuracy => 'নির্ভুলতা';
 
   @override
-  String get toggleGlyphAnnotations => 'Toggle move annotations';
+  String get toggleGlyphAnnotations => 'চালের চিহ্ন দেখান/লুকান';
 
   @override
   String get viewTheSolution => 'সমাধান দেখুন';
@@ -563,7 +560,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get endgame => 'খেলাশেষ';
 
   @override
-  String get ultraBullet => 'UltraBullet';
+  String get ultraBullet => 'আল্ট্রাবুলেট';
 
   @override
   String get bullet => 'বুলেট';
@@ -639,7 +636,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyRemove => 'সরান';
 
   @override
   String get studyPgnTags => 'PGN ট্যাগ';
@@ -775,62 +772,427 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get variantStandard => 'Standard';
+  String get variantStandard => 'সাধারণ';
 
   @override
-  String get variantStandardTitle => 'Standard rules of chess (FIDE)';
+  String get variantStandardTitle => 'দাবার সাধারণ নিয়ম (FIDE)';
 
   @override
   String get variantChess960 => 'Chess960';
 
   @override
-  String get variantChess960Title => 'The starting position of the home rank pieces is randomized.';
+  String get variantChess960Title => 'প্রথম সারির ঘুঁটিগুলোর শুরুর অবস্থান এলোমেলো করা হয়।';
 
   @override
   String get variantKingOfTheHill => 'King of the Hill';
 
   @override
-  String get variantKingOfTheHillTitle => 'Bring your King to the center to win the game.';
+  String get variantKingOfTheHillTitle => 'খেলা জিততে আপনার রাজাকে মাঝখানে আনুন।';
 
   @override
-  String get variantThreeCheck => 'Three-Check';
+  String get variantThreeCheck => 'তিন কিস্তি';
 
   @override
-  String get variantThreeCheckTitle => 'Check your opponent 3 times to win the game.';
+  String get variantThreeCheckTitle => 'খেলা জিততে প্রতিপক্ষকে ৩ বার কিস্তি দিন।';
 
   @override
-  String get variantAntichess => 'Antichess';
+  String get variantAntichess => 'অ্যান্টিচেস';
 
   @override
-  String get variantAntichessTitle => 'Lose all your pieces (or get stalemated) to win the game.';
+  String get variantAntichessTitle => 'খেলা জিততে আপনার সব ঘুঁটি হারান (অথবা অচলাবস্থায় পড়ুন)।';
 
   @override
-  String get variantAtomic => 'Atomic';
+  String get variantAtomic => 'অ্যাটমিক';
 
   @override
-  String get variantAtomicTitle => 'Nuke your opponent\'s king to win.';
+  String get variantAtomicTitle => 'জিততে বিস্ফোরণে প্রতিপক্ষের রাজাকে উড়িয়ে দিন।';
 
   @override
-  String get variantHorde => 'Horde';
+  String get variantHorde => 'হোর্ড';
 
   @override
-  String get variantHordeTitle => 'One side has a large number of pawns, the other has a normal army.';
+  String get variantHordeTitle => 'এক পক্ষের অনেক বোড়ে থাকে, অন্য পক্ষের সাধারণ সেনা।';
 
   @override
-  String get variantRacingKings => 'Racing Kings';
+  String get variantRacingKings => 'রেসিং কিংস';
 
   @override
-  String get variantRacingKingsTitle => 'Get your king to the other side of the board to win.';
+  String get variantRacingKingsTitle => 'জিততে আপনার রাজাকে বোর্ডের অপর প্রান্তে নিয়ে যান।';
 
   @override
-  String get variantCrazyhouse => 'Crazyhouse';
+  String get variantCrazyhouse => 'ক্রেজিহাউস';
 
   @override
-  String get variantCrazyhouseTitle => 'Captured pieces can be dropped back on the board instead of moving a piece.';
+  String get variantCrazyhouseTitle => 'ঘুঁটি চালার বদলে, খাওয়া ঘুঁটি আবার বোর্ডে বসানো যায়।';
 
   @override
-  String get variantFromPosition => 'From Position';
+  String get variantFromPosition => 'নির্দিষ্ট অবস্থান থেকে';
 
   @override
-  String get variantFromPositionTitle => 'Standard chess from a custom position';
+  String get variantFromPositionTitle => 'পছন্দের অবস্থান থেকে সাধারণ দাবা';
+
+  @override
+  String get inaccuracy => 'অশুদ্ধি';
+
+  @override
+  String get mistake => 'ভুল';
+
+  @override
+  String get blunder => 'গুরুতর ভুল';
+
+  @override
+  String get victory => 'বিজয়';
+
+  @override
+  String get defeat => 'হার';
+
+  @override
+  String get appTitle => 'Stockfish দিয়ে Chess.com-এর খেলা বিশ্লেষণ করুন';
+
+  @override
+  String get appRunsOnDevice => 'আপনার ডিভাইসেই চলে';
+
+  @override
+  String get appUsername => 'Chess.com ব্যবহারকারীর নাম';
+
+  @override
+  String get appLoadGames => 'খেলা লোড করুন';
+
+  @override
+  String get appUsernameRules => 'ব্যবহারকারীর নামে শুধু অক্ষর, সংখ্যা, - ও _ থাকে।';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Chess.com-এ “$param” নামে কোনো খেলোয়াড় নেই।';
+  }
+
+  @override
+  String get appSwitchPlayer => 'খেলোয়াড় বদলান';
+
+  @override
+  String get appAnotherUsername => 'Chess.com-এর অন্য ব্যবহারকারীর নাম';
+
+  @override
+  String get appAddPlayer => 'খেলোয়াড় যোগ করুন';
+
+  @override
+  String get appGamesNotLoaded => 'Chess.com থেকে খেলা লোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন।';
+
+  @override
+  String get appAll => 'সব';
+
+  @override
+  String get appDaily => 'দৈনিক';
+
+  @override
+  String get appOffline => 'Chess.com-এ পৌঁছানো যাচ্ছে না: এগুলো এই ডিভাইসে আগে থেকে থাকা খেলা।';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Chess.com-এর সর্বশেষ আপডেট: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'এগুলোই সব খেলা।';
+
+  @override
+  String get appNoRecentGames => 'সাম্প্রতিক কোনো খেলা নেই।';
+
+  @override
+  String get appNoOtherRecentGames => 'আর কোনো সাম্প্রতিক খেলা নেই।';
+
+  @override
+  String get appOlderGamesNotLoaded => 'পুরোনো খেলা লোড করা যায়নি।';
+
+  @override
+  String get appLookFurtherBack => 'আরও পেছনে খুঁজুন';
+
+  @override
+  String get appNotSupported => 'সমর্থিত নয়';
+
+  @override
+  String get appAnalyzeGame => 'এই খেলাটি বিশ্লেষণ করুন';
+
+  @override
+  String get appCancelAnalysis => 'বিশ্লেষণ বাতিল করুন';
+
+  @override
+  String get appOpenOnChessCom => 'Chess.com-এ খুলুন';
+
+  @override
+  String get appPausedForBoard => 'বোর্ড ইঞ্জিন ব্যবহার করায় বিরতিতে আছে';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return '$totalটির মধ্যে $current নম্বর অবস্থান বিশ্লেষণ হচ্ছে';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return '$totalটির মধ্যে $current নম্বর খেলা বিশ্লেষণ হচ্ছে';
+  }
+
+  @override
+  String get appLichessCloud => 'Lichess ক্লাউড';
+
+  @override
+  String get appWaitingForTurn => 'এই খেলাটি তার পালার অপেক্ষায় আছে।';
+
+  @override
+  String get appAnalyzeNow => 'এখনই বিশ্লেষণ করুন';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'বিশ্লেষণ: $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'আবার বিশ্লেষণ করুন: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'স্তর বদলান';
+
+  @override
+  String get appGetLichessAnalysis => 'Lichess থেকে বিশ্লেষণ আনুন';
+
+  @override
+  String get appAnalysisLevel => 'বিশ্লেষণের স্তর';
+
+  @override
+  String get appLevelQuick => 'দ্রুত';
+
+  @override
+  String get appLevelQuickInfo => 'স্পষ্ট ভুলগুলো খুঁজে বের করে';
+
+  @override
+  String get appLevelStandardInfo => 'ভালো ভারসাম্য';
+
+  @override
+  String get appLevelStrong => 'শক্তিশালী';
+
+  @override
+  String get appLevelStrongInfo => 'Lichess-এর বিশ্লেষণের মতো';
+
+  @override
+  String get appLevelDeep => 'গভীর';
+
+  @override
+  String get appLevelDeepInfo => 'জটিল অবস্থানের জন্য';
+
+  @override
+  String get appLevelMaximum => 'সর্বোচ্চ';
+
+  @override
+  String get appLevelMaximumInfo => 'ধীর, এবং বেশি ব্যাটারি খরচ করে';
+
+  @override
+  String get appLevelCustomInfo => 'নিজের সীমা ঠিক করুন';
+
+  @override
+  String get appCustomLimit => 'নিজস্ব সীমা';
+
+  @override
+  String get appNodes => 'নোড';
+
+  @override
+  String appNodesX(String param) {
+    return '$param নোড';
+  }
+
+  @override
+  String get appNodesPerPosition => 'অবস্থানপ্রতি নোড';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'অবস্থানপ্রতি $param নোড';
+  }
+
+  @override
+  String get appDepth => 'গভীরতা';
+
+  @override
+  String get appTimePerPosition => 'অবস্থানপ্রতি সময়';
+
+  @override
+  String appPerPositionX(String param) {
+    return 'অবস্থানপ্রতি $param';
+  }
+
+  @override
+  String get appComputing => 'গণনা';
+
+  @override
+  String get appProcessorCores => 'প্রসেসর কোর';
+
+  @override
+  String get appProcessorCoresInfo => 'বেশি কোর বেশি দ্রুত, এবং বেশি ব্যাটারি খরচ করে।';
+
+  @override
+  String get appProcessorCoresShared => 'বিশ্লেষণ বোর্ডও এগুলো ব্যবহার করে।';
+
+  @override
+  String get appUseLichessCloud => 'Lichess ক্লাউড ব্যবহার করুন';
+
+  @override
+  String get appUseLichessCloudInfo => 'পরিচিত ওপেনিংয়ের গভীর মূল্যায়ন গণনা না করে lichess.org থেকে নেয়। অবস্থানগুলো আপনার নাম ছাড়াই Lichess-এ পাঠানো হয়।';
+
+  @override
+  String get appImportQuestion => 'এই খেলাটি Lichess-এ ইমপোর্ট করবেন?';
+
+  @override
+  String get appImportInfo => 'Lichess তাদের সার্ভারে খেলাটি বিশ্লেষণ করতে পারে, তবে এর একটি কপি প্রয়োজন। কপির ঠিকানা যার কাছে থাকবে সে-ই এটি দেখতে পারবে, এবং এটি মোছা যাবে না।';
+
+  @override
+  String get appImport => 'ইমপোর্ট করুন';
+
+  @override
+  String get appLichessAnalysisReceived => 'এটি এখন Lichess-এর বিশ্লেষণ।';
+
+  @override
+  String get appNotAnalyzedYet => 'এখনো বিশ্লেষণ হয়নি';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Lichess-এ খেলাটি খুলুন, সাইন ইন করুন এবং “$param”-এ ট্যাপ করুন। শেষ হলে ফিরে এসে আবার বিশ্লেষণটি আনুন।';
+  }
+
+  @override
+  String get appOpenLichess => 'Lichess খুলুন';
+
+  @override
+  String get appLichessTooManyRequests => 'Lichess-এ খুব বেশি অনুরোধ পাঠানো হয়েছে। এক মিনিট পরে আবার চেষ্টা করুন।';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess অনুরোধটি প্রত্যাখ্যান করেছে ($param)।';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess-এ পৌঁছানো যায়নি।';
+
+  @override
+  String get appAnalysis => 'বিশ্লেষণ';
+
+  @override
+  String get appBoardEngine => 'বিশ্লেষণ বোর্ডের ইঞ্জিন';
+
+  @override
+  String get appAppearance => 'চেহারা';
+
+  @override
+  String get appData => 'ডেটা';
+
+  @override
+  String get appDeleteAnalyses => 'বিশ্লেষণগুলো মুছুন';
+
+  @override
+  String get appDeleteAllAnalyses => 'সব বিশ্লেষণ মুছুন';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'বিশ্লেষিত খেলা: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock একটি মুক্ত সফটওয়্যার (GPL-3.0), যা Lichess Mobile-এর কোড ও Stockfish দিয়ে তৈরি। এটি Lichess বা Chess.com-এর সঙ্গে সম্পর্কিত নয়।';
+
+  @override
+  String get appOriginalCode => 'Lichess Mobile-এর মূল কোড';
+
+  @override
+  String get appLicenses => 'লাইসেন্স';
+
+  @override
+  String get appMovingPieces => 'ঘুঁটি চালনা';
+
+  @override
+  String get appSameAsDevice => 'ডিভাইসের মতোই';
+
+  @override
+  String get appMasterGames => 'মাস্টারদের খেলা';
+
+  @override
+  String get appExplorerError => 'ওপেনিং এক্সপ্লোরারের ডেটা লোড করা যায়নি।';
+
+  @override
+  String get appNotInTablebase => 'অবস্থানটি টেবিলবেসে নেই।';
+
+  @override
+  String get appTablebaseError => 'টেবিলবেসের ডেটা লোড করা যায়নি।';
+
+  @override
+  String get appWinOr50MoveDraw => 'জয় অথবা ৫০ চালের নিয়মে ড্র';
+
+  @override
+  String get appLossOr50MoveDraw => 'হার অথবা ৫০ চালের নিয়মে ড্র';
+
+  @override
+  String get appDownloadingNnue => 'NNUE ফাইল ডাউনলোড হচ্ছে';
+
+  @override
+  String get appDownloadNnue => 'NNUE ফাইল ডাউনলোড করুন';
+
+  @override
+  String get appDeleteNnue => 'অব্যবহারযোগ্য NNUE ফাইল মুছুন';
+
+  @override
+  String get appDeleteNnueInfo => 'এই ডিভাইসের কিছু NNUE ফাইল ইঞ্জিন ব্যবহার করতে পারে না। সেগুলো মুছলে জায়গা খালি হয় এবং আবার ডাউনলোড করা যায়।';
+
+  @override
+  String get appEngineEvaluation => 'ইঞ্জিনের মূল্যায়ন';
+
+  @override
+  String get appEngineStopped => 'দাবা ইঞ্জিন সাড়া দেওয়া বন্ধ করেছে। আবার ব্যবহার করতে অ্যাপটি পুনরায় চালু করুন।';
+
+  @override
+  String get appGreen => 'সবুজ';
+
+  @override
+  String get appRed => 'লাল';
+
+  @override
+  String get appBlue => 'নীল';
+
+  @override
+  String get appYellow => 'হলুদ';
+
+  @override
+  String get appDimBoard => 'ডার্ক মোডে বোর্ড অনুজ্জ্বল করুন';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return '“$param” চালু থাকলে পাওয়া যায় না';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'খেলাটি বিশ্লেষণ করা যায়নি।';
+
+  @override
+  String get appReasonNoMoves => 'এতে কোনো চাল নেই।';
+
+  @override
+  String get appReasonVariant => 'দাবার এই ধরনটি সমর্থিত নয়।';
+
+  @override
+  String get appReasonUnreadable => 'এই খেলাটি পড়া যায়নি।';
+
+  @override
+  String get appReasonEngine => 'ইঞ্জিন থেমে গেছে।';
+
+  @override
+  String get appMateUnavoidable => 'কিস্তিমাত এখন অনিবার্য';
+
+  @override
+  String get appLostMate => 'বাধ্যতামূলক কিস্তিমাতের ধারা হাতছাড়া হয়েছে';
+
+  @override
+  String get appLevelStandard => 'সাধারণ';
+
+  @override
+  String get appLevelCustom => 'কাস্টম';
+
+  @override
+  String get appTime => 'সময়';
 }

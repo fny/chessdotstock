@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:io' as io;
 
 import 'package:dartchess/dartchess.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game_converter.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
@@ -11,6 +13,7 @@ import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 
 void main() {
+  final l10n = lookupAppLocalizations(const Locale('en'));
   final fixture = jsonDecode(
     io.File('test/fixtures/chesscom_games.json').readAsStringSync(),
   ) as Map<String, dynamic>;
@@ -68,12 +71,12 @@ void main() {
         ChessComGame({...games.first.json, 'time_control': timeControl});
 
     expect(game('180+2').clock, (initial: 180, increment: 2));
-    expect(game('180+2').clockLabel, '3+2');
-    expect(game('600').clockLabel, '10+0');
-    expect(game('30').clockLabel, '½+0');
+    expect(game('180+2').clockLabel(l10n), '3+2');
+    expect(game('600').clockLabel(l10n), '10+0');
+    expect(game('30').clockLabel(l10n), '½+0');
     expect(game('1/259200').daysPerTurn, 3);
-    expect(game('1/259200').clockLabel, '3 days/move');
-    expect(game('1/86400').clockLabel, '1 day/move');
+    expect(game('1/259200').clockLabel(l10n), '3 days');
+    expect(game('1/86400').clockLabel(l10n), '1 day');
     expect(ChessComTimeClass.daily.speed, Speed.correspondence);
   });
 

@@ -32,10 +32,10 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
       // The sheet does not avoid the keyboard by itself.
       padding: EdgeInsets.only(top: 20.0, bottom: 16.0 + MediaQuery.viewInsetsOf(context).bottom),
       children: [
-        const Text(
-          'Switch player',
+        Text(
+          context.l10n.appSwitchPlayer,
           textAlign: .center,
-          style: TextStyle(fontSize: 18, fontWeight: .bold),
+          style: const TextStyle(fontSize: 18, fontWeight: .bold),
         ),
         const SizedBox(height: 8.0),
         for (final username in prefs.recentUsernames)
@@ -82,8 +82,8 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 8.0),
           child: UsernameForm(
-            label: 'Another Chess.com username',
-            buttonLabel: 'Add player',
+            label: context.l10n.appAnotherUsername,
+            buttonLabel: context.l10n.appAddPlayer,
             onFound: select,
           ),
         ),

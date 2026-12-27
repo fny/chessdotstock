@@ -158,9 +158,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get preferencesPgnLetter => 'Literă (K, Q, R, B, N)';
 
   @override
-  String get preferencesGameBehavior => 'Comportamentul din joc';
-
-  @override
   String get preferencesHowDoYouMovePieces => 'Cum mutați piesele?';
 
   @override
@@ -849,4 +846,369 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get variantFromPositionTitle => 'Șah standard dintr-o poziție personalizată';
+
+  @override
+  String get inaccuracy => 'Inexactitate';
+
+  @override
+  String get mistake => 'Greșeală';
+
+  @override
+  String get blunder => 'Gafă';
+
+  @override
+  String get victory => 'Victorie';
+
+  @override
+  String get defeat => 'Înfrângere';
+
+  @override
+  String get appTitle => 'Analizează partidele de pe Chess.com cu Stockfish';
+
+  @override
+  String get appRunsOnDevice => 'Rulează pe dispozitivul tău';
+
+  @override
+  String get appUsername => 'Nume de utilizator Chess.com';
+
+  @override
+  String get appLoadGames => 'Încarcă partidele';
+
+  @override
+  String get appUsernameRules => 'Un nume de utilizator conține doar litere, cifre, - și _.';
+
+  @override
+  String appPlayerNotFound(String param) {
+    return 'Nu există niciun jucător numit „$param” pe Chess.com.';
+  }
+
+  @override
+  String get appSwitchPlayer => 'Schimbă jucătorul';
+
+  @override
+  String get appAnotherUsername => 'Alt nume de utilizator Chess.com';
+
+  @override
+  String get appAddPlayer => 'Adaugă jucătorul';
+
+  @override
+  String get appGamesNotLoaded => 'Partidele nu au putut fi încărcate de pe Chess.com. Verifică conexiunea.';
+
+  @override
+  String get appAll => 'Toate';
+
+  @override
+  String get appDaily => 'Zilnice';
+
+  @override
+  String get appOffline => 'Chess.com nu poate fi accesat: acestea sunt partidele aflate deja pe acest dispozitiv.';
+
+  @override
+  String appLastUpdate(String param) {
+    return 'Ultima actualizare de la Chess.com: $param';
+  }
+
+  @override
+  String get appAllGamesShown => 'Acestea sunt toate partidele.';
+
+  @override
+  String get appNoRecentGames => 'Nicio partidă recentă.';
+
+  @override
+  String get appNoOtherRecentGames => 'Nicio altă partidă recentă.';
+
+  @override
+  String get appOlderGamesNotLoaded => 'Partidele mai vechi nu au putut fi încărcate.';
+
+  @override
+  String get appLookFurtherBack => 'Caută mai departe în trecut';
+
+  @override
+  String get appNotSupported => 'Neacceptată';
+
+  @override
+  String get appAnalyzeGame => 'Analizează această partidă';
+
+  @override
+  String get appCancelAnalysis => 'Anulează analiza';
+
+  @override
+  String get appOpenOnChessCom => 'Deschide pe Chess.com';
+
+  @override
+  String get appPausedForBoard => 'În pauză cât timp tabla folosește motorul';
+
+  @override
+  String appAnalyzingPosition(String current, String total) {
+    return 'Se analizează poziția $current din $total';
+  }
+
+  @override
+  String appAnalyzingGame(String current, String total) {
+    return 'Se analizează partida $current din $total';
+  }
+
+  @override
+  String get appLichessCloud => 'Cloudul Lichess';
+
+  @override
+  String get appWaitingForTurn => 'Această partidă își așteaptă rândul.';
+
+  @override
+  String get appAnalyzeNow => 'Analizeaz-o acum';
+
+  @override
+  String appAnalysisBy(String param) {
+    return 'Analiză de $param';
+  }
+
+  @override
+  String appAnalyzeAgain(String param) {
+    return 'Analizează din nou: $param';
+  }
+
+  @override
+  String get appChangeLevel => 'Schimbă nivelul';
+
+  @override
+  String get appGetLichessAnalysis => 'Obține analiza de la Lichess';
+
+  @override
+  String get appAnalysisLevel => 'Nivelul analizei';
+
+  @override
+  String get appLevelQuick => 'Rapid';
+
+  @override
+  String get appLevelQuickInfo => 'Găsește greșelile evidente';
+
+  @override
+  String get appLevelStandardInfo => 'Un echilibru bun';
+
+  @override
+  String get appLevelStrong => 'Puternic';
+
+  @override
+  String get appLevelStrongInfo => 'Similar cu o analiză Lichess';
+
+  @override
+  String get appLevelDeep => 'Profund';
+
+  @override
+  String get appLevelDeepInfo => 'Pentru poziții complexe';
+
+  @override
+  String get appLevelMaximum => 'Maxim';
+
+  @override
+  String get appLevelMaximumInfo => 'Lent și consumă multă baterie';
+
+  @override
+  String get appLevelCustomInfo => 'Stabilește-ți propria limită';
+
+  @override
+  String get appCustomLimit => 'Limită personalizată';
+
+  @override
+  String get appNodes => 'Noduri';
+
+  @override
+  String appNodesX(String param) {
+    return 'Noduri: $param';
+  }
+
+  @override
+  String get appNodesPerPosition => 'Noduri pe poziție';
+
+  @override
+  String appNodesPerPositionX(String param) {
+    return 'Noduri pe poziție: $param';
+  }
+
+  @override
+  String get appDepth => 'Adâncime';
+
+  @override
+  String get appTimePerPosition => 'Timp pe poziție';
+
+  @override
+  String appPerPositionX(String param) {
+    return '$param pe poziție';
+  }
+
+  @override
+  String get appComputing => 'Calcul';
+
+  @override
+  String get appProcessorCores => 'Nuclee de procesor';
+
+  @override
+  String get appProcessorCoresInfo => 'Mai multe nuclee sunt mai rapide și consumă mai multă baterie.';
+
+  @override
+  String get appProcessorCoresShared => 'Folosite și de tabla de analiză.';
+
+  @override
+  String get appUseLichessCloud => 'Folosește cloudul Lichess';
+
+  @override
+  String get appUseLichessCloudInfo => 'Preia de la lichess.org evaluări profunde ale deschiderilor cunoscute în loc să le calculeze. Pozițiile sunt trimise la Lichess fără numele tău.';
+
+  @override
+  String get appImportQuestion => 'Imporți această partidă în Lichess?';
+
+  @override
+  String get appImportInfo => 'Lichess poate analiza partida pe serverele sale, dar are nevoie de o copie. Oricine are adresa copiei o va putea vedea și nu poate fi ștearsă.';
+
+  @override
+  String get appImport => 'Importă';
+
+  @override
+  String get appLichessAnalysisReceived => 'Aceasta este acum analiza de la Lichess.';
+
+  @override
+  String get appNotAnalyzedYet => 'Încă neanalizată';
+
+  @override
+  String appNotAnalyzedYetInfo(String param) {
+    return 'Deschide partida pe Lichess, conectează-te și atinge „$param”. Când este gata, revino și obține din nou analiza.';
+  }
+
+  @override
+  String get appOpenLichess => 'Deschide Lichess';
+
+  @override
+  String get appLichessTooManyRequests => 'Prea multe cereri către Lichess. Încearcă din nou peste un minut.';
+
+  @override
+  String appLichessRefused(String param) {
+    return 'Lichess a refuzat cererea ($param).';
+  }
+
+  @override
+  String get appLichessUnreachable => 'Lichess nu a putut fi accesat.';
+
+  @override
+  String get appAnalysis => 'Analiză';
+
+  @override
+  String get appBoardEngine => 'Motorul tablei de analiză';
+
+  @override
+  String get appAppearance => 'Aspect';
+
+  @override
+  String get appData => 'Date';
+
+  @override
+  String get appDeleteAnalyses => 'Șterge analizele';
+
+  @override
+  String get appDeleteAllAnalyses => 'Șterge toate analizele';
+
+  @override
+  String appAnalyzedGames(String param) {
+    return 'Partide analizate: $param';
+  }
+
+  @override
+  String get appAboutInfo => 'ChessDotStock este software liber (GPL-3.0), realizat din codul Lichess Mobile și cu Stockfish. Nu este afiliat cu Lichess sau Chess.com.';
+
+  @override
+  String get appOriginalCode => 'Codul original Lichess Mobile';
+
+  @override
+  String get appLicenses => 'Licențe';
+
+  @override
+  String get appMovingPieces => 'Mutarea pieselor';
+
+  @override
+  String get appSameAsDevice => 'La fel ca dispozitivul';
+
+  @override
+  String get appMasterGames => 'Partide ale maeștrilor';
+
+  @override
+  String get appExplorerError => 'Datele exploratorului de deschideri nu au putut fi încărcate.';
+
+  @override
+  String get appNotInTablebase => 'Poziția nu este în baza de finaluri.';
+
+  @override
+  String get appTablebaseError => 'Datele bazei de finaluri nu au putut fi încărcate.';
+
+  @override
+  String get appWinOr50MoveDraw => 'Victorie sau remiză prin regula celor 50 de mutări';
+
+  @override
+  String get appLossOr50MoveDraw => 'Înfrângere sau remiză prin regula celor 50 de mutări';
+
+  @override
+  String get appDownloadingNnue => 'Se descarcă fișierul NNUE';
+
+  @override
+  String get appDownloadNnue => 'Descarcă fișierul NNUE';
+
+  @override
+  String get appDeleteNnue => 'Șterge fișierele NNUE inutilizabile';
+
+  @override
+  String get appDeleteNnueInfo => 'Unele fișiere NNUE de pe acest dispozitiv nu pot fi folosite de motor. Ștergerea lor eliberează spațiu și îți permite să le descarci din nou.';
+
+  @override
+  String get appEngineEvaluation => 'Evaluarea motorului';
+
+  @override
+  String get appEngineStopped => 'Motorul de șah nu mai răspunde. Repornește aplicația pentru a-l folosi din nou.';
+
+  @override
+  String get appGreen => 'Verde';
+
+  @override
+  String get appRed => 'Roșu';
+
+  @override
+  String get appBlue => 'Albastru';
+
+  @override
+  String get appYellow => 'Galben';
+
+  @override
+  String get appDimBoard => 'Întunecă tabla în modul întunecat';
+
+  @override
+  String appDimBoardInfo(String param) {
+    return 'Indisponibil cât timp „$param” este activat';
+  }
+
+  @override
+  String get appGameNotAnalyzed => 'Partida nu a putut fi analizată.';
+
+  @override
+  String get appReasonNoMoves => 'Nu are mutări.';
+
+  @override
+  String get appReasonVariant => 'Această variantă de șah nu este acceptată.';
+
+  @override
+  String get appReasonUnreadable => 'Această partidă nu a putut fi citită.';
+
+  @override
+  String get appReasonEngine => 'Motorul s-a oprit.';
+
+  @override
+  String get appMateUnavoidable => 'Șahul mat este acum inevitabil';
+
+  @override
+  String get appLostMate => 'S-a pierdut o secvență de mat forțat';
+
+  @override
+  String get appLevelStandard => 'Standard';
+
+  @override
+  String get appLevelCustom => 'Personalizat';
+
+  @override
+  String get appTime => 'Timp';
 }

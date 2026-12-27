@@ -12,7 +12,6 @@
   "preferencesPgnPieceNotation": "Շախմատային նոտագրություն",
   "preferencesChessPieceSymbol": "Շախմատային խաղաքարի պատկերանշան",
   "preferencesPgnLetter": "Խաղաքարի տառը (K, Q, R, B, N)",
-  "preferencesGameBehavior": "Խաղի կարգավորումներ",
   "preferencesHowDoYouMovePieces": "Ինչպե՞ս տեղաշարժել խաղաքարերը։",
   "preferencesDragPiece": "Խաղաքարը տեղափոխելով",
   "puzzleGoodMove": "Լավ քայլ է",
@@ -158,5 +157,10 @@
   "timeagoNbHoursAgo": "{count, plural, =1{{count} ժամ առաջ} other{{count} ժամ առաջ}}",
   "timeagoNbDaysAgo": "{count, plural, =1{{count} օր առաջ} other{{count} օր առաջ}}",
   "timeagoNbWeeksAgo": "{count, plural, =1{{count} շաբաթ առաջ} other{{count} շաբաթ առաջ}}",
-  "timeagoNbMonthsAgo": "{count, plural, =1{{count} ամիս առաջ} other{{count} ամիս առաջ}}"
+  "timeagoNbMonthsAgo": "{count, plural, =1{{count} ամիս առաջ} other{{count} ամիս առաջ}}",
+  "inaccuracy": "Անճշտություն",
+  "mistake": "Սխալ",
+  "blunder": "Վրիպում",
+  "victory": "Հաղթանակ",
+  "defeat": "Պարտություն"
 }
