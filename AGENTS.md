@@ -54,7 +54,7 @@ In tests, mock at the HTTP layer (override `httpClientFactoryProvider`) rather t
 
 ## Translations (i18n)
 
-`lib/l10n/app_*.arb` has the translations of Lichess for the strings that the app uses, and only them. `app_en.arb` is in American English. To use another string of Lichess, copy it to all the files from the same files of Lichess Mobile; remove from all of them a string that is not used any more. Then run `flutter gen-l10n`: its output is in git.
+`lib/l10n/app_*.arb` has the translations of Lichess for the strings that the app uses, and only them. `app_en.arb` is in American English. In it, the names of settings, menu items, buttons, tabs and screens are in Title Case ("Share Position as FEN", "Learn from Your Mistakes"); descriptions and messages are in sentence case. The other languages keep their own rules. To use another string of Lichess, copy it to all the files from the same files of Lichess Mobile; remove from all of them a string that is not used any more. Then run `flutter gen-l10n`: its output is in git.
 
 The text that only this app has is there too, in the strings whose name starts with `app`. Do not write text for the user in the widgets. A string must be in all the files of the languages of `test/l10n_test.dart`, which are translated completely; the other languages show it in English.
 
@@ -81,7 +81,7 @@ lib/src/
 The code that is not from Lichess Mobile is in `chessdotstock_app.dart`, `model/chesscom/`, `view/chesscom/` and `service/local_analysis_service.dart`. It analyzes games on the device and publishes the results in the format of the Lichess server, for the screens made for Lichess games to work with them.
 
 The test tree mirrors this layout: tests for `lib/src/service/foo_service.dart` live in
-`test/service/foo_service_test.dart`, along with the service fakes (`fake_sound_service.dart`, ...).
+`test/service/foo_service_test.dart`, along with the service fakes (`fake_opening_service.dart`, ...).
 
 **State Management**: Riverpod providers throughout `lib/src/model/`. Controllers, repositories,
 and services are implemented as providers. State is immutable and managed with Freezed classes.

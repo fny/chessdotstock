@@ -397,9 +397,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gameAborted => 'Partida cancelada';
 
   @override
-  String get standard => 'Padrão';
-
-  @override
   String get casual => 'Amigável';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Política de privacidade';
-
-  @override
-  String get sound => 'Som';
 
   @override
   String get menu => 'Menu';
@@ -1036,7 +1030,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appUseLichessCloud => 'Usar a nuvem do Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Obtém de lichess.org avaliações profundas de aberturas conhecidas em vez de as calcular. As posições são enviadas ao Lichess, sem o seu nome.';
+  String get appUseLichessCloudInfo => 'Obtém de lichess.org avaliações profundas de aberturas conhecidas em vez de as calcular.';
 
   @override
   String get appImportQuestion => 'Importar esta partida para o Lichess?';
@@ -1590,9 +1584,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get gameAborted => 'Partida cancelada';
 
   @override
-  String get standard => 'Padrão';
-
-  @override
   String get casual => 'Amistosa';
 
   @override
@@ -1627,9 +1618,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get privacyPolicy => 'Política de privacidade';
-
-  @override
-  String get sound => 'Som';
 
   @override
   String get menu => 'Menu';
@@ -2229,7 +2217,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get appUseLichessCloud => 'Usar a nuvem do Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Obtém de lichess.org avaliações profundas de aberturas conhecidas em vez de calculá-las. As posições são enviadas ao Lichess, sem o seu nome.';
+  String get appUseLichessCloudInfo => 'Obtém de lichess.org avaliações profundas de aberturas conhecidas em vez de calculá-las.';
 
   @override
   String get appImportQuestion => 'Importar esta partida para o Lichess?';

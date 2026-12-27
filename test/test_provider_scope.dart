@@ -17,7 +17,6 @@ import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/opening_service.dart';
-import 'package:lichess_mobile/src/service/sound_service.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart' show usePinnedNavBar;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassNavigationShell;
@@ -30,7 +29,6 @@ import 'model/engine/fake_engine.dart';
 import 'network/fake_http_client_factory.dart';
 import 'network/fake_websocket_channel.dart';
 import 'service/fake_opening_service.dart';
-import 'service/fake_sound_service.dart';
 import 'test_helpers.dart';
 import 'utils/fake_connectivity.dart';
 
@@ -206,7 +204,6 @@ Future<Widget> makeTestProviderScope(
     engineFactoryProvider: engineFactoryProvider.overrideWith(
       (ref) => EngineFactory(connect: (spec) => fakeEngine.connect(spec)),
     ),
-    soundServiceProvider: soundServiceProvider.overrideWithValue(FakeSoundService()),
     openingServiceProvider: openingServiceProvider.overrideWithValue(const FakeOpeningService()),
     preloadedDataProvider: preloadedDataProvider.overrideWith((ref) {
       return (

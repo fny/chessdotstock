@@ -397,9 +397,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get gameAborted => 'بازی لغوید';
 
   @override
-  String get standard => 'معیار';
-
-  @override
   String get casual => 'نارسمی';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'سیاست حریم شخصی';
-
-  @override
-  String get sound => 'صدا';
 
   @override
   String get menu => 'نام‌چین';
@@ -1036,7 +1030,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appUseLichessCloud => 'استفاده از فضای ابری Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'ارزیابی‌های عمیق گشایش‌های شناخته‌شده را به‌جای محاسبه، از lichess.org می‌گیرد. وضعیت‌ها بدون نام شما به Lichess فرستاده می‌شوند.';
+  String get appUseLichessCloudInfo => 'ارزیابی‌های عمیق گشایش‌های شناخته‌شده را به‌جای محاسبه، از lichess.org می‌گیرد.';
 
   @override
   String get appImportQuestion => 'این بازی به Lichess وارد شود؟';

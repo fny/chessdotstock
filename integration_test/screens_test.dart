@@ -70,7 +70,7 @@ void main() {
 
     await step('unknown player', () async {
       await tester.enterText(find.byType(TextField), 'nobody-has-this-name-x');
-      await tap(find.text('Load games'));
+      await tap(find.text('Load Games'));
       await waitFor(find.textContaining('There is no player'));
       await shot('02-unknown-player');
     });
@@ -78,7 +78,7 @@ void main() {
     // Typing does not reach the field again after it was disabled by the previous search.
     tester.widget<TextField>(find.byType(TextField)).controller!.text = player;
     await settle();
-    await tap(find.text('Load games'));
+    await tap(find.text('Load Games'));
     await waitFor(find.byType(ChessComGameTile));
     await settle(2500);
     await shot('03-games');
@@ -92,10 +92,10 @@ void main() {
     await step('long press', () async {
       await tester.longPress(find.byType(ChessComGameTile).at(1));
       await shot('05-long-press');
-      await tap(find.text('Analyze this game'));
+      await tap(find.text('Analyze This Game'));
       await tester.longPress(find.byType(ChessComGameTile).at(2));
       await settle();
-      await tap(find.text('Analyze this game'));
+      await tap(find.text('Analyze This Game'));
       await shot('06-queue');
       await tap(find.text('Stop'));
     });
@@ -118,7 +118,7 @@ void main() {
     await step('summary', () async {
       await tap(find.byType(Tab).at(2));
       await shot('10-before-analysis');
-      await tap(find.text('Analyze this game'));
+      await tap(find.text('Analyze This Game'));
       await settle(2000);
       await shot('11-progress');
       final bar = find.descendant(
@@ -148,7 +148,7 @@ void main() {
     });
     await step('mistakes', () async {
       await tap(find.byIcon(Icons.menu));
-      await tap(find.text('Learn from your mistakes'));
+      await tap(find.text('Learn from Your Mistakes'));
       await settle(2500);
       await shot('18-mistakes');
       await back();
@@ -180,10 +180,9 @@ void main() {
       await back();
     });
     for (final (name, label) in [
-      ('25-engine', 'Analysis board engine'),
-      ('26-board', 'Board settings'),
+      ('25-engine', 'Analysis Board Engine'),
+      ('26-board', 'Board Settings'),
       ('27-theme', 'Theme'),
-      ('28-sound', 'Sound'),
     ]) {
       await step(name, () async {
         await tap(find.text(label));
@@ -217,7 +216,7 @@ void main() {
       await openSettings();
     });
     await step('change player', () async {
-      await tap(find.text('Switch player'));
+      await tap(find.text('Switch Player'));
       await shot('29-recent-players');
       await tap(find.byType(TextField));
       await settle(1500);

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAmoledBlack => 'Amoled Black';
 
   @override
   String mobileAreYouSureDownloadNnue(String param) {
@@ -17,16 +17,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mobileBoardPositionLandscape => 'Board position in landscape mode';
+  String get mobileBoardPositionLandscape => 'Board Position in Landscape Mode';
 
   @override
-  String get mobileBoardSettings => 'Board settings';
+  String get mobileBoardSettings => 'Board Settings';
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChessEngine => 'Chess Engine';
 
   @override
-  String get mobileChooseCustomBackground => 'Choose a custom background';
+  String get mobileChooseCustomBackground => 'Choose a Custom Background';
 
   @override
   String get mobileClearButton => 'Clear';
@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileCustomizeButton => 'Customize';
 
   @override
-  String get mobileNextMistake => 'Next mistake';
+  String get mobileNextMistake => 'Next Mistake';
 
   @override
   String get mobileOkButton => 'OK';
@@ -53,19 +53,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobilePositionRight => 'Right';
 
   @override
-  String get mobilePrefMagnifyDraggedPiece => 'Magnify dragged piece';
+  String get mobilePrefMagnifyDraggedPiece => 'Magnify Dragged Piece';
 
   @override
   String get mobilePreviousPage => 'Previous';
 
   @override
-  String get mobileServerAnalysis => 'Server analysis';
+  String get mobileServerAnalysis => 'Server Analysis';
 
   @override
   String get mobileSettingsCustomBackgroundPresets => 'Presets';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
+  String get mobileSettingsDrawnShapeColor => 'Drawn Shape Color';
 
   @override
   String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
@@ -74,22 +74,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileSettingsPickAnImageSwipeToDisplay => 'Swipe to display other backgrounds';
 
   @override
-  String get mobileSettingsPieceShiftMethodEither => 'Either tap or drag';
+  String get mobileSettingsPieceShiftMethodEither => 'Either Tap or Drag';
 
   @override
-  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tap two squares';
+  String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tap Two Squares';
 
   @override
-  String get mobileSettingsShapeDrawing => 'Shape drawing';
+  String get mobileSettingsShapeDrawing => 'Shape Drawing';
 
   @override
   String get mobileSettingsShapeDrawingSubtitle => 'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.';
 
   @override
-  String get mobileSettingsShowBorder => 'Show border';
+  String get mobileSettingsShowBorder => 'Show Border';
 
   @override
-  String get mobileSettingsTouchFeedback => 'Touch feedback';
+  String get mobileSettingsTouchFeedback => 'Touch Feedback';
 
   @override
   String get mobileSettingsTouchFeedbackSubtitle => 'When enabled, the device will vibrate shortly when you move or capture a piece.';
@@ -101,31 +101,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileShareGamePGN => 'Share PGN';
 
   @override
-  String get mobileShareGameURL => 'Share game URL';
+  String get mobileShareGameURL => 'Share Game URL';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareLocalAnalysisPgn => 'Share Local Analysis PGN';
 
   @override
-  String get mobileSharePositionAsFEN => 'Share position as FEN';
+  String get mobileSharePositionAsFEN => 'Share Position as FEN';
 
   @override
-  String get mobileShowComments => 'Show comments';
+  String get mobileShowComments => 'Show Comments';
 
   @override
-  String get mobileShowEngineLines => 'Show engine lines';
+  String get mobileShowEngineLines => 'Show Engine Lines';
 
   @override
-  String get mobileShowEvaluationGauge => 'Show evaluation gauge';
+  String get mobileShowEvaluationGauge => 'Show Evaluation Gauge';
 
   @override
-  String get mobileSmallBoard => 'Small board';
+  String get mobileSmallBoard => 'Small Board';
 
   @override
   String get mobileSomethingWentWrong => 'Something went wrong.';
 
   @override
-  String get mobileStopShowingThreat => 'Stop showing threat';
+  String get mobileStopShowingThreat => 'Stop Showing Threat';
 
   @override
   String get mobileTablebaseOffline => 'Tablebase is not available offline.';
@@ -137,31 +137,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preferencesDisplay => 'Display';
 
   @override
-  String get preferencesPieceAnimation => 'Piece animation';
+  String get preferencesPieceAnimation => 'Piece Animation';
 
   @override
-  String get preferencesBoardHighlights => 'Board highlights (last move and check)';
+  String get preferencesBoardHighlights => 'Board Highlights (last move and check)';
 
   @override
-  String get preferencesPieceDestinations => 'Piece destinations (valid moves and premoves)';
+  String get preferencesPieceDestinations => 'Piece Destinations (valid moves and premoves)';
 
   @override
-  String get preferencesBoardCoordinates => 'Board coordinates (A-H, 1-8)';
+  String get preferencesBoardCoordinates => 'Board Coordinates (A-H, 1-8)';
 
   @override
-  String get preferencesPgnPieceNotation => 'Move notation';
+  String get preferencesPgnPieceNotation => 'Move Notation';
 
   @override
-  String get preferencesChessPieceSymbol => 'Chess piece symbol';
+  String get preferencesChessPieceSymbol => 'Chess Piece Symbol';
 
   @override
   String get preferencesPgnLetter => 'Letter (K, Q, R, B, N)';
 
   @override
-  String get preferencesHowDoYouMovePieces => 'How do you move pieces?';
+  String get preferencesHowDoYouMovePieces => 'How Do You Move Pieces?';
 
   @override
-  String get preferencesDragPiece => 'Drag a piece';
+  String get preferencesDragPiece => 'Drag a Piece';
 
   @override
   String get puzzleGoodMove => 'Good move';
@@ -233,16 +233,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blackDidntMove => 'Black didn\'t move';
 
   @override
-  String get requestAComputerAnalysis => 'Request a computer analysis';
+  String get requestAComputerAnalysis => 'Request a Computer Analysis';
 
   @override
-  String get computerAnalysis => 'Computer analysis';
+  String get computerAnalysis => 'Computer Analysis';
 
   @override
   String get computerAnalysisDisabled => 'Computer analysis disabled';
 
   @override
-  String get analysis => 'Analysis board';
+  String get analysis => 'Analysis Board';
 
   @override
   String depthX(String param) {
@@ -256,34 +256,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calculatingMoves => 'Calculating moves...';
 
   @override
-  String get cloudAnalysis => 'Cloud analysis';
+  String get cloudAnalysis => 'Cloud Analysis';
 
   @override
-  String get goDeeper => 'Go deeper';
+  String get goDeeper => 'Go Deeper';
 
   @override
-  String get showThreat => 'Show threat';
+  String get showThreat => 'Show Threat';
 
   @override
-  String get toggleLocalEvaluation => 'Toggle local evaluation';
+  String get toggleLocalEvaluation => 'Toggle Local Evaluation';
 
   @override
-  String get promoteVariation => 'Promote variation';
+  String get promoteVariation => 'Promote Variation';
 
   @override
-  String get makeMainLine => 'Make main line';
+  String get makeMainLine => 'Make Main Line';
 
   @override
-  String get deleteFromHere => 'Delete from here';
+  String get deleteFromHere => 'Delete from Here';
 
   @override
-  String get collapseVariations => 'Collapse variations';
+  String get collapseVariations => 'Collapse Variations';
 
   @override
-  String get copyVariationPgn => 'Copy variation PGN';
+  String get copyVariationPgn => 'Copy Variation PGN';
 
   @override
-  String get copyMainLinePgn => 'Copy main line PGN';
+  String get copyMainLinePgn => 'Copy Main Line PGN';
 
   @override
   String get move => 'Move';
@@ -310,10 +310,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whiteDrawBlack => 'White / Draw / Black';
 
   @override
-  String get recentGames => 'Recent games';
+  String get recentGames => 'Recent Games';
 
   @override
-  String get topGames => 'Top games';
+  String get topGames => 'Top Games';
 
   @override
   String get noGameFound => 'No games found';
@@ -322,7 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maxDepthReached => 'Max depth reached!';
 
   @override
-  String get openingExplorer => 'Opening explorer';
+  String get openingExplorer => 'Opening Explorer';
 
   @override
   String get winPreventedBy50MoveRule => 'Win prevented by 50-move rule';
@@ -337,25 +337,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enable => 'Enable';
 
   @override
-  String get bestMoveArrow => 'Best move arrow';
+  String get bestMoveArrow => 'Best Move Arrow';
 
   @override
-  String get multipleLines => 'Multiple lines';
+  String get multipleLines => 'Multiple Lines';
 
   @override
-  String get searchTime => 'Search time';
+  String get searchTime => 'Search Time';
 
   @override
   String get searchTimeDescription => 'Set time to evaluate fresh positions';
 
   @override
-  String get moveTimes => 'Move times';
+  String get moveTimes => 'Move Times';
 
   @override
-  String get flipBoard => 'Flip board';
+  String get flipBoard => 'Flip Board';
 
   @override
-  String get engineSettings => 'Engine settings';
+  String get engineSettings => 'Engine Settings';
 
   @override
   String get threefoldRepetition => 'Threefold repetition';
@@ -397,16 +397,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameAborted => 'Game aborted';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Casual';
 
   @override
   String get rated => 'Rated';
 
   @override
-  String get openingExplorerAndTablebase => 'Opening explorer & tablebase';
+  String get openingExplorerAndTablebase => 'Opening Explorer & Tablebase';
 
   @override
   String get retry => 'Retry';
@@ -418,25 +415,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get duration => 'Duration';
 
   @override
-  String get advancedSettings => 'Advanced settings';
+  String get advancedSettings => 'Advanced Settings';
 
   @override
   String get stop => 'Stop';
 
   @override
-  String get movesPlayed => 'Moves played';
+  String get movesPlayed => 'Moves Played';
 
   @override
   String get startPosition => 'Starting position';
 
   @override
-  String get inlineNotation => 'Inline notation';
+  String get inlineNotation => 'Inline Notation';
 
   @override
-  String get privacyPolicy => 'Privacy policy';
-
-  @override
-  String get sound => 'Sound';
+  String get privacyPolicy => 'Privacy Policy';
 
   @override
   String get menu => 'Menu';
@@ -445,7 +439,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get about => 'About';
 
   @override
-  String get sourceCode => 'Source code';
+  String get sourceCode => 'Source Code';
 
   @override
   String get averageCentipawnLoss => 'Average centipawn loss';
@@ -454,10 +448,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accuracy => 'Accuracy';
 
   @override
-  String get toggleGlyphAnnotations => 'Toggle move annotations';
+  String get toggleGlyphAnnotations => 'Toggle Move Annotations';
 
   @override
-  String get viewTheSolution => 'View the solution';
+  String get viewTheSolution => 'View the Solution';
 
   @override
   String get anonymous => 'Anonymous';
@@ -475,16 +469,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dark => 'Dark';
 
   @override
-  String get deviceTheme => 'Device theme';
+  String get deviceTheme => 'Device Theme';
 
   @override
   String get board => 'Board';
 
   @override
-  String get boardReset => 'Reset colors to default';
+  String get boardReset => 'Reset Colors to Default';
 
   @override
-  String get pieceSet => 'Piece set';
+  String get pieceSet => 'Piece Set';
 
   @override
   String bestWasX(String param) {
@@ -495,10 +489,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get evaluatingYourMove => 'Evaluating your move ...';
 
   @override
-  String get learnFromYourMistakes => 'Learn from your mistakes';
+  String get learnFromYourMistakes => 'Learn from Your Mistakes';
 
   @override
-  String get skipThisMove => 'Skip this move';
+  String get skipThisMove => 'Skip This Move';
 
   @override
   String get next => 'Next';
@@ -539,13 +533,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get doneReviewingBlackMistakes => 'Done reviewing black\'s mistakes';
 
   @override
-  String get doItAgain => 'Do it again';
+  String get doItAgain => 'Do It Again';
 
   @override
-  String get reviewWhiteMistakes => 'Review white\'s mistakes';
+  String get reviewWhiteMistakes => 'Review White\'s Mistakes';
 
   @override
-  String get reviewBlackMistakes => 'Review black\'s mistakes';
+  String get reviewBlackMistakes => 'Review Black\'s Mistakes';
 
   @override
   String get advantage => 'Advantage';
@@ -639,7 +633,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studyRemove => 'Remove';
 
   @override
-  String get studyPgnTags => 'PGN tags';
+  String get studyPgnTags => 'PGN Tags';
 
   @override
   String get studyNext => 'Next';
@@ -856,7 +850,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUsername => 'Chess.com username';
 
   @override
-  String get appLoadGames => 'Load games';
+  String get appLoadGames => 'Load Games';
 
   @override
   String get appUsernameRules => 'A username only has letters, digits, - and _.';
@@ -867,13 +861,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get appSwitchPlayer => 'Switch player';
+  String get appSwitchPlayer => 'Switch Player';
 
   @override
   String get appAnotherUsername => 'Another Chess.com username';
 
   @override
-  String get appAddPlayer => 'Add player';
+  String get appAddPlayer => 'Add Player';
 
   @override
   String get appGamesNotLoaded => 'The games could not be loaded from Chess.com. Check your connection.';
@@ -905,16 +899,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appOlderGamesNotLoaded => 'Older games could not be loaded.';
 
   @override
-  String get appLookFurtherBack => 'Look further back';
+  String get appLookFurtherBack => 'Look Further Back';
 
   @override
   String get appNotSupported => 'Not supported';
 
   @override
-  String get appAnalyzeGame => 'Analyze this game';
+  String get appAnalyzeGame => 'Analyze This Game';
 
   @override
-  String get appCancelAnalysis => 'Cancel the analysis';
+  String get appCancelAnalysis => 'Cancel the Analysis';
 
   @override
   String get appOpenOnChessCom => 'Open on Chess.com';
@@ -939,7 +933,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appWaitingForTurn => 'This game is waiting for its turn.';
 
   @override
-  String get appAnalyzeNow => 'Analyze it now';
+  String get appAnalyzeNow => 'Analyze It Now';
 
   @override
   String appAnalysisBy(String param) {
@@ -948,14 +942,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String appAnalyzeAgain(String param) {
-    return 'Analyze again: $param';
+    return 'Analyze Again: $param';
   }
 
   @override
-  String get appChangeLevel => 'Change the level';
+  String get appChangeLevel => 'Change Analysis Level';
 
   @override
-  String get appGetLichessAnalysis => 'Get the analysis from Lichess';
+  String get appGetLichessAnalysis => 'Get the Analysis from Lichess';
 
   @override
   String get appAnalysisLevel => 'Analysis Level';
@@ -985,13 +979,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLevelMaximum => 'Maximum';
 
   @override
-  String get appLevelMaximumInfo => 'Slow, and hard on the battery';
+  String get appLevelMaximumInfo => 'Slow and hard on the battery';
 
   @override
   String get appLevelCustomInfo => 'Set your own limit';
 
   @override
-  String get appCustomLimit => 'Custom limit';
+  String get appCustomLimit => 'Custom Limit';
 
   @override
   String get appNodes => 'Nodes';
@@ -1002,7 +996,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get appNodesPerPosition => 'Nodes per position';
+  String get appNodesPerPosition => 'Nodes per Position';
 
   @override
   String appNodesPerPositionX(String param) {
@@ -1013,7 +1007,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appDepth => 'Depth';
 
   @override
-  String get appTimePerPosition => 'Time per position';
+  String get appTimePerPosition => 'Time per Position';
 
   @override
   String appPerPositionX(String param) {
@@ -1024,19 +1018,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appComputing => 'Computing';
 
   @override
-  String get appProcessorCores => 'Processor cores';
+  String get appProcessorCores => 'Processor Cores';
 
   @override
-  String get appProcessorCoresInfo => 'More cores are faster, and use more battery.';
+  String get appProcessorCoresInfo => 'More cores are faster and use more battery.';
 
   @override
   String get appProcessorCoresShared => 'Also used by the analysis board.';
 
   @override
-  String get appUseLichessCloud => 'Use the Lichess cloud';
+  String get appUseLichessCloud => 'Use the Lichess Cloud';
 
   @override
-  String get appUseLichessCloudInfo => 'Takes deep evaluations of known openings from lichess.org instead of computing them. The positions are sent to Lichess, without your name.';
+  String get appUseLichessCloudInfo => 'Fetches deep evaluations of known openings from lichess.org instead of computing them.';
 
   @override
   String get appImportQuestion => 'Import this game to Lichess?';
@@ -1051,7 +1045,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLichessAnalysisReceived => 'This is now the analysis from Lichess.';
 
   @override
-  String get appNotAnalyzedYet => 'Not analyzed yet';
+  String get appNotAnalyzedYet => 'Not Analyzed Yet';
 
   @override
   String appNotAnalyzedYetInfo(String param) {
@@ -1076,7 +1070,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appAnalysis => 'Analysis';
 
   @override
-  String get appBoardEngine => 'Analysis board engine';
+  String get appBoardEngine => 'Analysis Board Engine';
 
   @override
   String get appAppearance => 'Appearance';
@@ -1085,10 +1079,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appData => 'Data';
 
   @override
-  String get appDeleteAnalyses => 'Delete the analyses';
+  String get appDeleteAnalyses => 'Delete the Analyses';
 
   @override
-  String get appDeleteAllAnalyses => 'Delete all the analyses';
+  String get appDeleteAllAnalyses => 'Delete All the Analyses';
 
   @override
   String appAnalyzedGames(String param) {
@@ -1099,19 +1093,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appAboutInfo => 'ChessDotStock is free software (GPL-3.0), made from the code of Lichess Mobile and with Stockfish. It is not affiliated with Lichess or Chess.com.';
 
   @override
-  String get appOriginalCode => 'Original Lichess Mobile code';
+  String get appOriginalCode => 'Original Lichess Mobile Code';
 
   @override
   String get appLicenses => 'Licenses';
 
   @override
-  String get appMovingPieces => 'Moving pieces';
+  String get appMovingPieces => 'Moving Pieces';
 
   @override
-  String get appSameAsDevice => 'Same as the device';
+  String get appSameAsDevice => 'Same as the Device';
 
   @override
-  String get appMasterGames => 'Games of masters';
+  String get appMasterGames => 'Games of Masters';
 
   @override
   String get appExplorerError => 'Could not load opening explorer data.';
@@ -1129,13 +1123,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLossOr50MoveDraw => 'Loss or 50 move draw';
 
   @override
-  String get appDownloadingNnue => 'Downloading NNUE file';
+  String get appDownloadingNnue => 'Downloading NNUE File';
 
   @override
-  String get appDownloadNnue => 'Download NNUE file';
+  String get appDownloadNnue => 'Download NNUE File';
 
   @override
-  String get appDeleteNnue => 'Delete unusable NNUE files';
+  String get appDeleteNnue => 'Delete Unusable NNUE Files';
 
   @override
   String get appDeleteNnueInfo => 'Some NNUE files on this device cannot be used by the engine. Deleting them frees up space and lets you download them again.';
@@ -1159,7 +1153,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appYellow => 'Yellow';
 
   @override
-  String get appDimBoard => 'Dim board in dark mode';
+  String get appDimBoard => 'Dim Board in Dark Mode';
 
   @override
   String appDimBoardInfo(String param) {

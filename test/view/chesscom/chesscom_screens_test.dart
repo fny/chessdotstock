@@ -65,19 +65,19 @@ void main() {
     expect(find.text('Analyze Chess.com Games with Stockfish'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'not a name');
-    await tester.tap(find.text('Load games'));
+    await tester.tap(find.text('Load Games'));
     await tester.pump();
     expect(find.textContaining('A username only has'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'nobody');
-    await tester.tap(find.text('Load games'));
+    await tester.tap(find.text('Load Games'));
     await tester.pumpAndSettle();
     expect(find.byType(ChessComGameTile), findsNothing);
     expect(find.textContaining('nobody', findRichText: true), findsWidgets);
-    expect(find.text('Load games'), findsOneWidget);
+    expect(find.text('Load Games'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), player);
-    await tester.tap(find.text('Load games'));
+    await tester.tap(find.text('Load Games'));
     await tester.pumpAndSettle();
     expect(find.byType(ChessComGameTile), findsWidgets);
     expect(find.byIcon(Icons.more_horiz), findsNothing);
@@ -91,7 +91,7 @@ void main() {
     );
     await tester.pumpWidget(app);
     await tester.enterText(find.byType(TextField), player);
-    await tester.tap(find.text('Load games'));
+    await tester.tap(find.text('Load Games'));
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(tester.element(find.byType(GamesScreen)));
     final preferences = container.read(chessComPreferencesProvider.notifier);
@@ -104,10 +104,10 @@ void main() {
     final name = find.descendant(of: find.byType(PlatformAppBar), matching: find.text(player));
     await tester.tap(name);
     await tester.pumpAndSettle();
-    expect(find.text('Switch player'), findsOneWidget);
+    expect(find.text('Switch Player'), findsOneWidget);
     await tester.tapAt(const Offset(200, 60));
     await tester.pumpAndSettle();
-    expect(find.text('Switch player'), findsNothing);
+    expect(find.text('Switch Player'), findsNothing);
     expect(prefs().player, player);
     expect(find.byType(ChessComGameTile), findsWidgets);
 
@@ -119,13 +119,13 @@ void main() {
 
     // Someone who does not exist keeps the sheet open.
     await tester.enterText(find.byType(TextField), 'nobody');
-    await tester.tap(find.text('Add player'));
+    await tester.tap(find.text('Add Player'));
     await tester.pumpAndSettle();
     expect(find.textContaining('There is no player'), findsOneWidget);
 
     await tester.tap(find.text('other'));
     await tester.pumpAndSettle();
-    expect(find.text('Add player'), findsNothing);
+    expect(find.text('Add Player'), findsNothing);
     expect(prefs().player, 'other');
 
     // From the settings, it goes back to the games.
@@ -133,10 +133,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Switch player'));
+    await tester.tap(find.text('Switch Player'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), player);
-    await tester.tap(find.text('Add player'));
+    await tester.tap(find.text('Add Player'));
     await tester.pumpAndSettle();
     expect(find.byType(AppSettingsScreen), findsNothing);
     expect(prefs().player, player);
@@ -173,7 +173,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.menu));
     await tester.pumpAndSettle();
-    expect(find.text('Flip board'), findsOneWidget);
+    expect(find.text('Flip Board'), findsOneWidget);
     expect(find.text('Settings'), findsNothing);
     expect(find.text('Board editor'), findsNothing);
     expect(find.text('Continue from here'), findsNothing);
@@ -262,16 +262,16 @@ void main() {
     await tester.pumpWidget(app);
     await tester.pumpAndSettle();
     expect(find.text('Analysis Level'), findsOneWidget);
-    expect(find.text('Source code', skipOffstage: false), findsOneWidget);
+    expect(find.text('Source Code', skipOffstage: false), findsOneWidget);
 
-    await tester.tap(find.text('Board settings'));
+    await tester.tap(find.text('Board Settings'));
     await tester.pumpAndSettle();
-    expect(find.text('Piece animation'), findsOneWidget);
+    expect(find.text('Piece Animation'), findsOneWidget);
     expect(find.text('Zen mode', skipOffstage: false), findsNothing);
     expect(find.textContaining('Premoves', skipOffstage: false), findsNothing);
     expect(find.text('Chess clock', skipOffstage: false), findsNothing);
 
-    await tester.tap(find.text('Piece animation'));
+    await tester.tap(find.text('Piece Animation'));
     await tester.pumpAndSettle();
     final container = ProviderScope.containerOf(
       tester.element(find.byType(AnalysisBoardSettingsScreen)),
@@ -290,7 +290,7 @@ void main() {
     await tester.tap(find.text('Quick'));
     await tester.pumpAndSettle();
     expect(container.read(precomputePreferencesProvider).strength, PrecomputeStrength.quick);
-    expect(find.text('Custom limit'), findsNothing);
+    expect(find.text('Custom Limit'), findsNothing);
 
     await tester.tap(find.text('Custom'));
     await tester.pumpAndSettle();

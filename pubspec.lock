@@ -392,14 +392,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.4.8"
-  flutter_plugin_android_lifecycle:
-    dependency: transitive
-    description:
-      name: flutter_plugin_android_lifecycle
-      sha256: "3854fe5e3bff0b113c658f260b90c95dea17c92db0f2addeac2e343dd9969785"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.35"
   flutter_riverpod:
     dependency: "direct main"
     description:
@@ -1009,14 +1001,6 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  sound_effect:
-    dependency: "direct main"
-    description:
-      name: sound_effect
-      sha256: "991df1e27afa2d846529877a169bb30b0b2a0c94e1d1cb38d7c02200f8b17c13"
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.3.1"
   source_gen:
     dependency: transitive
     description:

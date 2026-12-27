@@ -397,9 +397,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get gameAborted => 'Partita interrotta';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Amichevole';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'privacy policy';
-
-  @override
-  String get sound => 'Suono';
 
   @override
   String get menu => 'Menù';
@@ -1036,7 +1030,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appUseLichessCloud => 'Usa il cloud di Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Prende da lichess.org valutazioni profonde di aperture note invece di calcolarle. Le posizioni vengono inviate a Lichess, senza il tuo nome.';
+  String get appUseLichessCloudInfo => 'Prende da lichess.org valutazioni profonde di aperture note invece di calcolarle.';
 
   @override
   String get appImportQuestion => 'Importare questa partita su Lichess?';

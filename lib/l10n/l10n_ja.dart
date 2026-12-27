@@ -397,9 +397,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gameAborted => '対局を中止しました';
 
   @override
-  String get standard => 'スタンダード';
-
-  @override
   String get casual => '非レート戦';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'プライバシー・ポリシー';
-
-  @override
-  String get sound => '音声';
 
   @override
   String get menu => 'メニュー';
@@ -1020,7 +1014,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appUseLichessCloud => 'Lichess クラウドを使う';
 
   @override
-  String get appUseLichessCloudInfo => 'よく知られたオープニングの深い評価を、計算せずに lichess.org から取得します。局面は名前を付けずに Lichess へ送信されます。';
+  String get appUseLichessCloudInfo => 'よく知られたオープニングの深い評価を、計算せずに lichess.org から取得します。';
 
   @override
   String get appImportQuestion => 'この対局を Lichess にインポートしますか？';

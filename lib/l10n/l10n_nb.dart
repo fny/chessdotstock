@@ -397,9 +397,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get gameAborted => 'Partiet er avbrutt';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Urangert';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'personvernerklæringen';
-
-  @override
-  String get sound => 'Lyd';
 
   @override
   String get menu => 'Meny';
@@ -1036,7 +1030,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get appUseLichessCloud => 'Bruk Lichess-skyen';
 
   @override
-  String get appUseLichessCloudInfo => 'Henter dype vurderinger av kjente åpninger fra lichess.org i stedet for å beregne dem. Stillingene sendes til Lichess uten navnet ditt.';
+  String get appUseLichessCloudInfo => 'Henter dype vurderinger av kjente åpninger fra lichess.org i stedet for å beregne dem.';
 
   @override
   String get appImportQuestion => 'Importere dette partiet til Lichess?';

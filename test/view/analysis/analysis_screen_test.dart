@@ -576,7 +576,7 @@ void main() {
         await tester.longPress(d3);
         await tester.pumpAndSettle();
 
-        await tester.tap(find.text('Collapse variations'));
+        await tester.tap(find.text('Collapse Variations'));
 
         // need to wait for current move change debounce delay
         await tester.pumpAndSettle(const Duration(milliseconds: 200));
@@ -611,14 +611,14 @@ void main() {
         // Collapse both lines
         await tester.longPress(find.text('1… d5'));
         await tester.pumpAndSettle(); // wait for context menu to appear
-        await tester.tap(find.text('Collapse variations'));
+        await tester.tap(find.text('Collapse Variations'));
 
         // wait for dialog to close and tree to refresh
         await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
         await tester.longPress(find.text('2. a4'));
         await tester.pumpAndSettle(); // wait for context menu to appear
-        await tester.tap(find.text('Collapse variations'));
+        await tester.tap(find.text('Collapse Variations'));
 
         // wait for dialog to close and tree to refresh
         await tester.pumpAndSettle(const Duration(milliseconds: 200));
@@ -796,8 +796,8 @@ void main() {
             await tester.longPress(find.text('e5'));
             await tester.pumpAndSettle();
 
-            expect(find.text('Copy variation PGN'), findsNothing);
-            await tester.tap(find.text('Copy main line PGN'));
+            expect(find.text('Copy Variation PGN'), findsNothing);
+            await tester.tap(find.text('Copy Main Line PGN'));
             await tester.pumpAndSettle();
 
             expect(copied, ['1. e4 e5 2. Nf3 Nc6 3. Bb5']);
@@ -816,8 +816,8 @@ void main() {
             await tester.longPress(find.text('1… c5'));
             await tester.pumpAndSettle();
 
-            expect(find.text('Copy main line PGN'), findsNothing);
-            await tester.tap(find.text('Copy variation PGN'));
+            expect(find.text('Copy Main Line PGN'), findsNothing);
+            await tester.tap(find.text('Copy Variation PGN'));
             await tester.pumpAndSettle();
 
             expect(copied, ['1. e4 c5 2. Nf3 ( 2. c3 )']);
@@ -830,7 +830,7 @@ void main() {
 
             await tester.longPress(find.text('e5'));
             await tester.pumpAndSettle();
-            await tester.tap(find.text('Copy main line PGN'));
+            await tester.tap(find.text('Copy Main Line PGN'));
             await tester.pumpAndSettle();
 
             expect(find.byType(BottomSheet), findsNothing);
@@ -1237,7 +1237,7 @@ void main() {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsOneWidget);
+        expect(find.text('Show Threat'), findsOneWidget);
       });
 
       testWidgets('is hidden when king is in check', (tester) async {
@@ -1250,7 +1250,7 @@ void main() {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsNothing);
+        expect(find.text('Show Threat'), findsNothing);
       });
 
       testWidgets('is hidden when position is checkmate', (tester) async {
@@ -1262,7 +1262,7 @@ void main() {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsNothing);
+        expect(find.text('Show Threat'), findsNothing);
       });
 
       testWidgets('is hidden when opponent would be in stalemate', (tester) async {
@@ -1277,7 +1277,7 @@ void main() {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsNothing);
+        expect(find.text('Show Threat'), findsNothing);
       });
 
       testWidgets('is hidden when position is stalemate for both sides', (tester) async {
@@ -1292,7 +1292,7 @@ void main() {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsNothing);
+        expect(find.text('Show Threat'), findsNothing);
       });
 
       testWidgets('is visible when position is stalemate but opponent can move', (tester) async {
@@ -1307,7 +1307,7 @@ void main() {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsOneWidget);
+        expect(find.text('Show Threat'), findsOneWidget);
       });
     });
   });

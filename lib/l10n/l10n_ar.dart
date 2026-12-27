@@ -397,9 +397,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gameAborted => 'اللعبة ألغيت';
 
   @override
-  String get standard => 'عادي';
-
-  @override
   String get casual => 'غير مُصنَّفة';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
-
-  @override
-  String get sound => 'الصوت';
 
   @override
   String get menu => 'القائمة';
@@ -1100,7 +1094,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appUseLichessCloud => 'استخدام سحابة Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'يأخذ تقييمات عميقة للافتتاحيات المعروفة من lichess.org بدلًا من حسابها. تُرسل الوضعيات إلى Lichess من دون اسمك.';
+  String get appUseLichessCloudInfo => 'يأخذ تقييمات عميقة للافتتاحيات المعروفة من lichess.org بدلًا من حسابها.';
 
   @override
   String get appImportQuestion => 'هل تريد استيراد هذه المباراة إلى Lichess؟';

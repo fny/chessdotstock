@@ -397,9 +397,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get gameAborted => 'Játszma elvetve';
 
   @override
-  String get standard => 'Hagyományos';
-
-  @override
   String get casual => 'Nem rangsorolt';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Adatvédelmi irányelvek';
-
-  @override
-  String get sound => 'Hang';
 
   @override
   String get menu => 'Menü';
@@ -1036,7 +1030,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appUseLichessCloud => 'A Lichess-felhő használata';
 
   @override
-  String get appUseLichessCloudInfo => 'Az ismert megnyitások mély értékeléseit a lichess.org oldalról veszi át, ahelyett hogy kiszámolná őket. Az állásokat a neved nélkül küldi el a Lichess felé.';
+  String get appUseLichessCloudInfo => 'Az ismert megnyitások mély értékeléseit a lichess.org oldalról veszi át, ahelyett hogy kiszámolná őket.';
 
   @override
   String get appImportQuestion => 'Importálod ezt a játszmát a Lichess oldalra?';

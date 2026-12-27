@@ -397,9 +397,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gameAborted => '对局已终止';
 
   @override
-  String get standard => '标准棋';
-
-  @override
   String get casual => '休闲';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyPolicy => '隐私政策';
-
-  @override
-  String get sound => '音效';
 
   @override
   String get menu => '菜单';
@@ -1020,7 +1014,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUseLichessCloud => '使用 Lichess 云端';
 
   @override
-  String get appUseLichessCloudInfo => '从 lichess.org 获取常见开局的深度评估，而不是自行计算。局面会发送给 Lichess，但不包含您的名字。';
+  String get appUseLichessCloudInfo => '从 lichess.org 获取常见开局的深度评估，而不是自行计算。';
 
   @override
   String get appImportQuestion => '将此对局导入 Lichess？';
@@ -1574,9 +1568,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get gameAborted => '棋局已中止';
 
   @override
-  String get standard => '標準';
-
-  @override
   String get casual => '休閒';
 
   @override
@@ -1611,9 +1602,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyPolicy => '隱私條款';
-
-  @override
-  String get sound => '音效';
 
   @override
   String get menu => '選單';
@@ -2197,7 +2185,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get appUseLichessCloud => '使用 Lichess 雲端';
 
   @override
-  String get appUseLichessCloudInfo => '從 lichess.org 取得常見開局的深度評估，而不是自行計算。局面會傳送給 Lichess，但不包含您的名字。';
+  String get appUseLichessCloudInfo => '從 lichess.org 取得常見開局的深度評估，而不是自行計算。';
 
   @override
   String get appImportQuestion => '將此棋局匯入 Lichess？';

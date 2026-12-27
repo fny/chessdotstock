@@ -37,18 +37,6 @@ class GeneralPreferencesNotifier()
     return save(state.copyWith(themeMode: themeMode));
   }
 
-  Future<void> toggleSoundEnabled() {
-    return save(state.copyWith(isSoundEnabled: !state.isSoundEnabled));
-  }
-
-  Future<void> setSoundTheme(SoundTheme soundTheme) {
-    return save(state.copyWith(soundTheme: soundTheme));
-  }
-
-  Future<void> setMasterVolume(double volume) {
-    return save(state.copyWith(masterVolume: volume));
-  }
-
   /// Sets the language of the app, or follows the device if it is null.
   Future<void> setLocale(Locale? locale) {
     return save(state.copyWith(locale: locale));
@@ -63,13 +51,9 @@ class GeneralPreferencesNotifier()
 
 @Freezed(fromJson: true, toJson: true)
 sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable {
-  @Assert('masterVolume >= 0 && masterVolume <= 1')
   const factory({
     @JsonKey(unknownEnumValue: BackgroundThemeMode.system, defaultValue: BackgroundThemeMode.system)
     required BackgroundThemeMode themeMode,
-    required bool isSoundEnabled,
-    @JsonKey(unknownEnumValue: SoundTheme.standard) required SoundTheme soundTheme,
-    @JsonKey(defaultValue: 0.8) required double masterVolume,
 
     /// Background color theme (boolean value is not used)
     (BackgroundColor, bool)? backgroundColor,
@@ -78,12 +62,7 @@ sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable 
     @LocaleConverter() Locale? locale,
   }) = _GeneralPrefs;
 
-  static const defaults = GeneralPrefs(
-    themeMode: BackgroundThemeMode.system,
-    isSoundEnabled: true,
-    soundTheme: SoundTheme.standard,
-    masterVolume: 0.8,
-  );
+  static const defaults = GeneralPrefs(themeMode: BackgroundThemeMode.system);
 
   factory fromJson(Map<String, dynamic> json) {
     return _$GeneralPrefsFromJson(json);
@@ -131,15 +110,6 @@ enum BackgroundThemeMode() {
         return l10n.mobileAmoledBlack;
     }
   }
-}
-
-enum SoundTheme(final String label) {
-  standard('Standard'),
-  piano('Piano'),
-  nes('NES'),
-  sfx('SFX'),
-  futuristic('Futuristic'),
-  lisp('Lisp'),
 }
 
 enum BackgroundColor(final Color color, final String _label) {

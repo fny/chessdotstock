@@ -397,9 +397,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get gameAborted => 'המשחק בוטל';
 
   @override
-  String get standard => 'רגיל';
-
-  @override
   String get casual => 'לא מדורג';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'מדיניות הפרטיות';
-
-  @override
-  String get sound => 'צלילים';
 
   @override
   String get menu => 'תפריט';
@@ -1052,7 +1046,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appUseLichessCloud => 'שימוש בענן של Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'לוקח הערכות עמוקות של פתיחות מוכרות מ-lichess.org במקום לחשב אותן. העמדות נשלחות ל-Lichess ללא שמך.';
+  String get appUseLichessCloudInfo => 'לוקח הערכות עמוקות של פתיחות מוכרות מ-lichess.org במקום לחשב אותן.';
 
   @override
   String get appImportQuestion => 'לייבא את המשחק הזה ל-Lichess?';

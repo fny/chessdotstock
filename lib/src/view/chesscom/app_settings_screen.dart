@@ -13,7 +13,6 @@ import 'package:lichess_mobile/src/view/chesscom/language_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/precompute_settings_screen.dart';
 import 'package:lichess_mobile/src/view/chesscom/switch_player_sheet.dart';
 import 'package:lichess_mobile/src/view/settings/engine_settings_screen.dart';
-import 'package:lichess_mobile/src/view/settings/sound_settings_screen.dart';
 import 'package:lichess_mobile/src/view/settings/theme_settings_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -90,11 +89,6 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
                 settingsLabel: Text(context.l10n.language),
                 settingsValue: localeName(Localizations.localeOf(context)),
                 onTap: () => Navigator.of(context).push(LanguageScreen.buildRoute()),
-              ),
-              ListTile(
-                leading: const Icon(Icons.volume_up_outlined),
-                title: Text(context.l10n.sound),
-                onTap: () => Navigator.of(context).push(SoundSettingsScreen.buildRoute()),
               ),
             ],
           ),

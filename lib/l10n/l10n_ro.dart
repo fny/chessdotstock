@@ -397,9 +397,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get gameAborted => 'Partidă abandonată';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Amical';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Politica de confidențialitate';
-
-  @override
-  String get sound => 'Sunet';
 
   @override
   String get menu => 'Meniu';
@@ -1052,7 +1046,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appUseLichessCloud => 'Folosește cloudul Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Preia de la lichess.org evaluări profunde ale deschiderilor cunoscute în loc să le calculeze. Pozițiile sunt trimise la Lichess fără numele tău.';
+  String get appUseLichessCloudInfo => 'Preia de la lichess.org evaluări profunde ale deschiderilor cunoscute în loc să le calculeze.';
 
   @override
   String get appImportQuestion => 'Imporți această partidă în Lichess?';

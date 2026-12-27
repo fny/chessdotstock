@@ -397,9 +397,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gameAborted => 'खेल रद्द किया गया';
 
   @override
-  String get standard => 'साधारण';
-
-  @override
   String get casual => 'मूल्यांकन के बिना';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'गोपनीयता नीति';
-
-  @override
-  String get sound => 'आवाज़';
 
   @override
   String get menu => 'मेनू';
@@ -1036,7 +1030,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appUseLichessCloud => 'Lichess क्लाउड का इस्तेमाल करें';
 
   @override
-  String get appUseLichessCloudInfo => 'जाने-माने ओपनिंग के गहरे मूल्यांकन खुद गणना करने के बजाय lichess.org से लेता है। स्थितियाँ आपके नाम के बिना Lichess को भेजी जाती हैं।';
+  String get appUseLichessCloudInfo => 'जाने-माने ओपनिंग के गहरे मूल्यांकन खुद गणना करने के बजाय lichess.org से लेता है।';
 
   @override
   String get appImportQuestion => 'यह बाज़ी Lichess में इंपोर्ट करें?';

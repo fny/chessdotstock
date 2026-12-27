@@ -397,9 +397,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get gameAborted => 'Η παρτίδα ματαιώθηκε';
 
   @override
-  String get standard => 'Κανονικό';
-
-  @override
   String get casual => 'Φιλικό';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Πολιτική απορρήτου';
-
-  @override
-  String get sound => 'Ήχος';
 
   @override
   String get menu => 'Κατάλογος';
@@ -1036,7 +1030,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get appUseLichessCloud => 'Χρήση του cloud του Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Παίρνει βαθιές αξιολογήσεις γνωστών ανοιγμάτων από το lichess.org αντί να τις υπολογίζει. Οι θέσεις στέλνονται στο Lichess χωρίς το όνομά σας.';
+  String get appUseLichessCloudInfo => 'Παίρνει βαθιές αξιολογήσεις γνωστών ανοιγμάτων από το lichess.org αντί να τις υπολογίζει.';
 
   @override
   String get appImportQuestion => 'Εισαγωγή αυτής της παρτίδας στο Lichess;';

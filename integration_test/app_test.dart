@@ -52,7 +52,7 @@ void main() {
     await screenshot(tester, '01-username');
 
     await tester.enterText(find.byType(TextField), player);
-    await tester.tap(find.text('Load games'));
+    await tester.tap(find.text('Load Games'));
     await waitFor(tester, find.byType(ChessComGameTile));
     await screenshot(tester, '02-games');
 
@@ -61,11 +61,11 @@ void main() {
     await screenshot(tester, '03-board');
 
     await tester.tap(find.byType(Tab).at(2));
-    await waitFor(tester, find.text('Analyze this game'));
+    await waitFor(tester, find.text('Analyze This Game'));
     await screenshot(tester, '04-summary');
 
     // The simulator only runs debug builds, where Stockfish is many times slower.
-    await tester.tap(find.text('Change the level'));
+    await tester.tap(find.text('Change Analysis Level'));
     await waitFor(tester, find.text('Quick'));
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Quick'));
@@ -75,7 +75,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     final watch = Stopwatch()..start();
-    await tester.tap(find.text('Analyze this game'));
+    await tester.tap(find.text('Analyze This Game'));
     await waitFor(tester, find.textContaining('Analyzing position'));
     await tester.pump(const Duration(seconds: 2));
     await screenshot(tester, '05-progress');

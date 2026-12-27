@@ -397,9 +397,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get gameAborted => 'Partiet blev afbrudt';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Uformelt';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privatlivspolitik';
-
-  @override
-  String get sound => 'Lyd';
 
   @override
   String get menu => 'Menu';
@@ -1036,7 +1030,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get appUseLichessCloud => 'Brug Lichess-skyen';
 
   @override
-  String get appUseLichessCloudInfo => 'Henter dybe vurderinger af kendte åbninger fra lichess.org i stedet for at beregne dem. Stillingerne sendes til Lichess uden dit navn.';
+  String get appUseLichessCloudInfo => 'Henter dybe vurderinger af kendte åbninger fra lichess.org i stedet for at beregne dem.';
 
   @override
   String get appImportQuestion => 'Importér dette parti til Lichess?';

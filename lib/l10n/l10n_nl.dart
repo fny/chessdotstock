@@ -397,9 +397,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get gameAborted => 'Partij afgebroken';
 
   @override
-  String get standard => 'Standaard';
-
-  @override
   String get casual => 'Vrijblijvend';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Acceptatiebeleid';
-
-  @override
-  String get sound => 'Geluid';
 
   @override
   String get menu => 'Menu';
@@ -1036,7 +1030,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appUseLichessCloud => 'De Lichess-cloud gebruiken';
 
   @override
-  String get appUseLichessCloudInfo => 'Haalt diepe evaluaties van bekende openingen op bij lichess.org in plaats van ze te berekenen. De stellingen worden zonder je naam naar Lichess gestuurd.';
+  String get appUseLichessCloudInfo => 'Haalt diepe evaluaties van bekende openingen op bij lichess.org in plaats van ze te berekenen.';
 
   @override
   String get appImportQuestion => 'Deze partij importeren in Lichess?';

@@ -397,9 +397,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gameAborted => 'Partie abgebrochen';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Ungewertet';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Datenschutzbestimmungen';
-
-  @override
-  String get sound => 'Ton';
 
   @override
   String get menu => 'Menü';
@@ -1036,7 +1030,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appUseLichessCloud => 'Lichess-Cloud verwenden';
 
   @override
-  String get appUseLichessCloudInfo => 'Übernimmt tiefe Bewertungen bekannter Eröffnungen von lichess.org, statt sie zu berechnen. Die Stellungen werden ohne deinen Namen an Lichess gesendet.';
+  String get appUseLichessCloudInfo => 'Übernimmt tiefe Bewertungen bekannter Eröffnungen von lichess.org, statt sie zu berechnen.';
 
   @override
   String get appImportQuestion => 'Diese Partie in Lichess importieren?';

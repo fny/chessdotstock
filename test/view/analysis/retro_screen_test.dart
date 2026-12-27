@@ -170,13 +170,13 @@ void main() {
       await tester.pump();
 
       expect(find.text('No significant mistakes found for White'), findsOneWidget);
-      expect(find.text("Review black's mistakes"), findsOneWidget);
+      expect(find.text("Review Black's Mistakes"), findsOneWidget);
 
-      await tester.tap(find.text("Review black's mistakes"));
+      await tester.tap(find.text("Review Black's Mistakes"));
       await tester.pump(); // Wait for side to flip
 
       expect(find.text('No significant mistakes found for Black'), findsOneWidget);
-      expect(find.text("Review white's mistakes"), findsOneWidget);
+      expect(find.text("Review White's Mistakes"), findsOneWidget);
     });
 
     testWidgets('the bottom bar floats over the tab view on iOS only', variant: kPlatformVariant, (
@@ -215,7 +215,7 @@ void main() {
 
       expect(find.text('2. Nf3 was played'), findsOneWidget);
       expect(find.text('Find a better move for white'), findsOneWidget);
-      expect(find.text('Skip this move'), findsOneWidget);
+      expect(find.text('Skip This Move'), findsOneWidget);
 
       await playMove(tester, 'g1', 'f3');
       // Wait for failure message to appear and move to be taken back
@@ -253,32 +253,32 @@ void main() {
       expect(find.text('Good move'), findsOneWidget);
       expect(find.text('Next'), findsOneWidget);
 
-      await tester.tap(find.text('Next mistake'));
+      await tester.tap(find.text('Next Mistake'));
       await tester.pump();
 
       expect(find.text("Done reviewing white's mistakes"), findsOneWidget);
-      expect(find.text("Review black's mistakes"), findsOneWidget);
+      expect(find.text("Review Black's Mistakes"), findsOneWidget);
 
-      await tester.tap(find.text("Review black's mistakes"));
+      await tester.tap(find.text("Review Black's Mistakes"));
       await tester.pump(); // Wait for side to flip
 
       expect(find.text('1... e5 was played'), findsOneWidget);
       expect(find.text('Find a better move for black'), findsOneWidget);
-      expect(find.text('View the solution'), findsOneWidget);
+      expect(find.text('View the Solution'), findsOneWidget);
 
-      await tester.tap(find.text('View the solution'));
+      await tester.tap(find.text('View the Solution'));
       await tester.pump();
 
       expect(find.text('Best was 1... c5'), findsOneWidget);
       // Correct move should be on the board
       expect(boardHasPiece(tester, Square.c5, Piece.blackPawn), isTrue);
 
-      expect(find.text('Next mistake'), findsOneWidget);
-      await tester.tap(find.text('Next mistake'));
+      expect(find.text('Next Mistake'), findsOneWidget);
+      await tester.tap(find.text('Next Mistake'));
       await tester.pump();
 
       expect(find.text("Done reviewing black's mistakes"), findsOneWidget);
-      expect(find.text("Review white's mistakes"), findsOneWidget);
+      expect(find.text("Review White's Mistakes"), findsOneWidget);
     });
 
     testWidgets('Master move is also a solution', (WidgetTester tester) async {
@@ -312,7 +312,7 @@ void main() {
 
       expect(find.text('2. Nf3 was played'), findsOneWidget);
       expect(find.text('Find a better move for white'), findsOneWidget);
-      expect(find.text('Skip this move'), findsOneWidget);
+      expect(find.text('Skip This Move'), findsOneWidget);
 
       // This move is in the database but has only been played once,
       // so we will still consult the engine

@@ -397,9 +397,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get gameAborted => 'Hra byla zrušena';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Jen tak';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Zásady ochrany osobních údajů';
-
-  @override
-  String get sound => 'Zvuky';
 
   @override
   String get menu => 'Menu';
@@ -1068,7 +1062,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appUseLichessCloud => 'Používat cloud Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Hluboká hodnocení známých zahájení přebírá z lichess.org, místo aby je počítal. Pozice se na Lichess odesílají bez vašeho jména.';
+  String get appUseLichessCloudInfo => 'Hluboká hodnocení známých zahájení přebírá z lichess.org, místo aby je počítal.';
 
   @override
   String get appImportQuestion => 'Importovat tuto partii na Lichess?';

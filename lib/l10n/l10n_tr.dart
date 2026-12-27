@@ -397,9 +397,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gameAborted => 'Oyun iptal edildi';
 
   @override
-  String get standard => 'Standart';
-
-  @override
   String get casual => 'Puansız';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Gizlilik politikası';
-
-  @override
-  String get sound => 'Ses';
 
   @override
   String get menu => 'Menü';
@@ -1036,7 +1030,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUseLichessCloud => 'Lichess bulutunu kullan';
 
   @override
-  String get appUseLichessCloudInfo => 'Bilinen açılışların derin değerlendirmelerini hesaplamak yerine lichess.org\'dan alır. Konumlar Lichess\'e adın olmadan gönderilir.';
+  String get appUseLichessCloudInfo => 'Bilinen açılışların derin değerlendirmelerini hesaplamak yerine lichess.org\'dan alır.';
 
   @override
   String get appImportQuestion => 'Bu oyun Lichess\'e aktarılsın mı?';

@@ -9,7 +9,6 @@ import 'package:lichess_mobile/src/model/engine/engine_factory.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
-import 'package:lichess_mobile/src/service/sound_service.dart';
 import 'package:lichess_mobile/src/service/weights_service.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -19,7 +18,6 @@ import 'model/engine/fake_engine.dart';
 import 'model/engine/fake_stockfish_nnue_service.dart';
 import 'network/fake_http_client_factory.dart';
 import 'network/fake_websocket_channel.dart';
-import 'service/fake_sound_service.dart';
 import 'utils/fake_connectivity.dart';
 
 /// A mock client that always returns a 200 empty response.
@@ -67,7 +65,6 @@ Future<ProviderContainer> makeContainer({Map<ProviderOrFamily, Override>? overri
     httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
       return FakeHttpClientFactory(() => testContainerMockClient);
     }),
-    soundServiceProvider: soundServiceProvider.overrideWithValue(FakeSoundService()),
     preloadedDataProvider: preloadedDataProvider.overrideWith((ref) {
       return (
         sri: 'test-sri',

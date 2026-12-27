@@ -397,9 +397,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gameAborted => 'Игра отменена';
 
   @override
-  String get standard => 'Классические шахматы';
-
-  @override
   String get casual => 'Товарищеская';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Политика конфиденциальности';
-
-  @override
-  String get sound => 'Звук';
 
   @override
   String get menu => 'Меню';
@@ -1068,7 +1062,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUseLichessCloud => 'Использовать облако Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Берёт глубокие оценки известных дебютов с lichess.org, а не вычисляет их. Позиции отправляются на Lichess без вашего имени.';
+  String get appUseLichessCloudInfo => 'Берёт глубокие оценки известных дебютов с lichess.org, а не вычисляет их.';
 
   @override
   String get appImportQuestion => 'Импортировать эту партию на Lichess?';

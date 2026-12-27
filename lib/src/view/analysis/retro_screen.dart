@@ -12,7 +12,6 @@ import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -29,7 +28,6 @@ import 'package:lichess_mobile/src/widgets/feedback_tile.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/pgn.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const RetroScreen({required final RetroOptions options, super.key}) extends ConsumerWidget {
@@ -40,9 +38,6 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncState = ref.watch(retroControllerProvider(options));
-    final isSoundEnabled = ref.watch(
-      generalPreferencesProvider.select((prefs) => prefs.isSoundEnabled),
-    );
 
     if (asyncState case AsyncError(:final error)) {
       debugPrint('Error loading retro controller for ${options.id}: $error');
@@ -69,23 +64,11 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
             : AppBarTitleText(context.l10n.learnFromYourMistakes),
         actions: [
           if (value != null)
-            ContextMenuIconButton(
-              icon: const Icon(Icons.more_horiz),
-              semanticsLabel: context.l10n.menu,
-              actions: [
-                ContextMenuAction(
-                  icon: Icons.settings,
-                  label: context.l10n.settingsSettings,
-                  onPressed: () =>
-                      Navigator.of(context).push(RetroSettingsScreen.buildRoute(options: options)),
-                ),
-                ContextMenuAction(
-                  icon: isSoundEnabled ? Icons.volume_up : Icons.volume_off,
-                  label: context.l10n.sound,
-                  onPressed: () =>
-                      ref.read(generalPreferencesProvider.notifier).toggleSoundEnabled(),
-                ),
-              ],
+            SemanticIconButton(
+              icon: const Icon(Icons.settings_outlined),
+              semanticsLabel: context.l10n.settingsSettings,
+              onPressed: () =>
+                  Navigator.of(context).push(RetroSettingsScreen.buildRoute(options: options)),
             ),
         ],
       ),

@@ -397,9 +397,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get gameAborted => 'খেলা বন্ধ করা হয়েছে';
 
   @override
-  String get standard => 'আদর্শ';
-
-  @override
   String get casual => 'সাধারণ';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'গোপনীয়তা নীতি';
-
-  @override
-  String get sound => 'শব্দ';
 
   @override
   String get menu => 'মেনু';
@@ -1036,7 +1030,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appUseLichessCloud => 'Lichess ক্লাউড ব্যবহার করুন';
 
   @override
-  String get appUseLichessCloudInfo => 'পরিচিত ওপেনিংয়ের গভীর মূল্যায়ন গণনা না করে lichess.org থেকে নেয়। অবস্থানগুলো আপনার নাম ছাড়াই Lichess-এ পাঠানো হয়।';
+  String get appUseLichessCloudInfo => 'পরিচিত ওপেনিংয়ের গভীর মূল্যায়ন গণনা না করে lichess.org থেকে নেয়।';
 
   @override
   String get appImportQuestion => 'এই খেলাটি Lichess-এ ইমপোর্ট করবেন?';

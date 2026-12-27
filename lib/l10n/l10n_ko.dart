@@ -397,9 +397,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gameAborted => '대국 중단됨';
 
   @override
-  String get standard => '스탠다드';
-
-  @override
   String get casual => '레이팅 미반영';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyPolicy => '개인정보취급방침';
-
-  @override
-  String get sound => '소리';
 
   @override
   String get menu => '메뉴';
@@ -1020,7 +1014,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUseLichessCloud => 'Lichess 클라우드 사용';
 
   @override
-  String get appUseLichessCloudInfo => '잘 알려진 오프닝의 깊은 평가를 직접 계산하지 않고 lichess.org에서 가져옵니다. 포지션은 사용자 이름 없이 Lichess로 전송됩니다.';
+  String get appUseLichessCloudInfo => '잘 알려진 오프닝의 깊은 평가를 직접 계산하지 않고 lichess.org에서 가져옵니다.';
 
   @override
   String get appImportQuestion => '이 대국을 Lichess로 가져올까요?';

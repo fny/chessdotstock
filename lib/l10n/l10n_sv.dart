@@ -397,9 +397,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get gameAborted => 'Partiet avbröts';
 
   @override
-  String get standard => 'Standard';
-
-  @override
   String get casual => 'Ej rankat';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Integritetspolicy';
-
-  @override
-  String get sound => 'Ljud';
 
   @override
   String get menu => 'Meny';
@@ -1036,7 +1030,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get appUseLichessCloud => 'Använd Lichess-molnet';
 
   @override
-  String get appUseLichessCloudInfo => 'Hämtar djupa bedömningar av kända öppningar från lichess.org i stället för att beräkna dem. Ställningarna skickas till Lichess utan ditt namn.';
+  String get appUseLichessCloudInfo => 'Hämtar djupa bedömningar av kända öppningar från lichess.org i stället för att beräkna dem.';
 
   @override
   String get appImportQuestion => 'Importera det här partiet till Lichess?';

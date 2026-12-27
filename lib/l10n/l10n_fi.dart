@@ -397,9 +397,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get gameAborted => 'Peli keskeytetty';
 
   @override
-  String get standard => 'Tavallinen';
-
-  @override
   String get casual => 'Rento';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'tietosuojakäytännöstämme';
-
-  @override
-  String get sound => 'Äänet';
 
   @override
   String get menu => 'Valikko';
@@ -1036,7 +1030,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appUseLichessCloud => 'Käytä Lichess-pilveä';
 
   @override
-  String get appUseLichessCloudInfo => 'Hakee tunnettujen avausten syvät arviot lichess.org-sivustolta laskemisen sijaan. Asemat lähetetään Lichess-palveluun ilman nimeäsi.';
+  String get appUseLichessCloudInfo => 'Hakee tunnettujen avausten syvät arviot lichess.org-sivustolta laskemisen sijaan.';
 
   @override
   String get appImportQuestion => 'Tuodaanko tämä peli Lichess-palveluun?';

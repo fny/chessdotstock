@@ -332,13 +332,8 @@ class RetroController(final RetroOptions options)
 
     final isForward = path.size > state.currentPath.size;
     if (currentNode is Branch) {
-      if (pathChange) {
-        final moveFeedbackService = ref.read(moveFeedbackServiceProvider);
-        if (!isNavigating && isForward) {
-          moveFeedbackService.playedMove(currentNode.sanMove);
-        } else {
-          moveFeedbackService.replayedMove(currentNode.sanMove);
-        }
+      if (pathChange && !isNavigating && isForward) {
+        ref.read(moveFeedbackServiceProvider).playedMove(currentNode.sanMove);
       }
 
       this.state = AsyncValue.data(

@@ -397,9 +397,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gameAborted => 'Ván cờ đã bị hủy bỏ';
 
   @override
-  String get standard => 'Tiêu chuẩn';
-
-  @override
   String get casual => 'Không xếp hạng';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Chính sách bảo mật';
-
-  @override
-  String get sound => 'Âm thanh';
 
   @override
   String get menu => 'Mục lục';
@@ -1020,7 +1014,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appUseLichessCloud => 'Dùng đám mây Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Lấy các đánh giá sâu của những khai cuộc phổ biến từ lichess.org thay vì tự tính. Các thế cờ được gửi đến Lichess mà không kèm tên của bạn.';
+  String get appUseLichessCloudInfo => 'Lấy các đánh giá sâu của những khai cuộc phổ biến từ lichess.org thay vì tự tính.';
 
   @override
   String get appImportQuestion => 'Nhập ván cờ này vào Lichess?';

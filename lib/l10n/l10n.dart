@@ -195,7 +195,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileAmoledBlack.
   ///
   /// In en, this message translates to:
-  /// **'Amoled black'**
+  /// **'Amoled Black'**
   String get mobileAmoledBlack;
 
   /// No description provided for @mobileAreYouSureDownloadNnue.
@@ -207,25 +207,25 @@ abstract class AppLocalizations {
   /// No description provided for @mobileBoardPositionLandscape.
   ///
   /// In en, this message translates to:
-  /// **'Board position in landscape mode'**
+  /// **'Board Position in Landscape Mode'**
   String get mobileBoardPositionLandscape;
 
   /// No description provided for @mobileBoardSettings.
   ///
   /// In en, this message translates to:
-  /// **'Board settings'**
+  /// **'Board Settings'**
   String get mobileBoardSettings;
 
   /// No description provided for @mobileChessEngine.
   ///
   /// In en, this message translates to:
-  /// **'Chess engine'**
+  /// **'Chess Engine'**
   String get mobileChessEngine;
 
   /// No description provided for @mobileChooseCustomBackground.
   ///
   /// In en, this message translates to:
-  /// **'Choose a custom background'**
+  /// **'Choose a Custom Background'**
   String get mobileChooseCustomBackground;
 
   /// No description provided for @mobileClearButton.
@@ -243,7 +243,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileNextMistake.
   ///
   /// In en, this message translates to:
-  /// **'Next mistake'**
+  /// **'Next Mistake'**
   String get mobileNextMistake;
 
   /// No description provided for @mobileOkButton.
@@ -279,7 +279,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobilePrefMagnifyDraggedPiece.
   ///
   /// In en, this message translates to:
-  /// **'Magnify dragged piece'**
+  /// **'Magnify Dragged Piece'**
   String get mobilePrefMagnifyDraggedPiece;
 
   /// No description provided for @mobilePreviousPage.
@@ -291,7 +291,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileServerAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Server analysis'**
+  /// **'Server Analysis'**
   String get mobileServerAnalysis;
 
   /// No description provided for @mobileSettingsCustomBackgroundPresets.
@@ -303,7 +303,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileSettingsDrawnShapeColor.
   ///
   /// In en, this message translates to:
-  /// **'Drawn shape color'**
+  /// **'Drawn Shape Color'**
   String get mobileSettingsDrawnShapeColor;
 
   /// No description provided for @mobileSettingsDrawnShapeColorHelp.
@@ -321,19 +321,19 @@ abstract class AppLocalizations {
   /// No description provided for @mobileSettingsPieceShiftMethodEither.
   ///
   /// In en, this message translates to:
-  /// **'Either tap or drag'**
+  /// **'Either Tap or Drag'**
   String get mobileSettingsPieceShiftMethodEither;
 
   /// No description provided for @mobileSettingsPieceShiftMethodTapTwoSquares.
   ///
   /// In en, this message translates to:
-  /// **'Tap two squares'**
+  /// **'Tap Two Squares'**
   String get mobileSettingsPieceShiftMethodTapTwoSquares;
 
   /// No description provided for @mobileSettingsShapeDrawing.
   ///
   /// In en, this message translates to:
-  /// **'Shape drawing'**
+  /// **'Shape Drawing'**
   String get mobileSettingsShapeDrawing;
 
   /// No description provided for @mobileSettingsShapeDrawingSubtitle.
@@ -345,13 +345,13 @@ abstract class AppLocalizations {
   /// No description provided for @mobileSettingsShowBorder.
   ///
   /// In en, this message translates to:
-  /// **'Show border'**
+  /// **'Show Border'**
   String get mobileSettingsShowBorder;
 
   /// No description provided for @mobileSettingsTouchFeedback.
   ///
   /// In en, this message translates to:
-  /// **'Touch feedback'**
+  /// **'Touch Feedback'**
   String get mobileSettingsTouchFeedback;
 
   /// No description provided for @mobileSettingsTouchFeedbackSubtitle.
@@ -375,43 +375,43 @@ abstract class AppLocalizations {
   /// No description provided for @mobileShareGameURL.
   ///
   /// In en, this message translates to:
-  /// **'Share game URL'**
+  /// **'Share Game URL'**
   String get mobileShareGameURL;
 
   /// No description provided for @mobileShareLocalAnalysisPgn.
   ///
   /// In en, this message translates to:
-  /// **'Share local analysis PGN'**
+  /// **'Share Local Analysis PGN'**
   String get mobileShareLocalAnalysisPgn;
 
   /// No description provided for @mobileSharePositionAsFEN.
   ///
   /// In en, this message translates to:
-  /// **'Share position as FEN'**
+  /// **'Share Position as FEN'**
   String get mobileSharePositionAsFEN;
 
   /// No description provided for @mobileShowComments.
   ///
   /// In en, this message translates to:
-  /// **'Show comments'**
+  /// **'Show Comments'**
   String get mobileShowComments;
 
   /// No description provided for @mobileShowEngineLines.
   ///
   /// In en, this message translates to:
-  /// **'Show engine lines'**
+  /// **'Show Engine Lines'**
   String get mobileShowEngineLines;
 
   /// No description provided for @mobileShowEvaluationGauge.
   ///
   /// In en, this message translates to:
-  /// **'Show evaluation gauge'**
+  /// **'Show Evaluation Gauge'**
   String get mobileShowEvaluationGauge;
 
   /// No description provided for @mobileSmallBoard.
   ///
   /// In en, this message translates to:
-  /// **'Small board'**
+  /// **'Small Board'**
   String get mobileSmallBoard;
 
   /// No description provided for @mobileSomethingWentWrong.
@@ -423,7 +423,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileStopShowingThreat.
   ///
   /// In en, this message translates to:
-  /// **'Stop showing threat'**
+  /// **'Stop Showing Threat'**
   String get mobileStopShowingThreat;
 
   /// No description provided for @mobileTablebaseOffline.
@@ -447,37 +447,37 @@ abstract class AppLocalizations {
   /// No description provided for @preferencesPieceAnimation.
   ///
   /// In en, this message translates to:
-  /// **'Piece animation'**
+  /// **'Piece Animation'**
   String get preferencesPieceAnimation;
 
   /// No description provided for @preferencesBoardHighlights.
   ///
   /// In en, this message translates to:
-  /// **'Board highlights (last move and check)'**
+  /// **'Board Highlights (last move and check)'**
   String get preferencesBoardHighlights;
 
   /// No description provided for @preferencesPieceDestinations.
   ///
   /// In en, this message translates to:
-  /// **'Piece destinations (valid moves and premoves)'**
+  /// **'Piece Destinations (valid moves and premoves)'**
   String get preferencesPieceDestinations;
 
   /// No description provided for @preferencesBoardCoordinates.
   ///
   /// In en, this message translates to:
-  /// **'Board coordinates (A-H, 1-8)'**
+  /// **'Board Coordinates (A-H, 1-8)'**
   String get preferencesBoardCoordinates;
 
   /// No description provided for @preferencesPgnPieceNotation.
   ///
   /// In en, this message translates to:
-  /// **'Move notation'**
+  /// **'Move Notation'**
   String get preferencesPgnPieceNotation;
 
   /// No description provided for @preferencesChessPieceSymbol.
   ///
   /// In en, this message translates to:
-  /// **'Chess piece symbol'**
+  /// **'Chess Piece Symbol'**
   String get preferencesChessPieceSymbol;
 
   /// No description provided for @preferencesPgnLetter.
@@ -489,13 +489,13 @@ abstract class AppLocalizations {
   /// No description provided for @preferencesHowDoYouMovePieces.
   ///
   /// In en, this message translates to:
-  /// **'How do you move pieces?'**
+  /// **'How Do You Move Pieces?'**
   String get preferencesHowDoYouMovePieces;
 
   /// No description provided for @preferencesDragPiece.
   ///
   /// In en, this message translates to:
-  /// **'Drag a piece'**
+  /// **'Drag a Piece'**
   String get preferencesDragPiece;
 
   /// No description provided for @puzzleGoodMove.
@@ -639,13 +639,13 @@ abstract class AppLocalizations {
   /// No description provided for @requestAComputerAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Request a computer analysis'**
+  /// **'Request a Computer Analysis'**
   String get requestAComputerAnalysis;
 
   /// No description provided for @computerAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Computer analysis'**
+  /// **'Computer Analysis'**
   String get computerAnalysis;
 
   /// No description provided for @computerAnalysisDisabled.
@@ -657,7 +657,7 @@ abstract class AppLocalizations {
   /// No description provided for @analysis.
   ///
   /// In en, this message translates to:
-  /// **'Analysis board'**
+  /// **'Analysis Board'**
   String get analysis;
 
   /// No description provided for @depthX.
@@ -681,61 +681,61 @@ abstract class AppLocalizations {
   /// No description provided for @cloudAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Cloud analysis'**
+  /// **'Cloud Analysis'**
   String get cloudAnalysis;
 
   /// No description provided for @goDeeper.
   ///
   /// In en, this message translates to:
-  /// **'Go deeper'**
+  /// **'Go Deeper'**
   String get goDeeper;
 
   /// No description provided for @showThreat.
   ///
   /// In en, this message translates to:
-  /// **'Show threat'**
+  /// **'Show Threat'**
   String get showThreat;
 
   /// No description provided for @toggleLocalEvaluation.
   ///
   /// In en, this message translates to:
-  /// **'Toggle local evaluation'**
+  /// **'Toggle Local Evaluation'**
   String get toggleLocalEvaluation;
 
   /// No description provided for @promoteVariation.
   ///
   /// In en, this message translates to:
-  /// **'Promote variation'**
+  /// **'Promote Variation'**
   String get promoteVariation;
 
   /// No description provided for @makeMainLine.
   ///
   /// In en, this message translates to:
-  /// **'Make main line'**
+  /// **'Make Main Line'**
   String get makeMainLine;
 
   /// No description provided for @deleteFromHere.
   ///
   /// In en, this message translates to:
-  /// **'Delete from here'**
+  /// **'Delete from Here'**
   String get deleteFromHere;
 
   /// No description provided for @collapseVariations.
   ///
   /// In en, this message translates to:
-  /// **'Collapse variations'**
+  /// **'Collapse Variations'**
   String get collapseVariations;
 
   /// No description provided for @copyVariationPgn.
   ///
   /// In en, this message translates to:
-  /// **'Copy variation PGN'**
+  /// **'Copy Variation PGN'**
   String get copyVariationPgn;
 
   /// No description provided for @copyMainLinePgn.
   ///
   /// In en, this message translates to:
-  /// **'Copy main line PGN'**
+  /// **'Copy Main Line PGN'**
   String get copyMainLinePgn;
 
   /// No description provided for @move.
@@ -789,13 +789,13 @@ abstract class AppLocalizations {
   /// No description provided for @recentGames.
   ///
   /// In en, this message translates to:
-  /// **'Recent games'**
+  /// **'Recent Games'**
   String get recentGames;
 
   /// No description provided for @topGames.
   ///
   /// In en, this message translates to:
-  /// **'Top games'**
+  /// **'Top Games'**
   String get topGames;
 
   /// No description provided for @noGameFound.
@@ -813,7 +813,7 @@ abstract class AppLocalizations {
   /// No description provided for @openingExplorer.
   ///
   /// In en, this message translates to:
-  /// **'Opening explorer'**
+  /// **'Opening Explorer'**
   String get openingExplorer;
 
   /// No description provided for @winPreventedBy50MoveRule.
@@ -843,19 +843,19 @@ abstract class AppLocalizations {
   /// No description provided for @bestMoveArrow.
   ///
   /// In en, this message translates to:
-  /// **'Best move arrow'**
+  /// **'Best Move Arrow'**
   String get bestMoveArrow;
 
   /// No description provided for @multipleLines.
   ///
   /// In en, this message translates to:
-  /// **'Multiple lines'**
+  /// **'Multiple Lines'**
   String get multipleLines;
 
   /// No description provided for @searchTime.
   ///
   /// In en, this message translates to:
-  /// **'Search time'**
+  /// **'Search Time'**
   String get searchTime;
 
   /// No description provided for @searchTimeDescription.
@@ -867,19 +867,19 @@ abstract class AppLocalizations {
   /// No description provided for @moveTimes.
   ///
   /// In en, this message translates to:
-  /// **'Move times'**
+  /// **'Move Times'**
   String get moveTimes;
 
   /// No description provided for @flipBoard.
   ///
   /// In en, this message translates to:
-  /// **'Flip board'**
+  /// **'Flip Board'**
   String get flipBoard;
 
   /// No description provided for @engineSettings.
   ///
   /// In en, this message translates to:
-  /// **'Engine settings'**
+  /// **'Engine Settings'**
   String get engineSettings;
 
   /// No description provided for @threefoldRepetition.
@@ -960,12 +960,6 @@ abstract class AppLocalizations {
   /// **'Game aborted'**
   String get gameAborted;
 
-  /// No description provided for @standard.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard'**
-  String get standard;
-
   /// No description provided for @casual.
   ///
   /// In en, this message translates to:
@@ -981,7 +975,7 @@ abstract class AppLocalizations {
   /// No description provided for @openingExplorerAndTablebase.
   ///
   /// In en, this message translates to:
-  /// **'Opening explorer & tablebase'**
+  /// **'Opening Explorer & Tablebase'**
   String get openingExplorerAndTablebase;
 
   /// No description provided for @retry.
@@ -1005,7 +999,7 @@ abstract class AppLocalizations {
   /// No description provided for @advancedSettings.
   ///
   /// In en, this message translates to:
-  /// **'Advanced settings'**
+  /// **'Advanced Settings'**
   String get advancedSettings;
 
   /// No description provided for @stop.
@@ -1017,7 +1011,7 @@ abstract class AppLocalizations {
   /// No description provided for @movesPlayed.
   ///
   /// In en, this message translates to:
-  /// **'Moves played'**
+  /// **'Moves Played'**
   String get movesPlayed;
 
   /// No description provided for @startPosition.
@@ -1029,20 +1023,14 @@ abstract class AppLocalizations {
   /// No description provided for @inlineNotation.
   ///
   /// In en, this message translates to:
-  /// **'Inline notation'**
+  /// **'Inline Notation'**
   String get inlineNotation;
 
   /// No description provided for @privacyPolicy.
   ///
   /// In en, this message translates to:
-  /// **'Privacy policy'**
+  /// **'Privacy Policy'**
   String get privacyPolicy;
-
-  /// No description provided for @sound.
-  ///
-  /// In en, this message translates to:
-  /// **'Sound'**
-  String get sound;
 
   /// No description provided for @menu.
   ///
@@ -1059,7 +1047,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourceCode.
   ///
   /// In en, this message translates to:
-  /// **'Source code'**
+  /// **'Source Code'**
   String get sourceCode;
 
   /// No description provided for @averageCentipawnLoss.
@@ -1077,13 +1065,13 @@ abstract class AppLocalizations {
   /// No description provided for @toggleGlyphAnnotations.
   ///
   /// In en, this message translates to:
-  /// **'Toggle move annotations'**
+  /// **'Toggle Move Annotations'**
   String get toggleGlyphAnnotations;
 
   /// No description provided for @viewTheSolution.
   ///
   /// In en, this message translates to:
-  /// **'View the solution'**
+  /// **'View the Solution'**
   String get viewTheSolution;
 
   /// No description provided for @anonymous.
@@ -1119,7 +1107,7 @@ abstract class AppLocalizations {
   /// No description provided for @deviceTheme.
   ///
   /// In en, this message translates to:
-  /// **'Device theme'**
+  /// **'Device Theme'**
   String get deviceTheme;
 
   /// No description provided for @board.
@@ -1131,13 +1119,13 @@ abstract class AppLocalizations {
   /// No description provided for @boardReset.
   ///
   /// In en, this message translates to:
-  /// **'Reset colors to default'**
+  /// **'Reset Colors to Default'**
   String get boardReset;
 
   /// No description provided for @pieceSet.
   ///
   /// In en, this message translates to:
-  /// **'Piece set'**
+  /// **'Piece Set'**
   String get pieceSet;
 
   /// No description provided for @bestWasX.
@@ -1155,13 +1143,13 @@ abstract class AppLocalizations {
   /// No description provided for @learnFromYourMistakes.
   ///
   /// In en, this message translates to:
-  /// **'Learn from your mistakes'**
+  /// **'Learn from Your Mistakes'**
   String get learnFromYourMistakes;
 
   /// No description provided for @skipThisMove.
   ///
   /// In en, this message translates to:
-  /// **'Skip this move'**
+  /// **'Skip This Move'**
   String get skipThisMove;
 
   /// No description provided for @next.
@@ -1239,19 +1227,19 @@ abstract class AppLocalizations {
   /// No description provided for @doItAgain.
   ///
   /// In en, this message translates to:
-  /// **'Do it again'**
+  /// **'Do It Again'**
   String get doItAgain;
 
   /// No description provided for @reviewWhiteMistakes.
   ///
   /// In en, this message translates to:
-  /// **'Review white\'s mistakes'**
+  /// **'Review White\'s Mistakes'**
   String get reviewWhiteMistakes;
 
   /// No description provided for @reviewBlackMistakes.
   ///
   /// In en, this message translates to:
-  /// **'Review black\'s mistakes'**
+  /// **'Review Black\'s Mistakes'**
   String get reviewBlackMistakes;
 
   /// No description provided for @advantage.
@@ -1359,7 +1347,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyPgnTags.
   ///
   /// In en, this message translates to:
-  /// **'PGN tags'**
+  /// **'PGN Tags'**
   String get studyPgnTags;
 
   /// No description provided for @studyNext.
@@ -1617,7 +1605,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLoadGames.
   ///
   /// In en, this message translates to:
-  /// **'Load games'**
+  /// **'Load Games'**
   String get appLoadGames;
 
   /// No description provided for @appUsernameRules.
@@ -1635,7 +1623,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSwitchPlayer.
   ///
   /// In en, this message translates to:
-  /// **'Switch player'**
+  /// **'Switch Player'**
   String get appSwitchPlayer;
 
   /// No description provided for @appAnotherUsername.
@@ -1647,7 +1635,7 @@ abstract class AppLocalizations {
   /// No description provided for @appAddPlayer.
   ///
   /// In en, this message translates to:
-  /// **'Add player'**
+  /// **'Add Player'**
   String get appAddPlayer;
 
   /// No description provided for @appGamesNotLoaded.
@@ -1707,7 +1695,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLookFurtherBack.
   ///
   /// In en, this message translates to:
-  /// **'Look further back'**
+  /// **'Look Further Back'**
   String get appLookFurtherBack;
 
   /// No description provided for @appNotSupported.
@@ -1719,13 +1707,13 @@ abstract class AppLocalizations {
   /// No description provided for @appAnalyzeGame.
   ///
   /// In en, this message translates to:
-  /// **'Analyze this game'**
+  /// **'Analyze This Game'**
   String get appAnalyzeGame;
 
   /// No description provided for @appCancelAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Cancel the analysis'**
+  /// **'Cancel the Analysis'**
   String get appCancelAnalysis;
 
   /// No description provided for @appOpenOnChessCom.
@@ -1767,7 +1755,7 @@ abstract class AppLocalizations {
   /// No description provided for @appAnalyzeNow.
   ///
   /// In en, this message translates to:
-  /// **'Analyze it now'**
+  /// **'Analyze It Now'**
   String get appAnalyzeNow;
 
   /// No description provided for @appAnalysisBy.
@@ -1779,19 +1767,19 @@ abstract class AppLocalizations {
   /// No description provided for @appAnalyzeAgain.
   ///
   /// In en, this message translates to:
-  /// **'Analyze again: {param}'**
+  /// **'Analyze Again: {param}'**
   String appAnalyzeAgain(String param);
 
   /// No description provided for @appChangeLevel.
   ///
   /// In en, this message translates to:
-  /// **'Change the level'**
+  /// **'Change Analysis Level'**
   String get appChangeLevel;
 
   /// No description provided for @appGetLichessAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Get the analysis from Lichess'**
+  /// **'Get the Analysis from Lichess'**
   String get appGetLichessAnalysis;
 
   /// No description provided for @appAnalysisLevel.
@@ -1851,7 +1839,7 @@ abstract class AppLocalizations {
   /// No description provided for @appLevelMaximumInfo.
   ///
   /// In en, this message translates to:
-  /// **'Slow, and hard on the battery'**
+  /// **'Slow and hard on the battery'**
   String get appLevelMaximumInfo;
 
   /// No description provided for @appLevelCustomInfo.
@@ -1863,7 +1851,7 @@ abstract class AppLocalizations {
   /// No description provided for @appCustomLimit.
   ///
   /// In en, this message translates to:
-  /// **'Custom limit'**
+  /// **'Custom Limit'**
   String get appCustomLimit;
 
   /// No description provided for @appNodes.
@@ -1881,7 +1869,7 @@ abstract class AppLocalizations {
   /// No description provided for @appNodesPerPosition.
   ///
   /// In en, this message translates to:
-  /// **'Nodes per position'**
+  /// **'Nodes per Position'**
   String get appNodesPerPosition;
 
   /// No description provided for @appNodesPerPositionX.
@@ -1899,7 +1887,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTimePerPosition.
   ///
   /// In en, this message translates to:
-  /// **'Time per position'**
+  /// **'Time per Position'**
   String get appTimePerPosition;
 
   /// No description provided for @appPerPositionX.
@@ -1917,13 +1905,13 @@ abstract class AppLocalizations {
   /// No description provided for @appProcessorCores.
   ///
   /// In en, this message translates to:
-  /// **'Processor cores'**
+  /// **'Processor Cores'**
   String get appProcessorCores;
 
   /// No description provided for @appProcessorCoresInfo.
   ///
   /// In en, this message translates to:
-  /// **'More cores are faster, and use more battery.'**
+  /// **'More cores are faster and use more battery.'**
   String get appProcessorCoresInfo;
 
   /// No description provided for @appProcessorCoresShared.
@@ -1935,13 +1923,13 @@ abstract class AppLocalizations {
   /// No description provided for @appUseLichessCloud.
   ///
   /// In en, this message translates to:
-  /// **'Use the Lichess cloud'**
+  /// **'Use the Lichess Cloud'**
   String get appUseLichessCloud;
 
   /// No description provided for @appUseLichessCloudInfo.
   ///
   /// In en, this message translates to:
-  /// **'Takes deep evaluations of known openings from lichess.org instead of computing them. The positions are sent to Lichess, without your name.'**
+  /// **'Fetches deep evaluations of known openings from lichess.org instead of computing them.'**
   String get appUseLichessCloudInfo;
 
   /// No description provided for @appImportQuestion.
@@ -1971,7 +1959,7 @@ abstract class AppLocalizations {
   /// No description provided for @appNotAnalyzedYet.
   ///
   /// In en, this message translates to:
-  /// **'Not analyzed yet'**
+  /// **'Not Analyzed Yet'**
   String get appNotAnalyzedYet;
 
   /// No description provided for @appNotAnalyzedYetInfo.
@@ -2013,7 +2001,7 @@ abstract class AppLocalizations {
   /// No description provided for @appBoardEngine.
   ///
   /// In en, this message translates to:
-  /// **'Analysis board engine'**
+  /// **'Analysis Board Engine'**
   String get appBoardEngine;
 
   /// No description provided for @appAppearance.
@@ -2031,13 +2019,13 @@ abstract class AppLocalizations {
   /// No description provided for @appDeleteAnalyses.
   ///
   /// In en, this message translates to:
-  /// **'Delete the analyses'**
+  /// **'Delete the Analyses'**
   String get appDeleteAnalyses;
 
   /// No description provided for @appDeleteAllAnalyses.
   ///
   /// In en, this message translates to:
-  /// **'Delete all the analyses'**
+  /// **'Delete All the Analyses'**
   String get appDeleteAllAnalyses;
 
   /// No description provided for @appAnalyzedGames.
@@ -2055,7 +2043,7 @@ abstract class AppLocalizations {
   /// No description provided for @appOriginalCode.
   ///
   /// In en, this message translates to:
-  /// **'Original Lichess Mobile code'**
+  /// **'Original Lichess Mobile Code'**
   String get appOriginalCode;
 
   /// No description provided for @appLicenses.
@@ -2067,19 +2055,19 @@ abstract class AppLocalizations {
   /// No description provided for @appMovingPieces.
   ///
   /// In en, this message translates to:
-  /// **'Moving pieces'**
+  /// **'Moving Pieces'**
   String get appMovingPieces;
 
   /// No description provided for @appSameAsDevice.
   ///
   /// In en, this message translates to:
-  /// **'Same as the device'**
+  /// **'Same as the Device'**
   String get appSameAsDevice;
 
   /// No description provided for @appMasterGames.
   ///
   /// In en, this message translates to:
-  /// **'Games of masters'**
+  /// **'Games of Masters'**
   String get appMasterGames;
 
   /// No description provided for @appExplorerError.
@@ -2115,19 +2103,19 @@ abstract class AppLocalizations {
   /// No description provided for @appDownloadingNnue.
   ///
   /// In en, this message translates to:
-  /// **'Downloading NNUE file'**
+  /// **'Downloading NNUE File'**
   String get appDownloadingNnue;
 
   /// No description provided for @appDownloadNnue.
   ///
   /// In en, this message translates to:
-  /// **'Download NNUE file'**
+  /// **'Download NNUE File'**
   String get appDownloadNnue;
 
   /// No description provided for @appDeleteNnue.
   ///
   /// In en, this message translates to:
-  /// **'Delete unusable NNUE files'**
+  /// **'Delete Unusable NNUE Files'**
   String get appDeleteNnue;
 
   /// No description provided for @appDeleteNnueInfo.
@@ -2175,7 +2163,7 @@ abstract class AppLocalizations {
   /// No description provided for @appDimBoard.
   ///
   /// In en, this message translates to:
-  /// **'Dim board in dark mode'**
+  /// **'Dim Board in Dark Mode'**
   String get appDimBoard;
 
   /// No description provided for @appDimBoardInfo.

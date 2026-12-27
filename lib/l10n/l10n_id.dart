@@ -397,9 +397,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get gameAborted => 'Permainan dibatalkan';
 
   @override
-  String get standard => 'Standar';
-
-  @override
   String get casual => 'Santai (Tanpa rating)';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Kebijakan privasi';
-
-  @override
-  String get sound => 'Suara';
 
   @override
   String get menu => 'Menu';
@@ -1020,7 +1014,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get appUseLichessCloud => 'Gunakan cloud Lichess';
 
   @override
-  String get appUseLichessCloudInfo => 'Mengambil evaluasi mendalam untuk pembukaan yang dikenal dari lichess.org alih-alih menghitungnya. Posisi dikirim ke Lichess tanpa nama Anda.';
+  String get appUseLichessCloudInfo => 'Mengambil evaluasi mendalam untuk pembukaan yang dikenal dari lichess.org alih-alih menghitungnya.';
 
   @override
   String get appImportQuestion => 'Impor partai ini ke Lichess?';

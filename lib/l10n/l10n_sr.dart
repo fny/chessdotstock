@@ -397,9 +397,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get gameAborted => 'Партија прекинута';
 
   @override
-  String get standard => 'Стандардна';
-
-  @override
   String get casual => 'Неформална';
 
   @override
@@ -434,9 +431,6 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Политика приватности';
-
-  @override
-  String get sound => 'Звук';
 
   @override
   String get menu => 'Мени';
@@ -1052,7 +1046,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get appUseLichessCloud => 'Користи Lichess облак';
 
   @override
-  String get appUseLichessCloudInfo => 'Преузима дубоке процене познатих отварања са lichess.org уместо да их рачуна. Позиције се шаљу на Lichess без вашег имена.';
+  String get appUseLichessCloudInfo => 'Преузима дубоке процене познатих отварања са lichess.org уместо да их рачуна.';
 
   @override
   String get appImportQuestion => 'Увести ову партију на Lichess?';
