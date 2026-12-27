@@ -13,7 +13,6 @@ import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
-import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -23,10 +22,10 @@ import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_settings_screen.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart' show MicroChipPainter;
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
-import 'package:lichess_mobile/src/view/puzzle/puzzle_feedback_widget.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
+import 'package:lichess_mobile/src/widgets/feedback_tile.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/pgn.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -91,12 +90,6 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
         ],
       ),
       body: switch (asyncState) {
-        AsyncError(error: final ServerAnalysisRequestException refusal) => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(refusal.message, style: Styles.sectionTitle, textAlign: TextAlign.center),
-          ),
-        ),
         // The game itself failed to load, which is worth another try.
         AsyncError() => FullScreenRetryRequest(
           onRetry: () {

@@ -133,9 +133,5 @@
 	<false/>
 	<key>GCSupportsGameMode</key>
 	<false/>
-	<key>NSCameraUsageDescription</key>
-	<string>Take a picture of a chessboard to set up its position in the board editor. The picture is read on this device and is never uploaded.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Pick a photo to use as a background or to read a chess position from. The photo stays on this device and is never uploaded.</string>
 </dict>
 </plist>

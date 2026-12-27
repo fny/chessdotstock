@@ -2,22 +2,18 @@ import 'package:dartchess/dartchess.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
-import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
 
 part 'exported_game.freezed.dart';
-part 'exported_game.g.dart';
 
 typedef ClockData = ({Duration initial, Duration increment});
 
@@ -27,23 +23,17 @@ typedef ClockData = ({Duration initial, Duration increment});
 /// offline.
 /// It can also be an ongoing game that is not owned by the current user (e.g. a game of
 /// a friend you're watching).
-///
-/// See [PlayableGame] for a game owned by the current user and that can be played unless finished.
-@Freezed(fromJson: true, toJson: true)
-sealed class const ExportedGame._()
-    with BaseGame, _$ExportedGame, ServerGame, IndexableSteps
-    implements ServerGame {
+@freezed
+sealed class const ExportedGame._() with BaseGame, _$ExportedGame, IndexableSteps {
   @Assert('steps.isNotEmpty')
   factory({
     required GameId id,
     required GameMeta meta,
     // TODO refactor to not include this field
     required LightExportedGame data,
-    @JsonKey(fromJson: stepsFromJson, toJson: stepsToJson) required IList<GameStep> steps,
+    required IList<GameStep> steps,
     String? initialFen,
     required GameStatus status,
-    @JsonKey(defaultValue: GameSource.unknown, unknownEnumValue: GameSource.unknown)
-    required GameSource source,
     Side? winner,
 
     /// The point of view of the current player or null if spectating.
@@ -59,16 +49,8 @@ sealed class const ExportedGame._()
   ///
   /// Currently, those endpoints are supported:
   /// - GET /game/export/:id
-  factory fromServerJson(Map<String, dynamic> json, {bool withBookmarked = false}) {
-    return _archivedGameFromPick(pick(json).required(), withBookmarked: withBookmarked);
-  }
-
-  /// Create an exported game from a local storage JSON.
-  factory fromJson(Map<String, dynamic> json) => _$ExportedGameFromJson(json);
+  factory fromServerJson(Map<String, dynamic> json) => _archivedGameFromPick(pick(json).required());
 }
-
-/// A [LightExportedGame] associated with a point of view of a player.
-typedef LightExportedGameWithPov = ({LightExportedGame game, Side pov});
 
 /// A lichess game exported from the API, with less data than [ExportedGame].
 ///
@@ -76,14 +58,10 @@ typedef LightExportedGameWithPov = ({LightExportedGame game, Side pov});
 /// Lichess endpoints that return this data:
 /// - GET /api/games/user/:userId
 /// - GET /api/games/export/_ids
-@Freezed(fromJson: true, toJson: true)
+@freezed
 sealed class const LightExportedGame._() with _$LightExportedGame {
   const factory({
     required GameId id,
-
-    /// If the full game id is available, it means this is a game owned by the
-    /// current logged in user.
-    GameFullId? fullId,
     required bool rated,
     required Speed speed,
     required Perf perf,
@@ -93,60 +71,11 @@ sealed class const LightExportedGame._() with _$LightExportedGame {
     required Player white,
     required Player black,
     required Variant variant,
-    GameSource? source,
-
-    /// The date of an imported game, as found in the PGN tags at import time.
-    ///
-    /// This is a raw PGN date string, which may be partially unknown (e.g. '1972.08.??').
-    String? importDate,
     LightOpening? opening,
-    String? lastFen,
-    String? moves,
-    @MoveConverter() Move? lastMove,
     Side? winner,
     ClockData? clock,
     int? daysPerTurn,
-    bool? bookmarked,
-    TournamentId? arenaTournamentId,
-    String? arenaTournamentName,
   }) = _ExportedGameData;
-
-  factory fromServerJson(
-    Map<String, dynamic> json, {
-
-    /// Whether to ask the server if the game is bookmarked
-    bool withBookmarked = false,
-
-    /// Whether it is already known that the game is bookmarked
-    bool isBookmarked = false,
-  }) {
-    return _lightExportedGameFromPick(
-      pick(json).required(),
-      withBookmarked: withBookmarked,
-      isBookmarked: isBookmarked,
-    );
-  }
-
-  factory fromPick(RequiredPick pick, {bool withBookmarked = false, bool isBookmarked = false}) {
-    return _lightExportedGameFromPick(
-      pick,
-      withBookmarked: withBookmarked,
-      isBookmarked: isBookmarked,
-    );
-  }
-
-  factory fromJson(Map<String, dynamic> json) => _$LightExportedGameFromJson(json);
-
-  bool get isBookmarked => bookmarked == true;
-
-  /// Whether the game was imported on lichess, and thus not played on the site.
-  bool get isImported => source?.isImport == true;
-
-  String clockDisplay(AppLocalizations l10n) {
-    return daysPerTurn != null
-        ? l10n.nbDays(daysPerTurn!)
-        : TimeIncrement(clock?.initial.inSeconds ?? 0, clock?.increment.inSeconds ?? 0).display;
-  }
 }
 
 IList<ExternalEval>? gameEvalsFromPick(RequiredPick pick) {
@@ -165,8 +94,8 @@ IList<ExternalEval>? gameEvalsFromPick(RequiredPick pick) {
       ?.lock;
 }
 
-ExportedGame _archivedGameFromPick(RequiredPick pick, {bool withBookmarked = false}) {
-  final data = _lightExportedGameFromPick(pick, withBookmarked: withBookmarked);
+ExportedGame _archivedGameFromPick(RequiredPick pick) {
+  final data = _lightExportedGameFromPick(pick);
   final clocks = pick('clocks')
       .asListOrNull<Duration>((p0) => Duration(milliseconds: p0.asIntOrThrow() * 10));
   final division = pick('division').letOrNull(_divisionFromPick);
@@ -182,18 +111,11 @@ ExportedGame _archivedGameFromPick(RequiredPick pick, {bool withBookmarked = fal
       perf: data.perf,
       rated: data.rated,
       clock: data.clock != null
-          ? (
-              initial: data.clock!.initial,
-              increment: data.clock!.increment,
-              emergency: null,
-              moreTime: null,
-            )
+          ? (initial: data.clock!.initial, increment: data.clock!.increment)
           : null,
       opening: data.opening,
       division: division,
     ),
-    source: pick('source')
-        .letOrThrow((pick) => GameSource.nameMap[pick.asStringOrThrow()] ?? GameSource.unknown),
     data: data,
     status: data.status,
     winner: data.winner,
@@ -236,17 +158,9 @@ ExportedGame _archivedGameFromPick(RequiredPick pick, {bool withBookmarked = fal
   );
 }
 
-LightExportedGame _lightExportedGameFromPick(
-  RequiredPick pick, {
-  bool withBookmarked = false,
-  bool isBookmarked = false,
-}) {
+LightExportedGame _lightExportedGameFromPick(RequiredPick pick) {
   return LightExportedGame(
     id: pick('id').asGameIdOrThrow(),
-    fullId: pick('fullId').asGameFullIdOrNull(),
-    source: pick('source')
-        .letOrNull((pick) => GameSource.nameMap[pick.asStringOrThrow()] ?? GameSource.unknown),
-    importDate: pick('import', 'date').asStringOrNull(),
     rated: pick('rated').asBoolOrThrow(),
     speed: pick('speed').asSpeedOrThrow(),
     perf: pick('perf').asPerfOrThrow(),
@@ -257,19 +171,9 @@ LightExportedGame _lightExportedGameFromPick(
     black: pick('players', 'black').letOrThrow(_playerFromUserGamePick),
     winner: pick('winner').asSideOrNull(),
     variant: pick('variant').asVariantOrThrow(),
-    lastFen: pick('lastFen').asStringOrNull(),
-    moves: pick('moves').asStringOrNull(),
-    lastMove: pick('lastMove').asUciMoveOrNull(),
     clock: pick('clock').letOrNull(_clockDataFromPick),
     daysPerTurn: pick('daysPerTurn').asIntOrNull(),
     opening: pick('opening').letOrNull(_openingFromPick),
-    bookmarked: isBookmarked
-        ? true
-        : withBookmarked
-        ? pick('bookmarked').asBoolOrFalse()
-        : null,
-    arenaTournamentId: pick('arenaTour', 'id').asTournamentIdOrNull(),
-    arenaTournamentName: pick('arenaTour', 'name').asStringOrNull(),
   );
 }
 
@@ -285,32 +189,12 @@ ClockData _clockDataFromPick(RequiredPick pick) {
 }
 
 Player _playerFromUserGamePick(RequiredPick pick) {
-  final originalName = pick('name').asStringOrNull();
   return Player(
-    user: pick('user').asLightUserOrNull(),
-    name: _removeRatingFromName(originalName),
-    rating: pick('rating').asIntOrNull() ?? _extractRatingFromName(originalName),
-    provisional: pick('provisional').asBoolOrNull(),
+    name: pick('name').asStringOrNull(),
+    rating: pick('rating').asIntOrNull(),
     ratingDiff: pick('ratingDiff').asIntOrNull(),
-    aiLevel: pick('aiLevel').asIntOrNull(),
     analysis: pick('analysis').letOrNull(_playerAnalysisFromPick),
   );
-}
-
-int? _extractRatingFromName(String? name) {
-  if (name == null) return null;
-  final regex = RegExp(r'\((\d+)\)');
-  final match = regex.firstMatch(name);
-  if (match != null) {
-    return int.tryParse(match.group(1)!);
-  }
-  return null;
-}
-
-String? _removeRatingFromName(String? name) {
-  if (name == null) return null;
-  final regex = RegExp(r'\s*\(\d+\)\s*');
-  return name.replaceAll(regex, '');
 }
 
 PlayerAnalysis _playerAnalysisFromPick(RequiredPick pick) {

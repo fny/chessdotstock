@@ -41,22 +41,6 @@ const latestNetSizeMB = '94MB';
 /// The size of the net built into the light Stockfish, uncompressed. See [latestNetSizeMB].
 const lightNetSizeMB = '1MB';
 
-/// Where the Maia networks that do not ship with the app are downloaded from.
-const _maiaDownloadUrl = '$kLichessCDNHost/assets/lifat/maia/';
-
-/// The directory, under the app support directory, that Maia networks are kept in.
-const kMaiaWeightsDirName = 'maia';
-
-/// The asset bundle directory the bundled Maia networks are read from.
-/// See [MaiaRating.isBundled].
-const kBundledMaiaAssetDir = 'assets/maia';
-
-/// The asset the bundled Maia network for [fileName] is read from.
-String bundledMaiaAsset(String fileName) => '$kBundledMaiaAssetDir/$fileName';
-
-/// URL to download the Maia network for [fileName].
-Uri maiaWeightsUrl(String fileName) => Uri.parse('$_maiaDownloadUrl$fileName');
-
 final _sfVersionPattern = RegExp(r'Stockfish\s+(\d+)');
 
 /// A function to choose the eval that should be displayed.
@@ -100,11 +84,8 @@ ClientEval? pickBestClientEval({
 /// Pass the [spec] the name came from to have the light Stockfish labelled by its net, which is
 /// all that tells it apart from the full-net engine of the same version.
 ///
-/// An external engine gets its short name. [engineName] is not read for it.
-///
 /// Returns null if the engine name is null or doesn't match the expected pattern.
 String? engineShortLabel(String? engineName, {EngineSpec? spec}) {
-  if (spec is ExternalEngineSpec) return spec.engine.shortName;
   if (engineName == null) return null;
   if (engineName.startsWith('Fairy-Stockfish')) {
     return 'Fairy SF';

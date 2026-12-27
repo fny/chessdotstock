@@ -1,12 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_search_bar.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
-    show GlassContainer, GlassNavigationShell;
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassNavigationShell;
 import 'package:material_ui/material_ui.dart';
 
 import '../test_provider_scope.dart';
@@ -146,53 +143,9 @@ void main() {
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
   });
 
-  testWidgets('iOS tab root app bar leading capsule is only as wide as its content', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      await makeTestProviderScopeApp(
-        tester,
-        home: MainTabScaffoldProperties(
-          extendBody: true,
-          child: PlatformScaffold(
-            appBar: PlatformAppBar(
-              leading: TextButton(onPressed: () {}, child: const Text('Edit')),
-              title: const Text('Title'),
-            ),
-            body: const SizedBox.shrink(),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    final capsule = find.ancestor(
-      of: find.byType(TextButton),
-      matching: find.byType(GlassContainer),
-    );
-    expect(tester.getSize(capsule.first).width, lessThan(100));
-    expect(find.text('Title'), findsOneWidget);
-  }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
-
   group('iOS app bar title style', () {
     double titleFontSize(WidgetTester tester) =>
         DefaultTextStyle.of(tester.element(find.text('Title'))).style.fontSize!;
-
-    testWidgets('is the large title on the root screen of a tab', (tester) async {
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: const MainTabScaffoldProperties(
-            extendBody: true,
-            child: PlatformScaffold(
-              appBar: PlatformAppBar(title: Text('Title')),
-              body: SizedBox.shrink(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(titleFontSize(tester), 34.0);
-    }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('is the regular title elsewhere', (tester) async {
       await tester.pumpWidget(
@@ -315,34 +268,6 @@ void main() {
       await tester.pumpAndSettle();
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
-    testWidgets('does not pin the actions of a tab root', (tester) async {
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: MainTabScaffoldProperties(
-            extendBody: true,
-            child: PlatformScaffold(
-              appBar: PlatformAppBar(
-                title: const Text('Title'),
-                actions: [
-                  IconButton(
-                    icon: const Icon(Icons.settings),
-                    tooltip: 'Settings',
-                    onPressed: () {},
-                  ),
-                ],
-              ),
-              body: const SizedBox.shrink(),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.byIcon(Icons.settings), findsOneWidget);
-      expect(find.byType(IconButton), findsOneWidget);
-    }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
-
     testWidgets('a pinned action from actionsBuilder navigates on the navigator of its screen', (
       tester,
     ) async {
@@ -382,46 +307,6 @@ void main() {
       expect(find.text('Pushed'), findsOneWidget);
       expect(tabNavigatorKey.currentState!.canPop(), isTrue);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
-
-    testWidgets(
-      'a hero in a pinned action does not clash in a transition of the parent navigator',
-      (tester) async {
-        late BuildContext rootContext;
-        await tester.pumpWidget(
-          await makeTestProviderScopeApp(
-            tester,
-            // Like a tab: a navigator with its own shell, below the root navigator.
-            home: Builder(
-              builder: (context) {
-                rootContext = context;
-                return GlassNavigationShell(
-                  child: Navigator(
-                    onGenerateRoute: (_) => MaterialPageRoute<void>(
-                      builder: (_) => PlatformScaffold(
-                        appBar: PlatformAppBar(
-                          title: const Text('Title'),
-                          actions: [SearchHeroButton(heroTag: 'search', onPressed: () {})],
-                        ),
-                        body: const SizedBox.shrink(),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-
-        Navigator.of(rootContext)
-            .push(MaterialPageRoute<void>(builder: (_) => const Text('Pushed')));
-        await tester.pumpAndSettle();
-
-        expect(tester.takeException(), isNull);
-        expect(find.text('Pushed'), findsOneWidget);
-      },
-      variant: const TargetPlatformVariant({TargetPlatform.iOS}),
-    );
 
     testWidgets(
       'a pinned action from actionsBuilder reads providers once its pinned copy is gone',

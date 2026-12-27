@@ -7,7 +7,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
@@ -17,19 +16,27 @@ import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/uci.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
+import 'package:lichess_mobile/src/model/game/exported_game.dart';
+import 'package:lichess_mobile/src/model/game/game_repository.dart';
+import 'package:lichess_mobile/src/model/game/server_eval_event.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
 import 'package:material_ui/material_ui.dart' show TabBarView;
 import 'package:mocktail/mocktail.dart';
 
+import '../../model/game/fake_game_repository.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
 const testId = GameId('abcdefgh');
+
+class const _HangingGameRepository(final Future<ExportedGame> _game) implements GameRepository {
+  @override
+  Future<ExportedGame> getGame(GameId id) => _game;
+}
 
 class MockServerAnalysisService() extends Mock implements ServerAnalysisService;
 
@@ -42,12 +49,8 @@ Future<Widget> makeTestApp(
   bool gameLoadFails = false,
   Map<ProviderOrFamily, Override> overrides = const {},
 }) async {
-  final mockClient = MockClient((request) {
-    if (request.url.path == '/game/export/$testId') {
-      if (gameLoadFails) {
-        return mockResponse('game unavailable', 500);
-      }
-      return mockResponse('''
+  final game =
+      '''
 {
   "id": "${testId.value}",
   "rated": true,
@@ -61,19 +64,13 @@ Future<Widget> makeTestApp(
   "players": {
     "white": {
       ${alreadyHasServerAnalysis ? '"analysis": {"inaccuracy": 2, "mistake": 1, "blunder": 3, "acpl": 90},' : ""}
-      "user": {
-        "name": "veloce",
-        "id": "veloce"
-      },
+      "name": "veloce",
       "rating": 1789,
       "ratingDiff": 9
     },
     "black": {
       ${alreadyHasServerAnalysis ? '"analysis": {"inaccuracy": 3, "mistake": 0, "blunder": 5, "acpl": 135},' : ""}
-      "user": {
-        "name": "chabrot",
-        "id": "chabrot"
-      },
+      "name": "chabrot",
       "rating": 1810,
       "ratingDiff": -9
     }
@@ -95,8 +92,8 @@ Future<Widget> makeTestApp(
     "totalTime": 160
   }
 }
-        ''', 200);
-    }
+''';
+  final mockClient = MockClient((request) {
     if (request.url.host == kLichessOpeningExplorerHost && request.url.path == '/masters') {
       final fen = request.url.queryParameters['fen']!;
       final entry = openingExplorerEntries.entryOrNull(fen)?.value;
@@ -133,6 +130,7 @@ Future<Widget> makeTestApp(
       httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
         return FakeHttpClientFactory(() => mockClient);
       }),
+      ...gameRepositoryOverride({if (!gameLoadFails) testId: game}),
       ...overrides,
     },
     defaultPreferences: {},
@@ -340,11 +338,10 @@ void main() {
       final evalEvents = ValueNotifier<(ServerAnalysisSource, ServerEvalEvent)?>(null);
       when(() => mockAnalysisService.currentAnalysis).thenReturn(currentAnalysis);
       when(() => mockAnalysisService.lastAnalysisEvent).thenReturn(evalEvents);
-      when(
-        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource.game(gameId: testId)),
-      ).thenAnswer((_) async {
-        currentAnalysis.value = const ServerAnalysisSource.game(gameId: testId);
-      });
+      when(() => mockAnalysisService.requestAnalysis(const ServerAnalysisSource(gameId: testId)))
+          .thenAnswer((_) async {
+            currentAnalysis.value = const ServerAnalysisSource(gameId: testId);
+          });
 
       await tester.pumpWidget(
         await makeTestApp(
@@ -364,11 +361,11 @@ void main() {
 
       expect(find.text('Calculating moves...'), findsOneWidget);
 
-      expect(currentAnalysis.value, const ServerAnalysisSource.game(gameId: testId));
+      expect(currentAnalysis.value, const ServerAnalysisSource(gameId: testId));
 
       // Finish analysis
       evalEvents.value = (
-        const ServerAnalysisSource.game(gameId: testId),
+        const ServerAnalysisSource(gameId: testId),
         ServerEvalEvent(evals: <ExternalEval>[].lock, tree: {}, isAnalysisComplete: true),
       );
       await tester.pump(); // Wait for eval event to be processed
@@ -378,7 +375,7 @@ void main() {
     testWidgets('Does not request analysis if already running', (WidgetTester tester) async {
       final mockAnalysisService = MockServerAnalysisService();
       final currentAnalysis = ValueNotifier<ServerAnalysisSource?>(
-        const ServerAnalysisSource.game(gameId: testId),
+        const ServerAnalysisSource(gameId: testId),
       );
       final evalEvents = ValueNotifier<(ServerAnalysisSource, ServerEvalEvent)?>(null);
       when(() => mockAnalysisService.currentAnalysis).thenReturn(currentAnalysis);
@@ -404,56 +401,15 @@ void main() {
 
       // Finish analysis
       evalEvents.value = (
-        const ServerAnalysisSource.game(gameId: testId),
+        const ServerAnalysisSource(gameId: testId),
         ServerEvalEvent(evals: <ExternalEval>[].lock, tree: {}, isAnalysisComplete: true),
       );
       await tester.pump(); // Wait for eval event to be processed
       expect(find.text('No significant mistakes found for White'), findsOneWidget);
 
       verifyNever(
-        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource.game(gameId: testId)),
+        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource(gameId: testId)),
       );
-    });
-
-    testWidgets('A refused analysis request shows the reason, not the retry screen', (
-      WidgetTester tester,
-    ) async {
-      final mockAnalysisService = MockServerAnalysisService();
-      final currentAnalysis = ValueNotifier<ServerAnalysisSource?>(null);
-      final evalEvents = ValueNotifier<(ServerAnalysisSource, ServerEvalEvent)?>(null);
-      when(() => mockAnalysisService.currentAnalysis).thenReturn(currentAnalysis);
-      when(() => mockAnalysisService.lastAnalysisEvent).thenReturn(evalEvents);
-      when(
-        () => mockAnalysisService.requestAnalysis(const ServerAnalysisSource.game(gameId: testId)),
-      ).thenAnswer(
-        (_) async => throw ServerAnalysisRequestException(
-          ServerAnalysisRequestError.weeklyLimitReached,
-          'You have reached the weekly analysis limit',
-        ),
-      );
-
-      await tester.pumpWidget(
-        await makeTestApp(
-          tester,
-          moves: 'e4 e5',
-          alreadyHasServerAnalysis: false,
-          overrides: {
-            serverAnalysisServiceProvider: serverAnalysisServiceProvider.overrideWithValue(
-              mockAnalysisService,
-            ),
-          },
-        ),
-      );
-
-      // Let the refused request reject.
-      await tester.pump();
-      await tester.pump();
-      await tester.pump();
-
-      // Retro is unusable without evals, so the screen has to report why. A retry cannot help
-      // here: the refusal is the server's answer, not a flaky request.
-      expect(find.text('You have reached the weekly analysis limit'), findsOneWidget);
-      expect(find.text('Retry'), findsNothing);
     });
 
     testWidgets('A failed game load still offers a retry', (WidgetTester tester) async {
@@ -470,17 +426,17 @@ void main() {
     testWidgets('Controller entry points are no-ops while state has no value', (
       WidgetTester tester,
     ) async {
-      final gameRequest = Completer<http.Response>();
+      final gameLoad = Completer<ExportedGame>();
       await tester.pumpWidget(
         await makeTestApp(
           tester,
           moves: 'e4 e5',
           overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-              // Hang the game request so the controller stays in the loading state,
-              // where the AsyncValue has no value at all.
-              return FakeHttpClientFactory(() => MockClient((request) => gameRequest.future));
-            }),
+            // Hang the loading of the game so the controller stays in the loading state, where the
+            // AsyncValue has no value at all.
+            gameRepositoryProvider: gameRepositoryProvider.overrideWithValue(
+              _HangingGameRepository(gameLoad.future),
+            ),
           },
         ),
       );
@@ -503,9 +459,7 @@ void main() {
       expect(() => controller.nextMistake(), returnsNormally);
       await expectLater(controller.flipSide(), completes);
 
-      // Unblock the hanging request (a 404 maps to ServerException, which is never
-      // retried) so no timer is left pending when the test ends.
-      gameRequest.complete(mockResponse('', 404));
+      gameLoad.completeError(Exception('unblocks the controller'));
       await tester.pump();
     });
   });

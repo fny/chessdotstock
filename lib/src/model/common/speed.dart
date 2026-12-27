@@ -61,13 +61,4 @@ extension SpeedExtension on Pick {
     }
     throw PickException.fromPick(this, "can't be casted to Speed");
   }
-
-  Speed? asSpeedOrNull() {
-    if (value == null) return null;
-    try {
-      return asSpeedOrThrow();
-    } catch (_) {
-      return null;
-    }
-  }
 }

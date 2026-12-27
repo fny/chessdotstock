@@ -62,13 +62,4 @@ extension GameExtension on Pick {
     }
     throw PickException.fromPick(this, "can't be casted to GameStatus");
   }
-
-  GameStatus? asGameStatusOrNull() {
-    if (value == null) return null;
-    try {
-      return asGameStatusOrThrow();
-    } catch (_) {
-      return null;
-    }
-  }
 }

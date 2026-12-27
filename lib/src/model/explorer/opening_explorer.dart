@@ -8,12 +8,6 @@ import 'package:lichess_mobile/src/model/common/perf.dart';
 part 'opening_explorer.freezed.dart';
 part 'opening_explorer.g.dart';
 
-enum OpeningDatabase() {
-  master,
-  lichess,
-  player,
-}
-
 @Freezed(fromJson: true)
 sealed class const OpeningExplorerEntry._() with _$OpeningExplorerEntry {
   const factory({

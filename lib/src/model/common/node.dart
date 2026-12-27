@@ -546,20 +546,8 @@ class Root({required super.position, super.eval}) extends Node {
   /// Creates a flat game tree from a PGN string.
   ///
   /// Assumes that the PGN string is valid and that the moves are legal.
-  factory fromPgnMoves(String pgn) {
-    Position position = Chess.initial;
-    final root = Root(position: position);
-    Node current = root;
-    final moves = pgn.split(' ');
-    for (final san in moves) {
-      final move = position.parseSan(san);
-      position = position.playUnchecked(move!);
-      final nextNode = Branch(sanMove: SanMove(san, move), position: position);
-      current.addChild(nextNode);
-      current = nextNode;
-    }
-    return root;
-  }
+  @visibleForTesting
+  factory fromPgnMoves(String pgn) => Root.fromPgnGame(PgnGame.parsePgn(pgn));
 
   /// Creates a game tree from a PGN game.
   ///
@@ -756,10 +744,6 @@ sealed class const ViewBranch._() extends ViewNode with _$ViewBranch {
       ...comments ?? IList(const []),
     ].where((t) => t.text?.isNotEmpty == true).map((c) => c.text!);
   }
-
-  /// Has at least one non empty starting comment text.
-  bool get hasStartingTextComment =>
-      startingComments?.any((c) => c.text?.isNotEmpty == true) == true;
 
   /// Has at least one non empty comment text.
   bool get hasTextComment => textComments.isNotEmpty;

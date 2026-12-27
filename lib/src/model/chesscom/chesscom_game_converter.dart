@@ -32,7 +32,6 @@ Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
   Position position = initialPosition;
   final sans = <String>[];
   final clocks = <int>[];
-  Move? lastMove;
   final positions = [initialPosition];
   for (final node in pgn.moves.mainline()) {
     final move = position.parseSan(node.san);
@@ -43,7 +42,6 @@ Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
     sans.add(san);
     position = next;
     positions.add(next);
-    lastMove = move;
     final clock = node.comments
         ?.map((comment) => PgnComment.fromPgn(comment).clock)
         .nonNulls
@@ -67,7 +65,6 @@ Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
     'createdAt': game.startTime.millisecondsSinceEpoch,
     'lastMoveAt': game.endTime.millisecondsSinceEpoch,
     'status': _statusOf(game).name,
-    'source': 'unknown',
     'players': {
       for (final side in Side.values)
         side.name: {'name': game.playerOf(side).username, 'rating': ?game.playerOf(side).rating},
@@ -75,8 +72,6 @@ Map<String, dynamic> chessComGameToLichessJson(ChessComGame game) {
     'winner': ?game.winner?.name,
     if (opening != null) 'opening': {'eco': game.eco ?? '?', 'name': opening},
     'moves': sans.join(' '),
-    'lastFen': position.fen,
-    'lastMove': ?lastMove?.uci,
     // The clocks of daily games do not tell how long a player thought.
     if (game.timeClass.speed != Speed.correspondence && clocks.length == sans.length)
       'clocks': clocks,

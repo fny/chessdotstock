@@ -32,24 +32,6 @@ void main() {
       expect(big.engineHash, kMaxHashPerEngineInMb);
     });
 
-    test('the evaluator leaves at least half the cores to the UI', () {
-      // It searches while the board is being touched and animated, so saturating the device shows
-      // up as dropped frames in the move animation.
-      for (final cores in [1, 2, 3, 4, 7, 8]) {
-        final budget = EngineBudget(maxMemoryInMb: 300, maxCores: cores);
-        expect(budget.offlineEvalThreads, greaterThanOrEqualTo(1));
-        expect(budget.offlineEvalThreads, lessThanOrEqualTo(cores - budget.offlineEvalThreads + 1));
-      }
-
-      expect(const EngineBudget(maxMemoryInMb: 300, maxCores: 7).offlineEvalThreads, 3);
-      expect(const EngineBudget(maxMemoryInMb: 300, maxCores: 1).offlineEvalThreads, 1);
-    });
-
-    test('an opponent on its own engine gets the threads its level asks for', () {
-      const budget = EngineBudget(maxMemoryInMb: 300, maxCores: 3);
-      expect(budget.offlineOpponentThreads(sharesEngineWithEvaluator: false, threads: 2), 2);
-    });
-
     test('cores are clamped but never split: one engine searches at a time', () {
       const budget = EngineBudget(maxMemoryInMb: 300, maxCores: 3);
       expect(budget.analysisThreads(1), 1);

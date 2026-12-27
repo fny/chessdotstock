@@ -1,8 +1,8 @@
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/explorer/tablebase.dart';
 import 'package:lichess_mobile/src/model/explorer/tablebase_repository.dart';
+import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -55,12 +55,7 @@ class _TablebaseViewState() extends ConsumerState<TablebaseView> with ExplorerRe
           );
         }
 
-        final pieceNotation = ref
-            .watch(pieceNotationProvider)
-            .maybeWhen(
-              data: (value) => value,
-              orElse: () => defaultAccountPreferences.pieceNotation,
-            );
+        final pieceNotation = ref.watch(pieceNotationProvider).value;
         final children = <Widget>[];
 
         void addMoveSection({

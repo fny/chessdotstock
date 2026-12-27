@@ -41,11 +41,6 @@ class _FakePositionEvaluator(super.context) extends PositionEvaluator {
 
   int stopCount = 0;
 
-  bool external = false;
-
-  @override
-  bool get usesExternalEngine => external;
-
   @override
   EngineEvaluationState build() => PositionEvaluator.defaultState;
 
@@ -135,7 +130,7 @@ void main() {
     ]),
   );
 
-  Future<List<dynamic>> evalGetsSent({required bool external}) async {
+  Future<List<dynamic>> evalGetsSent() async {
     final channel = FakeWebSocketChannel(Uri(path: kDefaultSocketRoute));
     final container = await makeContainer(
       overrides: {
@@ -156,7 +151,6 @@ void main() {
     await container.read(_testControllerProvider.future);
     final controller = container.read(_testControllerProvider.notifier);
     controller.socket = client;
-    fakeEvaluator.external = external;
 
     controller.requestEval();
     await elapseEvalDebounce();
@@ -216,44 +210,6 @@ void main() {
     );
   });
 
-  test(
-    'an external engine evaluates a position that has a cloud eval, and overwrites it',
-    () async {
-      final container = await makeTestContainer();
-      final subscription = container.listen(_testControllerProvider, (_, _) {});
-      addTearDown(subscription.close);
-
-      await container.read(_testControllerProvider.future);
-      final controller = container.read(_testControllerProvider.notifier);
-      fakeEvaluator.external = true;
-      controller.positionTree.updateAt(_e4Path, (node) => node.eval = deepCloudEval());
-
-      controller.requestEval();
-      await elapseEvalDebounce();
-
-      expect(fakeEvaluator.streams, hasLength(1));
-
-      final localEval = LocalEval(
-        position: _afterE4,
-        depth: 10,
-        nodes: 1000,
-        millis: 100,
-        searchTime: const Duration(milliseconds: 100),
-        threatMode: false,
-        cp: 30,
-        pvs: IList(const [
-          PvData(moves: IListConst(['e7e5']), cp: 30),
-        ]),
-      );
-      fakeEvaluator.streams.single.add((fakeEvaluator.works.single, localEval));
-      await pumpEventQueue();
-
-      expect(controller.positionTree.nodeAt(_e4Path).eval, localEval);
-      expect(fakeEvaluator.stopCount, 0);
-      expect(fakeEvaluator.streams.single.hasListener, isTrue);
-    },
-  );
-
   test('a local engine does not evaluate a position that has a cloud eval', () async {
     final container = await makeTestContainer();
     final subscription = container.listen(_testControllerProvider, (_, _) {});
@@ -269,11 +225,7 @@ void main() {
     expect(fakeEvaluator.streams, isEmpty);
   });
 
-  test('no cloud eval is asked for while an external engine is in use', () async {
-    expect(await evalGetsSent(external: true), isEmpty);
-  });
-
-  test('a cloud eval is asked for while a local engine is in use', () async {
-    expect(await evalGetsSent(external: false), hasLength(1));
+  test('a cloud eval is asked for', () async {
+    expect(await evalGetsSent(), hasLength(1));
   });
 }

@@ -38,7 +38,6 @@ SocketClient makeTestSocketClient({
     onEventGapFailure: onEventGapFailure,
     resolveHost: resolveHost ?? () => 'socket.test',
     onHostFailure: onHostFailure,
-    getSession: () => null,
     sri: 'testSri',
     packageInfo: PackageInfo(
       appName: 'lichess_mobile_test',
@@ -115,8 +114,7 @@ void main() {
         }
       });
 
-      // 1 ready event is expected
-      expectLater(socketClient.connectedStream, emitsInOrder([null]));
+      expectLater(socketClient.firstConnection, completes);
 
       // 2 pong messages are expected since we're closing just after 3 pings
       await expectLater(fakeChannel.stream, emitsInOrder(['0', '0']));
@@ -882,7 +880,9 @@ void main() {
       expectLater(channels[1]!.stream, emitsInOrder(['0', '0', '0']));
 
       // we expect another connection because it reconnects if not receiving pong
-      await expectLater(socketClient.connectedStream, emits(null));
+      while (numConnectionAttempts < 2 || !socketClient.isConnected) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
 
       // check the first connection was closed
       // no need to check the close code since it will alway be 1000 in our fake channel
@@ -1985,7 +1985,6 @@ void main() {
         // Everything that would bring the socket back in the foreground must leave it closed
         // here, and no timer left over from the connected socket may bring it back either.
         pool.onDeviceBackOnline();
-        pool.onAuthChanged();
         async.elapse(const Duration(minutes: 10));
 
         expect(attempts.length, 1, reason: 'the socket must stay closed while in the background');
@@ -2029,35 +2028,6 @@ void main() {
 
         async.flushTimers();
       });
-    });
-  });
-
-  group('socketPingProvider', () {
-    test('reports no lag as soon as the device is known to be offline', () async {
-      var offline = false;
-      final container = await makeContainer(overrides: offlineNetworkOverrides(() => offline));
-
-      await container.read(connectivityChangesProvider.future);
-
-      final client = container.read(socketPoolProvider).currentClient;
-      client.connect();
-      await client.firstConnection;
-      await Future<void>.delayed(kFakeWebSocketConnectionLag * 4);
-      await pumpEventQueue();
-
-      expect(container.read(socketPingProvider(null)).averageLag, isNot(Duration.zero));
-
-      // The network goes away. The socket has yet to notice — its next ping has not even been
-      // sent — but the check does, and the indicator must not go on showing a lag measured over a
-      // network that is no longer there.
-      offline = true;
-      FakeConnectivity.controller.add([ConnectivityResult.none]);
-      await pumpEventQueue();
-
-      expect(container.read(isDeviceOnlineProvider), isFalse);
-      expect(container.read(socketPingProvider(null)).averageLag, Duration.zero);
-
-      client.close();
     });
   });
 }

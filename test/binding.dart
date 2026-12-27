@@ -1,9 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
-import 'package:lichess_mobile/src/binding/crashlytics.dart';
-import 'package:lichess_mobile/src/binding/messaging_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The binding instance used in tests.
@@ -50,9 +46,6 @@ class TestLichessBinding() extends LichessBinding {
   FakeSharedPreferences? _sharedPreferences;
 
   @override
-  int numAppStarts = 1;
-
-  @override
   FakeSharedPreferences get sharedPreferences {
     return _sharedPreferences ??= FakeSharedPreferences();
   }
@@ -68,39 +61,8 @@ class TestLichessBinding() extends LichessBinding {
   ///
   /// Should be called using [addTearDown] in tests.
   void reset() {
-    _firebaseCrashlytics = null;
-    _firebaseMessaging = null;
     _sharedPreferences = null;
-    numAppStarts = 1;
   }
-
-  FakeFirebaseCrashlytics? _firebaseCrashlytics;
-  FakeFirebaseMessaging? _firebaseMessaging;
-
-  @override
-  Future<void> initializeFirebase() async {}
-
-  @override
-  FakeFirebaseCrashlytics get firebaseCrashlytics {
-    return _firebaseCrashlytics ??= FakeFirebaseCrashlytics();
-  }
-
-  @override
-  FakeFirebaseMessaging get firebaseMessaging {
-    return _firebaseMessaging ??= FakeFirebaseMessaging();
-  }
-
-  @override
-  void firebaseMessagingOnBackgroundMessage(BackgroundMessageHandler handler) {
-    firebaseMessaging.onBackgroundMessage.stream.listen(handler);
-  }
-
-  @override
-  Stream<RemoteMessage> get firebaseMessagingOnMessage => firebaseMessaging.onMessage.stream;
-
-  @override
-  Stream<RemoteMessage> get firebaseMessagingOnMessageOpenedApp =>
-      firebaseMessaging.onMessageOpenedApp.stream;
 }
 
 class FakeSharedPreferences() implements SharedPreferencesWithCache {
@@ -188,194 +150,5 @@ class FakeSharedPreferences() implements SharedPreferencesWithCache {
   @override
   Future<void> reloadCache() {
     return Future.value();
-  }
-}
-
-typedef FirebaseMessagingRequestPermissionCall = ({
-  bool alert,
-  bool announcement,
-  bool badge,
-  bool carPlay,
-  bool criticalAlert,
-  bool provisional,
-  bool sound,
-});
-
-class FakeFirebaseCrashlytics() extends Fake implements Crashlytics {
-  /// Errors passed to [recordError], oldest first.
-  final List<({Object? exception, StackTrace? stack, Object? reason, bool fatal})> recordedErrors =
-      [];
-
-  /// The keys set with [setCustomKey]; last write wins, as in Crashlytics itself.
-  final Map<String, Object> customKeys = {};
-
-  @override
-  Future<void> recordError(
-    dynamic exception,
-    StackTrace? stack, {
-    dynamic reason,
-    Iterable<Object> information = const [],
-    bool? printDetails,
-    bool fatal = false,
-  }) async {
-    recordedErrors.add((exception: exception, stack: stack, reason: reason, fatal: fatal));
-  }
-
-  @override
-  Future<void> setCustomKey(String key, Object value) async {
-    customKeys[key] = value;
-  }
-}
-
-class FakeFirebaseMessaging() extends Fake implements FirebaseMessaging {
-  /// Whether [requestPermission] will grant permission.
-  bool _willGrantPermission = true;
-
-  /// Whether [setAutoInitEnabled] was last called with `true`.
-  bool autoInitEnabled = false;
-
-  @override
-  Future<void> setAutoInitEnabled(bool enabled) async {
-    autoInitEnabled = enabled;
-  }
-
-  /// Set whether [requestPermission] will grant permission.
-  // ignore: avoid_setters_without_getters
-  set willGrantPermission(bool value) {
-    _willGrantPermission = value;
-  }
-
-  List<FirebaseMessagingRequestPermissionCall> verifyRequestPermissionCalls() {
-    final result = _requestPermissionCalls;
-    _requestPermissionCalls = [];
-    return result;
-  }
-
-  List<FirebaseMessagingRequestPermissionCall> _requestPermissionCalls = [];
-
-  NotificationSettings _notificationSettings = const NotificationSettings(
-    alert: AppleNotificationSetting.disabled,
-    announcement: AppleNotificationSetting.disabled,
-    authorizationStatus: AuthorizationStatus.notDetermined,
-    badge: AppleNotificationSetting.disabled,
-    carPlay: AppleNotificationSetting.disabled,
-    lockScreen: AppleNotificationSetting.disabled,
-    notificationCenter: AppleNotificationSetting.disabled,
-    showPreviews: AppleShowPreviewSetting.always,
-    timeSensitive: AppleNotificationSetting.disabled,
-    criticalAlert: AppleNotificationSetting.disabled,
-    sound: AppleNotificationSetting.disabled,
-    providesAppNotificationSettings: AppleNotificationSetting.disabled,
-  );
-
-  @override
-  Future<NotificationSettings> requestPermission({
-    bool alert = true,
-    bool announcement = false,
-    bool badge = true,
-    bool carPlay = false,
-    bool criticalAlert = false,
-    bool provisional = false,
-    bool sound = true,
-    bool providesAppNotificationSettings = false,
-  }) async {
-    _requestPermissionCalls.add((
-      alert: alert,
-      announcement: announcement,
-      badge: badge,
-      carPlay: carPlay,
-      criticalAlert: criticalAlert,
-      provisional: provisional,
-      sound: sound,
-    ));
-    return _notificationSettings = NotificationSettings(
-      alert: alert ? AppleNotificationSetting.enabled : AppleNotificationSetting.disabled,
-      announcement: announcement
-          ? AppleNotificationSetting.enabled
-          : AppleNotificationSetting.disabled,
-      authorizationStatus: _willGrantPermission
-          ? AuthorizationStatus.authorized
-          : AuthorizationStatus.denied,
-      badge: badge ? AppleNotificationSetting.enabled : AppleNotificationSetting.disabled,
-      carPlay: carPlay ? AppleNotificationSetting.enabled : AppleNotificationSetting.disabled,
-      lockScreen: AppleNotificationSetting.enabled,
-      notificationCenter: AppleNotificationSetting.enabled,
-      showPreviews: AppleShowPreviewSetting.whenAuthenticated,
-      timeSensitive: AppleNotificationSetting.disabled,
-      criticalAlert: criticalAlert
-          ? AppleNotificationSetting.enabled
-          : AppleNotificationSetting.disabled,
-      sound: sound ? AppleNotificationSetting.enabled : AppleNotificationSetting.disabled,
-      providesAppNotificationSettings: providesAppNotificationSettings
-          ? AppleNotificationSetting.enabled
-          : AppleNotificationSetting.disabled,
-    );
-  }
-
-  @override
-  Future<NotificationSettings> getNotificationSettings() {
-    return Future.value(_notificationSettings);
-  }
-
-  @override
-  Future<RemoteMessage?> getInitialMessage() async {
-    return null;
-  }
-
-  // assume the token is initially available
-  String? _token = 'test-token';
-
-  void setToken(String token) {
-    _token = token;
-    _tokenController.add(token);
-  }
-
-  final StreamController<String> _tokenController = StreamController<String>.broadcast();
-
-  @override
-  Future<String?> getToken({String? serviceWorkerScriptPath, String? vapidKey}) async {
-    assert(vapidKey == null);
-    return _token;
-  }
-
-  @override
-  Future<String?> getAPNSToken() {
-    return Future.value('test-apns-token');
-  }
-
-  @override
-  Stream<String> get onTokenRefresh => _tokenController.stream;
-
-  /// Controller for [onMessage].
-  ///
-  /// Call [StreamController.add] to simulate a message received from FCM while
-  /// the application is in foreground.
-  StreamController<RemoteMessage> onMessage = StreamController.broadcast();
-
-  /// Controller for [onMessageOpenedApp].
-  ///
-  /// Call [StreamController.add] to simulate a user press on a notification message
-  /// sent by FCM.
-  StreamController<RemoteMessage> onMessageOpenedApp = StreamController.broadcast();
-
-  /// Controller for [onBackgroundMessage].
-  ///
-  /// Call [StreamController.add] to simulate a message received from FCM while
-  /// the application is in background.
-  StreamController<RemoteMessage> onBackgroundMessage = StreamController.broadcast();
-}
-
-/// A [FakeSharedPreferences] whose writes complete on the event queue, like the
-/// real ones do: [SharedPreferencesWithCache] goes through a platform channel,
-/// so its futures never complete in a microtask.
-///
-/// Use it to check that code awaiting a preference write actually observes the
-/// new value. Set [writeDelay] to exaggerate the latency.
-class SlowFakeSharedPreferences({final Duration writeDelay = Duration.zero})
-    extends FakeSharedPreferences {
-  @override
-  Future<bool> setString(String key, String value) async {
-    await Future<void>.delayed(writeDelay);
-    return await super.setString(key, value);
   }
 }

@@ -5,11 +5,9 @@ import 'dart:math' as math;
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoUiCompatibilityBridge;
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:l10n_esperanto/l10n_esperanto.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
-import 'package:lichess_mobile/src/intl.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
@@ -18,9 +16,9 @@ import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/service/app_log_service.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/ui_event_coordinator.dart';
+import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/chesscom/home_screen.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart' show usePinnedNavBar;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassNavigationShell;
@@ -42,8 +40,6 @@ Future<void> initializeEnginePreferences() => LichessBinding.instance.sharedPref
 );
 
 /// The entry point of ChessDotStock: loads what the app needs, then shows it.
-///
-/// It stands in for the `AppInitializationScreen` of Lichess Mobile.
 class const ChessdotstockInitializationScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,9 +60,6 @@ class const ChessdotstockInitializationScreen({super.key}) extends ConsumerWidge
 }
 
 /// The root widget: the theme and the localizations of Lichess Mobile around our own screens.
-///
-/// The services of Lichess Mobile that are about an account, messages, challenges, correspondence
-/// games or notifications are not started.
 class const ChessdotstockApp({super.key}) extends ConsumerStatefulWidget {
   @override
   ConsumerState<ChessdotstockApp> createState() => _ChessdotstockAppState();
@@ -80,31 +73,17 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
     ref.read(uiEventCoordinatorProvider).start();
     ref.read(appLogServiceProvider).start();
     ref.read(localAnalysisServiceProvider.notifier).start();
-
-    ref.listenManual(generalPreferencesProvider.select((prefs) => prefs.locale), (_, locale) {
-      Intl.defaultLocale = (locale ?? getSystemLocale(WidgetsBinding.instance)).toLanguageTag();
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final (themeMode, backgroundColor, backgroundImage, systemColors, locale) = ref.watch(
-      generalPreferencesProvider.select(
-        (prefs) => (
-          prefs.themeMode,
-          prefs.backgroundColor,
-          prefs.backgroundImage,
-          prefs.systemColors,
-          prefs.locale,
-        ),
-      ),
+    final (themeMode, backgroundColor) = ref.watch(
+      generalPreferencesProvider.select((prefs) => (prefs.themeMode, prefs.backgroundColor)),
     );
     final boardTheme = ref.watch(boardPreferencesProvider.select((prefs) => prefs.boardTheme));
 
     return MaterialApp(
-      // The services look for the navigator of the current tab. There are no tabs here, and the
-      // home one is the default.
-      navigatorKey: homeNavigatorKey,
+      navigatorKey: appNavigatorKey,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
@@ -119,16 +98,13 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
       },
       title: 'ChessDotStock',
       debugShowCheckedModeBanner: false,
-      locale: locale,
       theme: makeAppTheme(
         context,
         themeMode: themeMode,
         backgroundColor: backgroundColor,
-        backgroundImage: backgroundImage,
-        systemColors: systemColors,
         boardTheme: boardTheme,
       ),
-      // See `Application.build` in app.dart.
+      // The packages still build some of their widgets from Flutter's own Material and Cupertino.
       builder: (context, child) {
         final iconTheme = IconTheme.of(context);
         // ignore: deprecated_member_use
@@ -143,7 +119,6 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
         );
       },
       home: const ChessComHomeScreen(),
-      navigatorObservers: [rootNavPageRouteObserver, rootNavRouteStackObserver],
     );
   }
 }

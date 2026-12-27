@@ -2,13 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:chessground/chessground.dart';
-import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartchess/dartchess.dart';
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
@@ -16,10 +13,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
-import 'package:lichess_mobile/src/model/game/game.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
@@ -27,7 +21,6 @@ import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
-import 'package:lichess_mobile/src/view/more/more_tab_screen.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
 import 'package:lichess_mobile/src/widgets/pgn.dart';
@@ -44,10 +37,6 @@ import '../engine/test_engine_app.dart';
 void main() {
   // ignore: avoid_dynamic_calls
   final sanMoves = jsonDecode(gameResponse)['moves'] as String;
-
-  tearDown(() {
-    clearSavedStandaloneAnalysis();
-  });
 
   group('Analysis Screen', () {
     testWidgets('displays correct move and position', (tester) async {
@@ -382,83 +371,6 @@ void main() {
       expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
     });
 
-    testWidgets('change variant in standalone analysis', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(options: AnalysisOptions.standalone(variant: Variant.standard)),
-      );
-
-      await tester.pumpWidget(app);
-
-      expect(find.byType(PocketsMenu), findsNothing);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-
-      expect(find.text('Variant'), findsOneWidget);
-
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for dialog to open
-
-      expect(find.textContaining('Standard'), findsNWidgets(2)); // title and description
-      expect(find.textContaining('Chess960'), findsNothing);
-      expect(find.textContaining('From Position'), findsNothing);
-      expect(find.textContaining('Antichess'), findsOneWidget);
-      expect(find.textContaining('King of the Hill'), findsOneWidget);
-      expect(find.textContaining('Three-Check'), findsOneWidget);
-      expect(find.textContaining('Atomic'), findsOneWidget);
-      expect(find.textContaining('Horde'), findsOneWidget);
-      expect(find.textContaining('Racing Kings'), findsOneWidget);
-      expect(find.textContaining('Crazyhouse'), findsOneWidget);
-
-      await tester.ensureVisible(find.textContaining('Horde')); // scroll if needed
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('Horde'));
-      await tester.pumpAndSettle(); // wait for dialog to close and new variant to be loaded
-
-      expect(find.byType(PocketsMenu), findsNothing);
-
-      // Horde starting position should be loaded:
-      expect(boardHasPiece(tester, Square.b5, Piece.whitePawn), isTrue);
-
-      // Change to crazhouse, pockets should be displayed:
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for dialog to open
-      await tester.ensureVisible(find.textContaining('Crazyhouse')); // scroll if needed
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('Crazyhouse'));
-      await tester.pumpAndSettle(); // wait for dialog to close and new variant to be loaded
-
-      // One for white, one for black
-      expect(find.byType(PocketsMenu), findsNWidgets(2));
-    });
-
-    testWidgets('Cannot change variant in PGN analysis', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
-            id: StringId('standalone'),
-            pgn: '',
-            isComputerAnalysisAllowed: false,
-            orientation: Side.white,
-            variant: Variant.standard,
-          ),
-        ),
-      );
-
-      await tester.pumpWidget(app);
-
-      expect(find.byType(PocketsMenu), findsNothing);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-
-      expect(find.text('Variant'), findsNothing);
-    });
-
     testWidgets('Crazyhouse support DropMoves for both sides', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
@@ -491,70 +403,10 @@ void main() {
       await playDropMove(tester, Side.black, Role.pawn, 'h5');
       expect(boardHasPiece(tester, Square.h5, Piece.blackPawn), isTrue);
     });
-
-    testWidgets('Continue against computer', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
-            id: StringId('standalone'),
-            orientation: Side.white,
-            pgn: '',
-            isComputerAnalysisAllowed: true,
-            variant: Variant.atomic,
-          ),
-        ),
-      );
-
-      await tester.pumpWidget(app);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Continue from here'));
-      await tester.pumpAndSettle(); // wait for dialog to open
-
-      await tester.tap(find.text('Play against computer'));
-      await tester.pumpAndSettle(); // wait for play menu to open
-      // Variant we set previously should be preselected
-      expect(find.textContaining('Atomic'), findsOneWidget);
-    });
-
-    testWidgets('Continue OTB', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
-            id: StringId('standalone'),
-            orientation: Side.white,
-            pgn: '',
-            isComputerAnalysisAllowed: true,
-            variant: Variant.atomic,
-          ),
-        ),
-      );
-
-      await tester.pumpWidget(app);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Continue from here'));
-      await tester.pumpAndSettle(); // wait for dialog to open
-
-      await tester.tap(find.text('Over the board'));
-      await tester.pumpAndSettle(); // wait for play menu to open
-      // Variant we set previously should be preselected
-      expect(find.text('Atomic'), findsOneWidget);
-    });
   });
 
   group('Analysis Tree View', () {
-    Future<void> buildTree(
-      WidgetTester tester,
-      String pgn,
-      PgnTreeDisplayMode displayMode, {
-      AnalysisOptions? options,
-      MockClient? mockClient,
-    }) async {
+    Future<void> buildTree(WidgetTester tester, String pgn, PgnTreeDisplayMode displayMode) async {
       final app = await makeTestProviderScopeApp(
         tester,
         defaultPreferences: {
@@ -568,22 +420,14 @@ void main() {
           ),
         },
         home: AnalysisScreen(
-          options:
-              options ??
-              AnalysisOptions.pgn(
-                id: const StringId('standalone'),
-                orientation: Side.white,
-                pgn: pgn,
-                isComputerAnalysisAllowed: false,
-                variant: Variant.standard,
-              ),
+          options: AnalysisOptions.pgn(
+            id: const StringId('standalone'),
+            orientation: Side.white,
+            pgn: pgn,
+            isComputerAnalysisAllowed: false,
+            variant: Variant.standard,
+          ),
         ),
-        overrides: {
-          if (mockClient != null)
-            lichessClientProvider: lichessClientProvider.overrideWith((ref) {
-              return LichessClient(mockClient, ref);
-            }),
-        },
       );
 
       await tester.pumpWidget(app);
@@ -1014,97 +858,6 @@ void main() {
         expect(find.text('...'), findsNWidgets(2));
       });
     });
-
-    testWidgets('Displays conditional premove lines saved on server', (tester) async {
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: 'e4 e5',
-              youAre: Side.white,
-              forecast: [
-                [SanMove('Nf3', Move.parse('g1f3')!), SanMove('Nc6', Move.parse('b8c6')!)].lock,
-              ].lock,
-            ),
-            200,
-          );
-        }
-        return mockResponse('', 404);
-      });
-
-      await buildTree(
-        tester,
-        '1. e4 e5 *',
-        PgnTreeDisplayMode.inlineNotation,
-        options: const AnalysisOptions.activeCorrespondenceGame(
-          orientation: Side.white,
-          gameFullId: kGameFullId,
-        ),
-        mockClient: mockClient,
-      );
-
-      // Wait for correspondence game to be loaded
-      await tester.pumpAndSettle();
-
-      expectSameLine(tester, ['1. e4', 'e5', '2. Nf3', 'Nc6']);
-    });
-
-    testWidgets('Regaining focus refreshes correspondence moves', (tester) async {
-      var liveGamePgn = 'e4 e5';
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: liveGamePgn,
-              youAre: Side.black,
-              forecast: const IList.empty(),
-            ),
-            200,
-          );
-        }
-        return mockResponse('', 404);
-      });
-
-      await buildTree(
-        tester,
-        '1. e4 e5 *',
-        PgnTreeDisplayMode.inlineNotation,
-        options: const AnalysisOptions.activeCorrespondenceGame(
-          orientation: Side.white,
-          gameFullId: kGameFullId,
-        ),
-        mockClient: mockClient,
-      );
-
-      await tester.pumpAndSettle();
-
-      // This will be added to the mainline
-      await playMove(tester, 'd2', 'd4');
-      await playMove(tester, 'e5', 'd4');
-
-      expectSameLine(tester, ['1. e4', 'e5', '2. d4', 'exd4']);
-
-      // The full sequence: the app installs [AppLifecycleListener]s, which assert on a transition
-      // the platform cannot make.
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-
-      liveGamePgn = 'e4 e5 Nf3 Nc6';
-
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-
-      // Wait for API call to refresh game and tree to be updated
-      await tester.pumpAndSettle();
-
-      // 2. Nf3 Nc6 should have been added and promoted to mainline
-      expectSameLine(tester, ['1. e4', 'e5', '2. Nf3', 'Nc6']);
-
-      // This is now a sideline
-      expectSameLine(tester, ['2. d4', 'exd4']);
-    });
   });
 
   // more engine evaluation test files are to be found in /test/view/engine/
@@ -1533,827 +1286,47 @@ void main() {
     const String castlingSetupPgn =
         '1. e4 e5 2. Nf3 Nf6 3. Bc4 Bc5 4. d3 d6 5. Bd2 Bd7 6. Nc3 Nc6 7. Qe2 Qe7';
 
-    for (final castlingMethod in CastlingMethod.values) {
-      testWidgets('respect castling preference ($castlingMethod)', (tester) async {
-        final app = await makeTestProviderScopeApp(
-          tester,
-          defaultPreferences: {
-            PrefCategory.board.storageKey: jsonEncode(
-              BoardPrefs.defaults.copyWith(castlingMethod: castlingMethod).toJson(),
-            ),
-          },
-          home: const AnalysisScreen(
-            options: AnalysisOptions.pgn(
-              id: StringId('standalone'),
-              orientation: Side.white,
-              pgn: castlingSetupPgn,
-              isComputerAnalysisAllowed: false,
-              variant: Variant.standard,
-              initialMoveCursor: 14,
-            ),
-          ),
-        );
-
-        await tester.pumpWidget(app);
-
-        expect(boardHasPiece(tester, Square.e1, Piece.whiteKing), isTrue);
-
-        final boardRect = tester.getRect(find.byType(Chessboard));
-        await tester.tapAt(squareOffset(Square.e1, boardRect));
-        await tester.pump();
-
-        final validMoves = getBoardValidMoves(tester);
-        switch (castlingMethod) {
-          case CastlingMethod.kingOverRook:
-            // kingOverRook acts as either kingTwoSquares or kingOverRook
-            expect(validMoves.contains(Square.f1), isTrue);
-            expect(validMoves.contains(Square.g1), isTrue);
-            expect(validMoves.contains(Square.h1), isTrue);
-            expect(validMoves.contains(Square.c1), isTrue);
-            expect(validMoves.contains(Square.d1), isTrue);
-            expect(validMoves.contains(Square.a1), isTrue);
-          case CastlingMethod.kingTwoSquares:
-            expect(validMoves.contains(Square.f1), isTrue);
-            expect(validMoves.contains(Square.g1), isTrue);
-            expect(validMoves.contains(Square.h1), isFalse);
-            expect(validMoves.contains(Square.c1), isTrue);
-            expect(validMoves.contains(Square.d1), isTrue);
-            expect(validMoves.contains(Square.a1), isFalse);
-        }
-      });
-    }
-
-    for (final castlingMethod in CastlingMethod.values) {
-      testWidgets('Chess960 castling: $castlingMethod', (tester) async {
-        final app = await makeTestProviderScopeApp(
-          tester,
-          defaultPreferences: {
-            PrefCategory.board.storageKey: jsonEncode(
-              BoardPrefs.defaults.copyWith(castlingMethod: castlingMethod).toJson(),
-            ),
-          },
-          home: AnalysisScreen(
-            key: ValueKey(castlingMethod),
-            options: const AnalysisOptions.pgn(
-              id: StringId('standalone'),
-              orientation: Side.white,
-              pgn: castlingSetupPgn,
-              isComputerAnalysisAllowed: false,
-              variant: Variant.chess960,
-              initialMoveCursor: 14,
-            ),
-          ),
-        );
-
-        await tester.pumpWidget(app);
-
-        final boardRect = tester.getRect(find.byType(Chessboard));
-        await tester.tapAt(squareOffset(Square.e1, boardRect));
-
-        await tester.pump();
-
-        // in chess960, castling is only king over rook, no matter the preference
-        final validMoves = getBoardValidMoves(tester);
-        expect(validMoves.contains(Square.f1), isTrue);
-        expect(validMoves.contains(Square.g1), isFalse);
-        expect(validMoves.contains(Square.h1), isTrue);
-        expect(validMoves.contains(Square.c1), isFalse);
-        expect(validMoves.contains(Square.d1), isTrue);
-        expect(validMoves.contains(Square.a1), isTrue);
-      });
-    }
-  });
-  testWidgets('saves and restores root and path when navigating away and back', (tester) async {
-    // open from More tab and navigate to board analysis
-    final app = await makeTestProviderScopeApp(
-      tester,
-      home: const MoreTabScreen(),
-      defaultPreferences: {
-        PrefCategory.engineEvaluation.storageKey: jsonEncode(
-          EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
-        ),
-      },
-    );
-
-    await tester.pumpWidget(app);
-
-    // Tap on "Analysis" button in More tab
-    await tester.tap(find.text('Analysis board'));
-    await tester.pumpAndSettle();
-
-    // Change variant to Racing Kings to verify that variant is also saved/restored correctly
-    await tester.tap(find.bySemanticsLabel('Menu'));
-    await tester.pumpAndSettle(); // wait for menu to open
-    await tester.tap(find.text('Variant'));
-    await tester.pumpAndSettle(); // wait for variant selection dialog to open
-    await tester.ensureVisible(find.textContaining('Racing Kings'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Racing Kings'));
-    await tester.pumpAndSettle(); // wait for variant to change
-
-    // Make some moves
-    await playMove(tester, 'e2', 'd4');
-    await playMove(tester, 'a2', 'a3');
-    await playMove(tester, 'h2', 'g3');
-
-    // Verify we made the moves
-    expect(find.textContaining('Nd4'), findsOneWidget);
-    expect(find.textContaining('Ka3'), findsOneWidget);
-    expect(find.textContaining('Kg3'), findsOneWidget);
-
-    // go back a move
-    await tester.tap(find.byKey(const Key('goto-previous')));
-    await tester.pump();
-
-    expect(boardHasPiece(tester, Square.d4, Piece.whiteKnight), isTrue);
-    expect(boardHasPiece(tester, Square.a3, Piece.blackKing), isTrue);
-    expect(boardHasPiece(tester, Square.g3, Piece.whiteKing), isFalse);
-
-    // Navigate back to More tab
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-
-    // Verify we're back at More tab
-    expect(find.text('Tools'), findsOneWidget);
-
-    // Navigate to board analysis again
-    await tester.tap(find.text('Analysis board'));
-    await tester.pumpAndSettle();
-
-    // Verify moves are still present and session was restored
-    expect(find.textContaining('Nd4'), findsOneWidget);
-    expect(find.textContaining('Ka3'), findsOneWidget);
-    expect(find.textContaining('Kg3'), findsOneWidget);
-
-    // Verify board state is correct
-    expect(boardHasPiece(tester, Square.d4, Piece.whiteKnight), isTrue);
-    expect(boardHasPiece(tester, Square.a3, Piece.blackKing), isTrue);
-    expect(boardHasPiece(tester, Square.g3, Piece.whiteKing), isFalse);
-  });
-  testWidgets('Clear moves clears standalone analysis', (tester) async {
-    // Open from More tab and navigate to board analysis
-    final app = await makeTestProviderScopeApp(
-      tester,
-      home: const MoreTabScreen(),
-      defaultPreferences: {
-        PrefCategory.engineEvaluation.storageKey: jsonEncode(
-          EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
-        ),
-      },
-    );
-
-    await tester.pumpWidget(app);
-
-    // Open analysis board
-    await tester.tap(find.text('Analysis board'));
-    await tester.pumpAndSettle();
-
-    // Make some moves
-    await playMove(tester, 'e2', 'e4');
-    await playMove(tester, 'e7', 'e5');
-    await playMove(tester, 'f2', 'f4');
-
-    // Verify we made the moves
-    expect(find.textContaining('f4'), findsOneWidget);
-    expect(boardHasPiece(tester, Square.f4, Piece.whitePawn), isTrue);
-
-    //open menu
-    await tester.tap(find.byIcon(Icons.menu));
-    await tester.pump();
-
-    await tester.tap(find.text('Clear moves'));
-    await tester.pump();
-
-    //verify moves are cleared
-    expect(find.textContaining('e4'), findsNothing);
-    expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isFalse);
-
-    // Navigate back to More tab
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-
-    // Verify we're back at More tab
-    expect(find.text('Tools'), findsOneWidget);
-
-    // Navigate to board analysis again
-    await tester.tap(find.text('Analysis board'));
-    await tester.pumpAndSettle();
-
-    // Verify moves are no longer present and analysis was cleared
-    expect(find.textContaining('e4'), findsNothing);
-    expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isFalse);
-  });
-
-  testWidgets('Opening a position from board editor overwrites saved standalone analysis', (
-    tester,
-  ) async {
-    // Open from More tab and navigate to board analysis
-    final app = await makeTestProviderScopeApp(
-      tester,
-      home: const MoreTabScreen(),
-      defaultPreferences: {
-        PrefCategory.engineEvaluation.storageKey: jsonEncode(
-          EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
-        ),
-      },
-    );
-
-    await tester.pumpWidget(app);
-
-    // Open analysis board
-    await tester.tap(find.text('Analysis board'));
-    await tester.pumpAndSettle();
-
-    // Make some moves
-    await playMove(tester, 'e2', 'e4');
-    await playMove(tester, 'e7', 'e5');
-    await playMove(tester, 'f2', 'f4');
-
-    // Verify we made the moves
-    expect(find.textContaining('f4'), findsOneWidget);
-    expect(boardHasPiece(tester, Square.f4, Piece.whitePawn), isTrue);
-
-    // Navigate back to More tab
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-
-    // Verify we're back at More tab
-    expect(find.text('Tools'), findsOneWidget);
-
-    // Navigate to board editor
-    await tester.tap(find.text('Board editor'));
-    await tester.pumpAndSettle();
-
-    //make moves that result in a different position than the previous analysis
-    await dragFromTo(tester, 'd2', 'd4');
-    await dragFromTo(tester, 'd7', 'd5');
-
-    //Open analysis from editor
-    expect(findByTooltip('Analysis board'), findsOneWidget);
-    await tester.tap(findByTooltip('Analysis board'));
-    await tester.pumpAndSettle();
-
-    // Verify board state is correct and previous analysis was overwritten
-    expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
-    expect(boardHasPiece(tester, Square.d5, Piece.blackPawn), isTrue);
-    expect(boardHasPiece(tester, Square.f4, Piece.whitePawn), isFalse);
-  });
-
-  group('conditional premoves', () {
-    testWidgets('no conditional premove tab for standalone analysis', (tester) async {
+    Future<Set<Square>> kingMoves(WidgetTester tester, Variant variant) async {
       final app = await makeTestProviderScopeApp(
         tester,
         home: AnalysisScreen(
           options: AnalysisOptions.pgn(
             id: const StringId('standalone'),
             orientation: Side.white,
-            pgn: sanMoves,
+            pgn: castlingSetupPgn,
             isComputerAnalysisAllowed: false,
-            variant: Variant.standard,
+            variant: variant,
+            initialMoveCursor: 14,
           ),
         ),
       );
-
       await tester.pumpWidget(app);
 
-      expect(find.bySemanticsLabel(RegExp('Moves played')), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('Opening explorer & tablebase')), findsOneWidget);
-
-      // Should not display the conditional premoves tab.
-      expect(find.bySemanticsLabel(RegExp('Conditional premoves')), findsNothing);
-    });
-
-    Future<void> switchToPremoveTab(WidgetTester tester) async {
-      // Wait for analysis tabs to be rendered if necessary
+      final boardRect = tester.getRect(find.byType(Chessboard));
+      await tester.tapAt(squareOffset(Square.e1, boardRect));
       await tester.pump();
-
-      await tester.tap(find.bySemanticsLabel(RegExp('Conditional premoves')));
-
-      // Wait for premove tab to open
-      await tester.pumpAndSettle();
+      return getBoardValidMoves(tester);
     }
 
-    void expectPremoveLineAddable(WidgetTester tester) {
-      expect(find.text('Play a variation to create conditional premoves'), findsNothing);
-      expect(find.text('Add current variation'), findsOneWidget);
-    }
-
-    void expectNoPremoveLineAddable(WidgetTester tester) {
-      expect(find.text('Play a variation to create conditional premoves'), findsOneWidget);
-      expect(find.text('Add current variation'), findsNothing);
-    }
-
-    const kingsPawnGameForeast = [
-      {
-        'ply': 1,
-        'san': 'e4',
-        'uci': 'e2e4',
-        'fen': 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
-      },
-      {
-        'ply': 2,
-        'san': 'e5',
-        'uci': 'e7e5',
-        'fen': 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
-      },
-    ];
-
-    const queensPawnGameForecast = [
-      {
-        'ply': 1,
-        'san': 'd4',
-        'uci': 'd2d4',
-        'fen': 'rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1',
-      },
-      {
-        'ply': 2,
-        'san': 'd5',
-        'uci': 'd7d5',
-        'fen': 'rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2',
-      },
-    ];
-
-    testWidgets("Can add and remove premove lines on opponent's turn", (tester) async {
-      Set<List<Map<String, dynamic>>>? lastForecastJsonRequest;
-
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          if (request.method == 'POST') {
-            lastForecastJsonRequest = (jsonDecode(request.body) as List<dynamic>)
-                .map(
-                  (steps) => (steps as List<dynamic>)
-                      .map((step) => step as Map<String, dynamic>)
-                      .toList(growable: false),
-                )
-                .toSet();
-            return mockResponse('', 200);
-          } else {
-            return mockResponse(
-              makeCorrespondenceGameJsonWithForecast(
-                pgn: '',
-                forecast: [
-                  [SanMove('e4', Move.parse('e2e4')!), SanMove('e5', Move.parse('e7e5')!)].lock,
-                ].lock,
-                youAre: Side.black,
-              ),
-              200,
-            );
-          }
-        }
-        return mockResponse('', 404);
-      });
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
-            gameFullId: kGameFullId,
-          ),
-        ),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
-            return LichessClient(mockClient, ref);
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      await switchToPremoveTab(tester);
-
-      // Should display the initial premove line stored on the server
-      expect(find.text('1. e4 e5'), findsOneWidget);
-
-      expectNoPremoveLineAddable(tester);
-
-      // We are black, so this is not a valid premove line yet
-      await playMove(tester, 'd2', 'd4');
-      expectNoPremoveLineAddable(tester);
-
-      // Now this should be addable as a premove line
-      await playMove(tester, 'd7', 'd5');
-      expectPremoveLineAddable(tester);
-
-      await tester.tap(find.text('Add current variation'));
-
-      // Wait for network request to be sent and UI to be updated
-      await tester.pumpAndSettle();
-
-      expect(find.text('1. e4 e5'), findsOneWidget);
-      expect(find.text('1. d4 d5'), findsOneWidget);
-
-      // We've added the line, so should not display the "add" button anymore
-      expectNoPremoveLineAddable(tester);
-
-      expect(lastForecastJsonRequest, {queensPawnGameForecast, kingsPawnGameForeast});
-
-      expect(find.byIcon(CupertinoIcons.delete), findsNWidgets(2));
-
-      // Newly added forecast appear at the top (to ensure they are visible),
-      // so tapping the first one should delete the queens pawn game forecast
-      await tester.tap(find.byIcon(CupertinoIcons.delete).first);
-
-      expect(lastForecastJsonRequest, {kingsPawnGameForeast});
-
-      // Wait for network request to be sent and UI to be updated
-      await tester.pumpAndSettle();
-
-      expect(find.byIcon(CupertinoIcons.delete), findsOneWidget);
-
-      await tester.tap(find.byIcon(CupertinoIcons.delete));
-
-      expect(lastForecastJsonRequest, isEmpty);
+    testWidgets('by moving the king two squares or over the rook', (tester) async {
+      final validMoves = await kingMoves(tester, Variant.standard);
+      for (final square in [Square.f1, Square.g1, Square.h1, Square.c1, Square.d1, Square.a1]) {
+        expect(validMoves.contains(square), isTrue);
+      }
     });
 
-    testWidgets('Can add premove lines on our turn', (tester) async {
-      String? playedMoveUci;
-      Set<List<Map<String, dynamic>>>? lastForecastJsonRequest;
-
-      final mockClient = MockClient((request) {
-        if (request.url.path.startsWith('/game/$kGameFullId/forecasts/') &&
-            request.method == 'POST') {
-          lastForecastJsonRequest = (jsonDecode(request.body) as List<dynamic>)
-              .map(
-                (steps) => (steps as List<dynamic>)
-                    .map((step) => step as Map<String, dynamic>)
-                    .toList(growable: false),
-              )
-              .toSet();
-          playedMoveUci = request.url.pathSegments.last;
-          return mockResponse('', 200);
-        } else if (request.url.path == '/game/$kGameFullId/forecasts' && request.method == 'GET') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: '',
-              youAre: Side.white,
-              forecast: const IList.empty(),
-            ),
-            200,
-          );
-        }
-        return mockResponse('', 404);
-      });
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
-            gameFullId: kGameFullId,
-          ),
-        ),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
-            return LichessClient(mockClient, ref);
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      await switchToPremoveTab(tester);
-
-      expectNoPremoveLineAddable(tester);
-
-      await playMove(tester, 'e2', 'e4');
-      expectPremoveLineAddable(tester);
-
-      await tester.tap(find.text('Add current variation'));
-      // Wait for variation to be saved and "play move" button to appear
-      await tester.pumpAndSettle();
-
-      expect(find.text('Play e4'), findsOneWidget);
-      expect(find.text('No conditional premoves'), findsOneWidget);
-
-      await playMove(tester, 'e7', 'e5');
-      // Can't add a premove line here yet, we haven't played a response to e7 yet
-      expectNoPremoveLineAddable(tester);
-
-      await playMove(tester, 'g1', 'f3');
-      expectPremoveLineAddable(tester);
-
-      // Save the variation (1. e4 e5 2. Nc3) - Since it's our turn, this will NOT post a API request
-      await tester.tap(find.text('Add current variation'));
-      // Wait for variation to be saved and "play move" button to appear
-      await tester.pumpAndSettle();
-
-      expect(playedMoveUci, isNull);
-      expect(lastForecastJsonRequest, isNull);
-
-      expect(find.text('Play e4'), findsOneWidget);
-      expect(find.text('and save 1 premove line'), findsOneWidget);
-
-      // Go back to starting position
-      await tester.tap(find.byKey(const Key('goto-previous')));
-      await tester.pumpAndSettle(); // Wait for board to update
-      await tester.tap(find.byKey(const Key('goto-previous')));
-      await tester.pumpAndSettle(); // Wait for board to update
-      await tester.tap(find.byKey(const Key('goto-previous')));
-      await tester.pumpAndSettle(); // Wait for board to update
-
-      // Save Queen's Gambit as another premove line
-      await playMove(tester, 'd2', 'd4');
-      await playMove(tester, 'd7', 'd5');
-      await playMove(tester, 'c2', 'c4');
-
-      await tester.tap(find.text('Add current variation'));
-      // Wait for variation to be saved and "play move" button to appear
-      await tester.pumpAndSettle();
-
-      // Should still not post anything until we actually play our first move
-      expect(playedMoveUci, isNull);
-      expect(lastForecastJsonRequest, isNull);
-
-      // Go back to 1. d2
-      await tester.tap(find.byKey(const Key('goto-previous')));
-      await tester.pumpAndSettle(); // Wait for board to update
-      await tester.tap(find.byKey(const Key('goto-previous')));
-      await tester.pumpAndSettle(); // Wait for board to update
-
-      await playMove(tester, 'g8', 'f6');
-      await playMove(tester, 'c2', 'c4');
-
-      await tester.tap(find.text('Add current variation'));
-      // Wait for varation to be saved and "play move" button text to be updated
-      await tester.pumpAndSettle();
-
-      expect(find.text('Play d4'), findsOneWidget);
-      expect(find.text('and save 2 premove lines'), findsOneWidget);
-
-      // Now play d4, which should save (1...d5 2. c4) and (1...Nf6 2. c4) as premove lines
-      await tester.tap(find.text('Play d4'));
-
-      // wait for confirm dialog to appear
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('OK'));
-
-      expect(playedMoveUci, 'd2d4');
-      expect(lastForecastJsonRequest, {
-        [
-          {
-            'ply': 2,
-            'san': 'd5',
-            'uci': 'd7d5',
-            'fen': 'rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2',
-          },
-          {
-            'ply': 3,
-            'san': 'c4',
-            'uci': 'c2c4',
-            'fen': 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2',
-          },
-        ],
-        [
-          {
-            'ply': 2,
-            'san': 'Nf6',
-            'uci': 'g8f6',
-            'fen': 'rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2',
-          },
-          {
-            'ply': 3,
-            'san': 'c4',
-            'uci': 'c2c4',
-            'fen': 'rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2',
-          },
-        ],
-      });
-    });
-
-    testWidgets('Tapping a premove line jumps to its final position', (tester) async {
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: '',
-              youAre: Side.black,
-              forecast: [
-                [SanMove('e4', Move.parse('e2e4')!), SanMove('e5', Move.parse('e7e5')!)].lock,
-              ].lock,
-            ),
-            200,
-          );
-        }
-        return mockResponse('', 404);
-      });
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
-            gameFullId: kGameFullId,
-          ),
-        ),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
-            return LichessClient(mockClient, ref);
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      await switchToPremoveTab(tester);
-
-      // Should be in starting position
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isTrue);
-
-      await tester.tap(find.text('1. e4 e5'));
-
-      // Wait for board to update
-      await tester.pumpAndSettle();
-
-      // Should switch to the final position of the premove line (1. e4 e5)
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isFalse);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isFalse);
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
-    });
-
-    testWidgets('New move by opponent updates premove lines', (tester) async {
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: '',
-              youAre: Side.black,
-              forecast: [
-                [
-                  SanMove('e4', Move.parse('e2e4')!),
-                  SanMove('e5', Move.parse('e7e5')!),
-                  SanMove('Nf3', Move.parse('g1f3')!),
-                  SanMove('Nc6', Move.parse('b8c6')!),
-                ].lock,
-                [
-                  SanMove('e4', Move.parse('e2e4')!),
-                  SanMove('e5', Move.parse('e7e5')!),
-                  SanMove('Bc4', Move.parse('f1c4')!),
-                  SanMove('Nf6', Move.parse('g8f6')!),
-                ].lock,
-                [
-                  SanMove('d4', Move.parse('d2d4')!),
-                  SanMove('d5', Move.parse('d7d5')!),
-                  SanMove('c4', Move.parse('c2c4')!),
-                  SanMove('e6', Move.parse('e7e6')!),
-                ].lock,
-              ].lock,
-            ),
-            200,
-          );
-        }
-        return mockResponse('', 404);
-      });
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
-            gameFullId: kGameFullId,
-          ),
-        ),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
-            return LichessClient(mockClient, ref);
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      await switchToPremoveTab(tester);
-
-      expect(find.text('1. e4 e5 2. Nf3 Nc6'), findsOneWidget);
-      expect(find.text('1. e4 e5 2. Bc4 Nf6'), findsOneWidget);
-      expect(find.text('1. d4 d5 2. c4 e6'), findsOneWidget);
-
-      // Opponent plays e4
-      sendServerSocketMessages(AnalysisController.socketUri, [
-        '{"t": "fen", "d": {"id": "${kGameFullId.gameId.value}", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR", "lm": "e2e4", "wc": 0, "bc": 0}  }',
-      ]);
-      // Wait for socket message to arrive and board to update
-      await tester.pumpAndSettle();
-
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isFalse);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-
-      // We've premoved e5, so the server will play this move for us
-      sendServerSocketMessages(AnalysisController.socketUri, [
-        '{"t": "fen", "d": {"id": "${kGameFullId.gameId.value}", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR", "lm": "e7e5", "wc": 0, "bc": 0}  }',
-      ]);
-      // Wait for socket message to arrive and board to update
-      await tester.pumpAndSettle();
-
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isFalse);
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
-
-      // Only lines that started with 1. e4 e5 should be kept
-      expect(find.text('2. Nf3 Nc6'), findsOneWidget);
-      expect(find.text('2. Bc4 Nf6'), findsOneWidget);
-
-      // This was the 1. d4 d5 line, it should have been discarded
-      expect(find.text('2. c4 e6'), findsNothing);
+    testWidgets('only by moving the king over the rook in Chess960', (tester) async {
+      final validMoves = await kingMoves(tester, Variant.chess960);
+      for (final square in [Square.f1, Square.h1, Square.d1, Square.a1]) {
+        expect(validMoves.contains(square), isTrue);
+      }
+      for (final square in [Square.g1, Square.c1]) {
+        expect(validMoves.contains(square), isFalse);
+      }
     });
   });
 }
 
 const gameResponse = '''
-{"id":"qVChCOTc","rated":false,"variant":"standard","speed":"blitz","perf":"blitz","createdAt":1673443822389,"lastMoveAt":1673444036416,"status":"mate","players":{"white":{"aiLevel":1},"black":{"user":{"name":"veloce","patron":true,"id":"veloce"},"rating":1435,"provisional":true}},"winner":"black","opening":{"eco":"C20","name":"King's Pawn Game: Wayward Queen Attack, Kiddie Countergambit","ply":4},"moves":"e4 e5 Qh5 Nf6 Qxe5+ Be7 b3 d6 Qb5+ Bd7 Qxb7 Nc6 Ba3 Rb8 Qa6 Nxe4 Bb2 O-O Nc3 Nb4 Nf3 Nxa6 Nd5 Nb4 Nxe7+ Qxe7 Nd4 Qf6 f4 Qe7 Ke2 Ng3+ Kd1 Nxh1 Bc4 Nf2+ Kc1 Qe1#","clocks":[18003,18003,17915,17627,17771,16691,17667,16243,17475,15459,17355,14779,17155,13795,16915,13267,14771,11955,14451,10995,14339,10203,13899,9099,12427,8379,12003,7547,11787,6691,11355,6091,11147,5763,10851,5099,10635,4657],"clock":{"initial":180,"increment":0,"totalTime":180}}
+{"id":"qVChCOTc","rated":false,"variant":"standard","speed":"blitz","perf":"blitz","createdAt":1673443822389,"lastMoveAt":1673444036416,"status":"mate","players":{"white":{"aiLevel":1},"black":{"name":"veloce","rating":1435,"provisional":true}},"winner":"black","opening":{"eco":"C20","name":"King's Pawn Game: Wayward Queen Attack, Kiddie Countergambit","ply":4},"moves":"e4 e5 Qh5 Nf6 Qxe5+ Be7 b3 d6 Qb5+ Bd7 Qxb7 Nc6 Ba3 Rb8 Qa6 Nxe4 Bb2 O-O Nc3 Nb4 Nf3 Nxa6 Nd5 Nb4 Nxe7+ Qxe7 Nd4 Qf6 f4 Qe7 Ke2 Ng3+ Kd1 Nxh1 Bc4 Nf2+ Kc1 Qe1#","clocks":[18003,18003,17915,17627,17771,16691,17667,16243,17475,15459,17355,14779,17155,13795,16915,13267,14771,11955,14451,10995,14339,10203,13899,9099,12427,8379,12003,7547,11787,6691,11355,6091,11147,5763,10851,5099,10635,4657],"clock":{"initial":180,"increment":0,"totalTime":180}}
 ''';
-
-const kGameFullId = GameFullId('qVChCOTc1234');
-
-String makeCorrespondenceGameJsonWithForecast({
-  required Side youAre,
-  required String pgn,
-  required CorrespondenceForecast forecast,
-}) {
-  final forecastJson = jsonEncode(
-    forecast
-        .map(
-          (line) => line
-              // Server also sends ply and fen, but we don't use them in the app,
-              // so don't bother including them here
-              .mapIndexed((i, move) => {'san': move.san, 'uci': move.move.uci})
-              .toList(growable: false),
-        )
-        .toList(growable: false),
-  );
-
-  return '''
-{
-  "youAre": "${youAre.name}",
-  "game": {
-    "id": "${kGameFullId.gameId.value}",
-      "variant": {
-        "key": "standard",
-        "name": "Standard",
-        "short": "Std"
-      },
-      "speed": "correspondence",
-      "perf": "correspondence",
-      "rated": false,
-      "source": "ai",
-      "status": {
-        "id": 20,
-        "name": "started"
-      },
-      "createdAt": 1685698678928,
-      "pgn": "$pgn"
-  },
-  "forecast": {
-    "_id": "w48wCvjwDKff",
-    "steps": $forecastJson,
-    "date": 1750526972246
-  },
-  "white": {
-    "user": {
-      "name": "thibault",
-      "patron": true,
-      "patronColor": 1,
-      "id": "thibault"
-    },
-    "rating": 1806,
-    "provisional": true,
-    "onGame": true
-  },
-  "black": {
-    "aiLevel": 2,
-    "onGame": true
-  },
-  "socket": 4,
-  "clock": {
-    "running": true,
-    "initial": 600,
-    "increment": 30,
-    "white": 149.05,
-    "black": 775.94,
-    "emerg": 60,
-    "moretime": 15
-  },
-  "expiration": {
-    "idleMillis": 245,
-    "millisToMove": 30000
-  }
-}
-''';
-}
-
-Future<void> dragFromTo(WidgetTester tester, String from, String to) async {
-  final fromOffset = editorSquareOffset(tester, Square.fromName(from));
-  await tester.dragFrom(fromOffset, editorSquareOffset(tester, Square.fromName(to)) - fromOffset);
-  await tester.pumpAndSettle();
-}
-
-Offset editorSquareOffset(WidgetTester tester, Square square) {
-  final editor = find.byType(ChessboardEditor);
-  final squareSize = tester.getSize(editor).width / 8;
-
-  return tester.getTopLeft(editor) +
-      Offset(
-        square.file.value * squareSize + squareSize / 2,
-        (7 - square.rank.value) * squareSize + squareSize / 2,
-      );
-}

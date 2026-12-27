@@ -2,15 +2,13 @@ import 'package:collection/collection.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine_repository.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
+import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -42,12 +40,9 @@ class _EngineLinesState() extends ConsumerState<EngineLines> {
     // save the last eval to display when the current eval is not yet available to avoid flickering
     if (eval != null) lastEval = eval;
 
-    final isExternal = ref.watch(chosenExternalEngineProvider(widget.filters.context)) != null;
-
     final emptyLines = List.filled(numEvalLines, const Engineline.empty());
 
-    // an external engine is too slow for the last eval to stand in for the next one
-    final evalOrLastEval = eval ?? (isExternal ? null : lastEval);
+    final evalOrLastEval = eval ?? lastEval;
 
     final content =
         widget.analysisState.currentPosition?.isGameOver != false &&
@@ -64,24 +59,6 @@ class _EngineLinesState() extends ConsumerState<EngineLines> {
                       ),
                     )
                     .toList()
-              : isExternal
-              ? <Widget>[
-                  SizedBox(
-                    height: kEngineLineHeight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(2.0),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          evaluation.engine is AsyncError
-                              ? context.l10n.engineFailed
-                              : context.l10n.loadingEngine,
-                          style: TextStyle(color: textShade(context, 0.8)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ]
               : emptyLines);
 
     if (content.length < numEvalLines) {
@@ -116,9 +93,7 @@ class Engineline extends ConsumerWidget {
       return const SizedBox(height: kEngineLineHeight, child: SizedBox.shrink());
     }
 
-    final pieceNotation = ref
-        .watch(pieceNotationProvider)
-        .maybeWhen(data: (value) => value, orElse: () => defaultAccountPreferences.pieceNotation);
+    final pieceNotation = ref.watch(pieceNotationProvider).value;
 
     final lineBuffer = StringBuffer();
     int ply = fromPosition.ply + 1;

@@ -4,50 +4,33 @@ import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override, ProviderOrFamily;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:l10n_esperanto/l10n_esperanto.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
-import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/db/database.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/auth/auth_storage.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/engine/engine_factory.dart';
-import 'package:lichess_mobile/src/model/engine/thinking_time.dart';
-import 'package:lichess_mobile/src/model/game/game_live_activity.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
-import 'package:lichess_mobile/src/network/aggregator.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
-import 'package:lichess_mobile/src/service/notification_service.dart';
 import 'package:lichess_mobile/src/service/opening_service.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
-import 'package:lichess_mobile/src/service/weights_service.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart'
-    show rootNavRouteStackObserver, tabNavigatorObservers;
 import 'package:lichess_mobile/src/utils/riverpod.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart' show usePinnedNavBar;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassNavigationShell;
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import 'binding.dart';
 import 'model/engine/fake_engine.dart';
-import 'model/game/fake_game_live_activity_channel.dart';
-import 'model/notifications/fake_notification_display.dart';
 import 'network/fake_http_client_factory.dart';
 import 'network/fake_websocket_channel.dart';
 import 'service/fake_opening_service.dart';
 import 'service/fake_sound_service.dart';
-import 'service/fake_weights_service.dart';
 import 'test_helpers.dart';
 import 'utils/fake_connectivity.dart';
 
@@ -66,14 +49,12 @@ final offlineClient = MockClient((request) {
 /// It will be wrapped in a [MaterialApp] to simulate a simple app.
 ///
 /// The [overrides] parameter can be used to override any provider in the app.
-/// The [authUser] parameter can be used to set the initial user authUser state.
 /// The [defaultPreferences] parameter can be used to set the initial shared preferences.
 /// The [surfaceSize] parameter can be used to simulate a device with a specific screen size.
 Future<Widget> makeTestProviderScopeApp(
   WidgetTester tester, {
   required Widget home,
   Map<ProviderOrFamily, Override>? overrides,
-  AuthUser? authUser,
   Map<String, Object>? defaultPreferences,
   Size surfaceSize = kTestSurfaceSize,
 }) {
@@ -81,7 +62,6 @@ Future<Widget> makeTestProviderScopeApp(
     tester,
     child: _FakeApp(home: home),
     overrides: overrides,
-    authUser: authUser,
     defaultPreferences: defaultPreferences,
     surfaceSize: surfaceSize,
   );
@@ -103,7 +83,7 @@ class _FakeAppState() extends ConsumerState<_FakeApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      // Mirror production (see app.dart): [AppLocalizations.localizationsDelegates] would pull in
+      // Mirror production (see chessdotstock_app.dart): [AppLocalizations.localizationsDelegates] would pull in
       // the `flutter_localizations` delegates, which localize the Flutter material and cupertino
       // libraries rather than the `material_ui` and `cupertino_ui` ones the app is built with.
       // Using them here would hide from tests any code that wrongly depends on Flutter's own
@@ -114,13 +94,10 @@ class _FakeAppState() extends ConsumerState<_FakeApp> {
         MaterialLocalizationsEo.delegate,
         CupertinoLocalizationsEo.delegate,
       ],
-      // Mirror production (see app.dart): the app bar buttons of the routes are pinned.
+      // Mirror production (see chessdotstock_app.dart): the app bar buttons of the routes are pinned.
       builder: (context, child) =>
           GlassNavigationShell(enabled: usePinnedNavBar(context), child: child!),
       home: widget.home,
-      // Mirror production (see app.dart) so navigation logic relying on the
-      // route stack observer behaves the same in tests.
-      navigatorObservers: [rootNavRouteStackObserver],
     );
   }
 }
@@ -132,7 +109,6 @@ Future<Widget> makeOfflineTestProviderScope(
   WidgetTester tester, {
   required Widget child,
   Map<ProviderOrFamily, Override>? overrides,
-  AuthUser? authUser,
   Map<String, Object>? defaultPreferences,
 }) => makeTestProviderScope(
   tester,
@@ -143,7 +119,6 @@ Future<Widget> makeOfflineTestProviderScope(
     }),
     ...?overrides,
   },
-  authUser: authUser,
   defaultPreferences: defaultPreferences,
 );
 
@@ -154,13 +129,11 @@ Future<Widget> makeOfflineTestProviderScope(
 /// by [surfaceSize] (which default to [kTestSurfaceSize]).
 ///
 /// The [overrides] parameter can be used to override any provider in the app.
-/// The [authUser] parameter can be used to set the initial user authUser state.
 /// The [defaultPreferences] parameter can be used to set the initial shared preferences.
 Future<Widget> makeTestProviderScope(
   WidgetTester tester, {
   required Widget child,
   Map<ProviderOrFamily, Override>? overrides,
-  AuthUser? authUser,
   Map<String, Object>? defaultPreferences,
   Size surfaceSize = kTestSurfaceSize,
   Key? key,
@@ -168,17 +141,6 @@ Future<Widget> makeTestProviderScope(
   final binding = TestLichessBinding.ensureInitialized();
 
   addTearDown(binding.reset);
-
-  rootNavRouteStackObserver.clear();
-  addTearDown(rootNavRouteStackObserver.clear);
-  void clearTabNavigatorObservers() {
-    for (final observer in tabNavigatorObservers.values) {
-      observer.clear();
-    }
-  }
-
-  clearTabNavigatorObservers();
-  addTearDown(clearTabNavigatorObservers);
 
   await tester.binding.setSurfaceSize(surfaceSize);
   addTearDown(() {
@@ -204,11 +166,6 @@ Future<Widget> makeTestProviderScope(
     defaultPreferences != null ? {...defaultTestPrefs, ...defaultPreferences} : defaultTestPrefs,
   );
 
-  FlutterSecureStorage.setMockInitialValues({
-    kSRIStorageKey: 'test',
-    if (authUser != null) kAuthStorageKey: jsonEncode(authUser.toJson()),
-  });
-
   final flutterTestOnError = FlutterError.onError!;
 
   void ignoreOverflowErrors(FlutterErrorDetails details) {
@@ -232,20 +189,8 @@ Future<Widget> makeTestProviderScope(
   FlutterError.onError = ignoreOverflowErrors;
 
   final Map<ProviderOrFamily, Override> overrideMap = {
-    notificationDisplayProvider: notificationDisplayProvider.overrideWith((ref) {
-      return FakeNotificationDisplay();
-    }),
-    databaseProvider: databaseProvider.overrideWith((ref) async {
-      final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
-      ref.onDispose(testDb.close);
-      return testDb;
-    }),
     httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
       return FakeHttpClientFactory(() => mockClient);
-    }),
-    aggregatorProvider: aggregatorProvider.overrideWith((ref) {
-      // Use a zero aggregation interval to disable aggregation for tests.
-      return Aggregator(ref.watch(lichessClientProvider), aggregationInterval: Duration.zero);
     }),
     webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith((ref) {
       return defaultFakeWebSocketChannelFactory;
@@ -261,18 +206,7 @@ Future<Widget> makeTestProviderScope(
     engineFactoryProvider: engineFactoryProvider.overrideWith(
       (ref) => EngineFactory(connect: (spec) => fakeEngine.connect(spec)),
     ),
-    // No disk and no asset bundle behind the Maia networks: only the bundled one is there, which
-    // is what a device that has never downloaded one looks like.
-    maiaWeightsServiceProvider: maiaWeightsServiceProvider.overrideWithValue(
-      FakeMaiaWeightsService(),
-    ),
-    // Otherwise every engine move in the suite would wait out a human-looking think.
-    thinkingTimeProvider: thinkingTimeProvider.overrideWithValue(const ThinkingTime.instant()),
-    showRatingsPrefProvider: showRatingsPrefProvider.overrideWith((ref) => ShowRatings.yes),
     soundServiceProvider: soundServiceProvider.overrideWithValue(FakeSoundService()),
-    gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
-      FakeGameLiveActivityChannel(),
-    ),
     openingServiceProvider: openingServiceProvider.overrideWithValue(const FakeOpeningService()),
     preloadedDataProvider: preloadedDataProvider.overrideWith((ref) {
       return (
@@ -292,11 +226,8 @@ Future<Widget> makeTestProviderScope(
           'identifierForVendor': 'test',
           'isPhysicalDevice': true,
         }),
-        authUser: authUser,
         engineMaxMemoryInMb: 256,
-        appDocumentsDirectory: null,
         appSupportDirectory: null,
-        imageCacheDirectory: null,
       );
     }),
     ...?overrides,

@@ -127,6 +127,4 @@ sealed class const MaterialDiff._() with _$MaterialDiff {
       ),
     );
   }
-
-  MaterialDiffSide bySide(Side side) => side == Side.black ? black : white;
 }

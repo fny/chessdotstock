@@ -31,11 +31,6 @@ class FakeStockfishNnueService() implements StockfishNnueService {
   }
 
   @override
-  Future<bool> hasOutdatedNNUEFiles() async {
-    return false;
-  }
-
-  @override
   Future<bool> hasNNUEFilesOnDisk() async {
     return true;
   }
@@ -73,11 +68,6 @@ class FakeStockfishNnueServiceUnavailable() implements StockfishNnueService {
   @override
   Future<bool> checkNNUEFile() async {
     return false;
-  }
-
-  @override
-  Future<bool> hasOutdatedNNUEFiles() async {
-    return true;
   }
 
   @override

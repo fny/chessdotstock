@@ -6,11 +6,9 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
-import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -25,11 +23,6 @@ class const GameSummaryTable({
   /// White and Black player's analysis summary
   required final PlayersAnalysis playersAnalysis,
 
-  /// White player's lichess user, when known
-  final LightUser? whiteUser,
-
-  /// Black player's lichess user, when known
-  final LightUser? blackUser,
   super.key,
 }) extends ConsumerWidget {
   @override
@@ -40,9 +33,7 @@ class const GameSummaryTable({
     final blackAnalysis = playersAnalysis.black;
 
     final bool usingCustomBackground = ref.watch(
-      generalPreferencesProvider.select(
-        (prefs) => prefs.backgroundImage != null || prefs.backgroundColor != null,
-      ),
+      generalPreferencesProvider.select((prefs) => prefs.backgroundColor != null),
     );
 
     Color? errorCountColor(String text, Color color) {
@@ -68,11 +59,11 @@ class const GameSummaryTable({
                   border: Border(bottom: BorderSide(color: Colors.grey)),
                 ),
                 children: [
-                  _SummaryPlayerName(.white, pgnHeaders, whiteUser),
+                  _SummaryPlayerName(.white, pgnHeaders),
                   Center(
                     child: Text(result, style: const TextStyle(fontWeight: .bold)),
                   ),
-                  _SummaryPlayerName(.black, pgnHeaders, blackUser),
+                  _SummaryPlayerName(.black, pgnHeaders),
                 ],
               ),
 
@@ -203,11 +194,8 @@ class const _SummaryNumber(final String data, {final Color? color}) extends Stat
   }
 }
 
-class const _SummaryPlayerName(
-  final Side side,
-  final IMap<String, String> pgnHeaders,
-  final LightUser? user,
-) extends StatelessWidget {
+class const _SummaryPlayerName(final Side side, final IMap<String, String> pgnHeaders)
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final playerTitle = side == .white
@@ -259,13 +247,7 @@ class const _SummaryPlayerName(
                     : CupertinoIcons.circle,
                 size: 14,
               ),
-              if (user != null)
-                GestureDetector(
-                  onTap: () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(user!)),
-                  child: nameText,
-                )
-              else
-                nameText,
+              nameText,
             ],
           ),
         ),

@@ -1,6 +1,5 @@
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.dart';
@@ -38,10 +37,7 @@ class const OpeningExplorerView({
 class _OpeningExplorerState()
     extends ConsumerState<OpeningExplorerView>
     with ExplorerRequestThrottle {
-  // Variant is part of the key because the same FEN string can be queried
-  // against different explorer datasets.
-  final Map<({String fen, Variant variant, OpeningExplorerPrefs prefs}), OpeningExplorerEntry>
-  cache = {};
+  final Map<({String fen, OpeningExplorerPrefs prefs}), OpeningExplorerEntry> cache = {};
 
   /// Last explorer content shown, displayed under a loading indicator while the new content is
   /// being fetched.
@@ -69,57 +65,45 @@ class _OpeningExplorerState()
     }
 
     final prefs = ref.watch(openingExplorerPreferencesProvider);
-    final isLoggedIn = ref.watch(isLoggedInProvider);
+    // The other databases of Lichess, which know the variants, are for its users only.
     final variant = Variant.fromRule(widget.position.rule);
-
-    final db = prefs.effectiveDb(isLoggedIn: isLoggedIn, variant: variant);
-    if (db == null) {
-      return _buildListView(children: [ExplorerMessage(context.l10n.youNeedAnAccountToDoThat)]);
-    }
-    if (db == OpeningDatabase.player && prefs.playerDb.username == null) {
+    if (variant != .standard && variant != .fromPosition) {
       return _buildListView(
-        children: [const ExplorerMessage('Select a Lichess player in the settings.')],
+        children: [const ExplorerMessage('There is no opening database for this variant.')],
       );
     }
 
-    final request = (fen: widget.position.fen, variant: variant);
-    final cacheKey = (fen: widget.position.fen, variant: variant, prefs: prefs.copyWith(db: db));
+    final fen = widget.position.fen;
+    final cacheKey = (fen: fen, prefs: prefs);
     final cacheOpeningExplorer = cache[cacheKey];
     final openingExplorerAsync = cacheOpeningExplorer != null
-        ? AsyncValue.data((entry: cacheOpeningExplorer, isIndexing: false))
+        ? AsyncValue.data(cacheOpeningExplorer)
         : isThrottled
-        ? const AsyncValue<({OpeningExplorerEntry entry, bool isIndexing})?>.loading()
-        : ref.watch(openingExplorerProvider(request));
+        ? const AsyncValue<OpeningExplorerEntry>.loading()
+        : ref.watch(openingExplorerProvider(fen));
 
     if (cacheOpeningExplorer == null && !isThrottled) {
-      ref.listen(openingExplorerProvider(request), (_, curAsync) {
+      ref.listen(openingExplorerProvider(fen), (_, curAsync) {
         curAsync.whenData((cur) {
-          if (cur != null && !cur.isIndexing) {
-            cache[cacheKey] = cur.entry;
-          }
+          cache[cacheKey] = cur;
         });
       });
     }
 
     switch (openingExplorerAsync) {
       case AsyncData(:final value):
-        if (value == null) {
-          return _buildListView(isLoading: true, children: lastExplorerWidgets ?? _loadingChildren);
-        }
-
-        final topGames = value.entry.topGames;
-        final recentGames = value.entry.recentGames;
+        final topGames = value.topGames;
+        final recentGames = value.recentGames;
 
         final ply = widget.position.ply;
 
         final children = [
           OpeningExplorerMoveTable(
-            moves: value.entry.moves,
-            whiteWins: value.entry.white,
-            draws: value.entry.draws,
-            blackWins: value.entry.black,
+            moves: value.moves,
+            whiteWins: value.white,
+            draws: value.draws,
+            blackWins: value.black,
             onMoveSelected: _onExplorerMoveSelected,
-            isIndexing: value.isIndexing,
           ),
           if (widget.shouldDisplayGames && topGames != null && topGames.isNotEmpty) ...[
             OpeningExplorerHeaderTile(

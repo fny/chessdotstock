@@ -12,10 +12,10 @@ void main() {
       );
       final MaterialDiff diff = MaterialDiff.fromPosition(position);
 
-      expect(diff.bySide(Side.black).score, equals(-10));
-      expect(diff.bySide(Side.white).score, equals(10));
+      expect(diff.black.score, equals(-10));
+      expect(diff.white.score, equals(10));
       expect(
-        diff.bySide(Side.black).pieces,
+        diff.black.pieces,
         equals(
           IMap<Role, int>(const {
             Role.king: 0,
@@ -28,7 +28,7 @@ void main() {
         ),
       );
       expect(
-        diff.bySide(Side.white).pieces,
+        diff.white.pieces,
         equals(
           IMap<Role, int>(const {
             Role.king: 0,
@@ -41,7 +41,7 @@ void main() {
         ),
       );
       expect(
-        diff.bySide(Side.black).capturedPieces,
+        diff.black.capturedPieces,
         equals(
           IMap<Role, int>(const {
             Role.king: 0,
@@ -54,7 +54,7 @@ void main() {
         ),
       );
       expect(
-        diff.bySide(Side.white).capturedPieces,
+        diff.white.capturedPieces,
         equals(
           IMap<Role, int>(const {
             Role.king: 0,
@@ -67,8 +67,8 @@ void main() {
         ),
       );
 
-      expect(diff.bySide(Side.white).checksGiven, null);
-      expect(diff.bySide(Side.black).checksGiven, null);
+      expect(diff.white.checksGiven, null);
+      expect(diff.black.checksGiven, null);
     });
     test('three-check', () {
       final Position position = Position.setupPosition(
@@ -77,8 +77,8 @@ void main() {
       );
       final MaterialDiff diff = MaterialDiff.fromPosition(position);
 
-      expect(diff.bySide(Side.white).checksGiven, 1);
-      expect(diff.bySide(Side.black).checksGiven, 0);
+      expect(diff.white.checksGiven, 1);
+      expect(diff.black.checksGiven, 0);
     });
 
     test('horde returns empty material diff', () {
@@ -88,8 +88,7 @@ void main() {
       );
       final MaterialDiff diff = MaterialDiff.fromPosition(position);
 
-      for (final side in Side.values) {
-        final sideDiff = diff.bySide(side);
+      for (final sideDiff in [diff.white, diff.black]) {
         expect(sideDiff.score, 0);
         expect(sideDiff.pieces.isEmpty, isTrue);
         expect(sideDiff.capturedPieces.isEmpty, isTrue);
@@ -104,8 +103,7 @@ void main() {
       );
       final MaterialDiff diff = MaterialDiff.fromPosition(position);
 
-      for (final side in Side.values) {
-        final sideDiff = diff.bySide(side);
+      for (final sideDiff in [diff.white, diff.black]) {
         expect(sideDiff.score, 0);
         expect(sideDiff.pieces.isEmpty, isTrue);
         expect(sideDiff.capturedPieces.isEmpty, isTrue);

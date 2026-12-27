@@ -6,34 +6,6 @@ import 'package:flutter/widgets.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-/// A widget that enables immersive mode when focused.
-///
-/// Immersive mode will hide the system UI (status bar and navigation bar) and
-/// force the device to stay awake.
-class const ImmersiveModeWidget({
-  required final Widget child,
-  final bool Function()? shouldEnableOnFocusGained,
-  super.key,
-}) extends StatelessWidget {
-  /// Create a new immersive mode widget, that enables immersive mode when focused.
-  this;
-
-  @override
-  Widget build(BuildContext context) {
-    return FocusDetector(
-      onFocusGained: () {
-        if (shouldEnableOnFocusGained?.call() ?? true) {
-          ImmersiveMode.instance.enable();
-        }
-      },
-      onFocusLost: () {
-        ImmersiveMode.instance.disable();
-      },
-      child: child,
-    );
-  }
-}
-
 /// A widget that enables wakelock when focused.
 class const WakelockWidget({
   required final Widget child,

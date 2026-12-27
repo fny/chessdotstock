@@ -13,20 +13,13 @@ import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
-import 'package:lichess_mobile/src/view/analysis/game_analysis_board.dart';
-import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_game_screen.dart';
-import 'package:lichess_mobile/src/view/study/study_screen.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_glyph.dart';
 import 'package:lichess_mobile/src/widgets/pgn.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// An abstract widget that provides the common interface for three types of analysis boards:
-/// - [GameAnalysisBoard]
-/// - [BroadcastAnalysisBoard]
-/// - [StudyAnalysisBoard]
-/// - [RetroAnalysisBoard]
+/// An abstract widget that provides the common interface for the analysis boards: the one
+/// of a game and the one to learn from its mistakes.
 abstract class const AnalysisBoard({
   super.key,
   required final double boardSize,
@@ -124,7 +117,6 @@ abstract class AnalysisBoardState<
       position: position,
       playerSide: playerSide,
       lastMove: state.lastMove,
-      castlingMethod: boardPrefs.castlingMethod,
       boardHighlights: boardPrefs.boardHighlights,
     );
   }

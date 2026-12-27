@@ -38,9 +38,6 @@ extension PerfIcon on Perf {
     .horde => LichessIcons.horde,
     .racingKings => LichessIcons.racing_kings,
     .crazyhouse => LichessIcons.h_square,
-    .puzzle => LichessIcons.target,
-    .storm => LichessIcons.storm,
-    .streak => LichessIcons.streak,
   };
 }
 

@@ -3,10 +3,10 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
+import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/theme.dart';
@@ -95,7 +95,6 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
     required this.draws,
     required this.blackWins,
     this.onMoveSelected,
-    this.isIndexing = false,
   }) : _isLoading = false;
 
   const new loading()
@@ -104,7 +103,6 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
       whiteWins = 0,
       draws = 0,
       blackWins = 0,
-      isIndexing = false,
       onMoveSelected = null;
 
   final IList<OpeningMove> moves;
@@ -112,7 +110,6 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
   final int draws;
   final int blackWins;
   final void Function(Move)? onMoveSelected;
-  final bool isIndexing;
 
   final bool _isLoading;
 
@@ -164,9 +161,7 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
       return loadingTable;
     }
 
-    final pieceNotation = ref
-        .watch(pieceNotationProvider)
-        .maybeWhen(data: (value) => value, orElse: () => defaultAccountPreferences.pieceNotation);
+    final pieceNotation = ref.watch(pieceNotationProvider).value;
     final games = whiteWins + draws + blackWins;
     final moveStyle = TextStyle(
       fontFamily: pieceNotation == PieceNotation.symbol ? 'ChessFont' : null,
@@ -247,7 +242,6 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (isIndexing) const IndexingIndicator(),
                 ],
               ),
             ),
@@ -364,44 +358,6 @@ class const _LoadingCell({final double width = double.infinity}) extends Statele
       height: 20,
       width: width,
       decoration: BoxDecoration(color: Colors.black, borderRadius: BorderRadius.circular(5)),
-    );
-  }
-}
-
-class const IndexingIndicator() extends StatefulWidget {
-  @override
-  State<IndexingIndicator> createState() => _IndexingIndicatorState();
-}
-
-class _IndexingIndicatorState() extends State<IndexingIndicator> with TickerProviderStateMixin {
-  late AnimationController controller;
-
-  @override
-  void initState() {
-    controller = AnimationController(vsync: this, duration: const Duration(seconds: 3))
-      ..addListener(() {
-        setState(() {});
-      });
-    controller.repeat();
-    super.initState();
-  }
-
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 12.0,
-      height: 12.0,
-      child: CircularProgressIndicator(
-        strokeWidth: 1.5,
-        value: controller.value,
-        semanticsLabel: 'Indexing',
-      ),
     );
   }
 }

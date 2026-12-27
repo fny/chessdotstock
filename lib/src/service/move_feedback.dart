@@ -11,8 +11,8 @@ final moveFeedbackServiceProvider = Provider<MoveFeedbackService>((ref) {
 
 /// Plays move sounds and gives haptic feedback for played and selected moves.
 class MoveFeedbackService(final SoundService _sound, final Ref _ref) {
-  void playedMove(SanMove move, {Variant variant = .standard}) {
-    _moveSound(move, variant);
+  void playedMove(SanMove move) {
+    _moveSound(move);
     if (!_ref.read(boardPreferencesProvider).hapticFeedback) return;
     if (move.isCheck || move.isCheckmate) {
       HapticFeedback.mediumImpact();
@@ -22,21 +22,13 @@ class MoveFeedbackService(final SoundService _sound, final Ref _ref) {
   }
 
   /// Replaying or watching moves gives sound only. The initial position has no move.
-  void replayedMove(SanMove? move, {Variant variant = .standard}) {
-    if (move != null) _moveSound(move, variant);
+  void replayedMove(SanMove? move) {
+    if (move != null) _moveSound(move);
   }
 
-  /// Selecting a move gives a light impact when haptic feedback is enabled.
-  void selectedMove(SanMove? move, {required Variant variant}) {
-    if (move == null) return;
-    _moveSound(move, variant);
-    if (!_ref.read(boardPreferencesProvider).hapticFeedback) return;
-    HapticFeedback.lightImpact();
-  }
-
-  void _moveSound(SanMove move, Variant variant) {
+  void _moveSound(SanMove move) {
     if (move.isCapture) {
-      _sound.playCaptureSound(variant);
+      _sound.play(.capture);
     } else {
       _sound.play(.move);
     }

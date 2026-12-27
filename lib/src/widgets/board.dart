@@ -1,11 +1,7 @@
-import 'dart:async';
-
 import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/gestures.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A widget that displays an interactive chessboard driven by a [ChessboardController].
@@ -137,14 +133,7 @@ class _BoardWidgetState() extends State<BoardWidget> {
               (recognizer) => recognizer.controller = controller,
             ),
       },
-      child: Theme.of(context).platform == TargetPlatform.android
-          ? AndroidBoardGesturesExclusion(
-              controller: controller,
-              orientation: orientation,
-              size: size,
-              child: chessboard,
-            )
-          : chessboard,
+      child: chessboard,
     );
 
     final overlay = boardOverlay ?? (error != null ? _ErrorWidget(errorMessage: error) : null);
@@ -200,33 +189,12 @@ class const _ErrorWidget({required final String errorMessage}) extends Stateless
   }
 }
 
-/// Executes a pending premove on [ctrl] if it is legal in [position], calling [onMove] via
-/// [scheduleMicrotask] to avoid modifying Riverpod providers inside widget lifecycle callbacks.
-/// Clears the premove if it is illegal.
-void tryExecutePremove(ChessboardController ctrl, Position position, void Function(Move) onMove) {
-  final premove = ctrl.premove;
-  if (premove == null) return;
-  if (position.isLegal(premove)) {
-    if (premove is NormalMove && isPromotionPawnMove(position, premove)) {
-      ctrl.premove = null;
-      ctrl.pendingPromotion = premove;
-    } else {
-      ctrl.premove = null;
-      scheduleMicrotask(() => onMove(premove));
-    }
-  } else {
-    // Premove became illegal (e.g. after a takeback) — clear it.
-    ctrl.premove = null;
-  }
-}
-
 /// Builds a [GameData] object for the given position and variant, including legal moves, check status, and crazyhouse drops.
 GameData buildGameData({
   required String fen,
   required Variant variant,
   required Position position,
   required PlayerSide playerSide,
-  required CastlingMethod castlingMethod,
   required bool boardHighlights,
   Move? lastMove,
 }) {
@@ -234,7 +202,7 @@ GameData buildGameData({
     fen: fen,
     playerSide: playerSide,
     sideToMove: position.turn,
-    validMoves: _makeLegalMoves(position, variant: variant, castlingMethod: castlingMethod),
+    validMoves: _makeLegalMoves(position, variant: variant),
     lastMove: lastMove,
     kingSquareInCheck: boardHighlights && position.isCheck
         ? position.board.kingOf(position.turn)
@@ -243,11 +211,7 @@ GameData buildGameData({
   );
 }
 
-Map<Square, Set<Square>> _makeLegalMoves(
-  Position pos, {
-  required CastlingMethod castlingMethod,
-  required Variant variant,
-}) {
+Map<Square, Set<Square>> _makeLegalMoves(Position pos, {required Variant variant}) {
   final result = <Square, Set<Square>>{};
   for (final entry in pos.legalMoves.entries) {
     final dests = entry.value.squares;
@@ -266,9 +230,6 @@ Map<Square, Set<Square>> _makeLegalMoves(
           destSet.add(Square.g1);
         } else if (dests.contains(Square.h8)) {
           destSet.add(Square.g8);
-        }
-        if (castlingMethod == CastlingMethod.kingTwoSquares) {
-          destSet.removeAll([Square.a1, Square.h1, Square.a8, Square.h8]);
         }
       }
       result[from] = destSet;

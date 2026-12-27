@@ -5,25 +5,22 @@ import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/speed.dart';
 
 /// Represents a lichess rating perf item
-enum Perf(final String title, final String shortTitle) {
-  ultraBullet('UltraBullet', 'Ultra'),
-  bullet('Bullet', 'Bullet'),
-  blitz('Blitz', 'Blitz'),
-  rapid('Rapid', 'Rapid'),
-  classical('Classical', 'Classical'),
-  correspondence('Correspondence', 'Corresp.'),
-  fromPosition('From Position', 'From Pos.'),
-  chess960('Chess960', '960'),
-  antichess('Antichess', 'Antichess'),
-  kingOfTheHill('King of the Hill', 'KotH'),
-  threeCheck('Three-check', '3check'),
-  atomic('Atomic', 'Atomic'),
-  horde('Horde', 'Horde'),
-  racingKings('Racing Kings', 'Racing'),
-  crazyhouse('Crazyhouse', 'Crazy'),
-  puzzle('Puzzle', 'Puzzle'),
-  storm('Storm', 'Storm'),
-  streak('Streak', 'Streak');
+enum Perf(final String title) {
+  ultraBullet('UltraBullet'),
+  bullet('Bullet'),
+  blitz('Blitz'),
+  rapid('Rapid'),
+  classical('Classical'),
+  correspondence('Correspondence'),
+  fromPosition('From Position'),
+  chess960('Chess960'),
+  antichess('Antichess'),
+  kingOfTheHill('King of the Hill'),
+  threeCheck('Three-check'),
+  atomic('Atomic'),
+  horde('Horde'),
+  racingKings('Racing Kings'),
+  crazyhouse('Crazyhouse');
 
   String label(AppLocalizations l10n) {
     switch (this) {
@@ -57,51 +54,6 @@ enum Perf(final String title, final String shortTitle) {
         return l10n.variantRacingKings;
       case Perf.crazyhouse:
         return l10n.variantCrazyhouse;
-      case Perf.puzzle:
-        return l10n.puzzles;
-      case Perf.storm:
-      case Perf.streak:
-        return title;
-    }
-  }
-
-  String shortLabel(AppLocalizations l10n) {
-    switch (this) {
-      case Perf.ultraBullet:
-        return l10n.mobilePerfShortUltraBullet;
-      case Perf.bullet:
-        return l10n.mobilePerfShortBullet;
-      case Perf.blitz:
-        return l10n.mobilePerfShortBlitz;
-      case Perf.rapid:
-        return l10n.mobilePerfShortRapid;
-      case Perf.classical:
-        return l10n.mobilePerfShortClassical;
-      case Perf.correspondence:
-        return l10n.mobilePerfShortCorrespondence;
-      case Perf.fromPosition:
-        return l10n.mobilePerfShortFromPosition;
-      case Perf.chess960:
-        return l10n.mobilePerfShortChess960;
-      case Perf.antichess:
-        return l10n.mobilePerfShortAntichess;
-      case Perf.kingOfTheHill:
-        return l10n.mobilePerfShortKingOfTheHill;
-      case Perf.threeCheck:
-        return l10n.mobilePerfShortThreeCheck;
-      case Perf.atomic:
-        return l10n.mobilePerfShortAtomic;
-      case Perf.horde:
-        return l10n.mobilePerfShortHorde;
-      case Perf.racingKings:
-        return l10n.mobilePerfShortRacingKings;
-      case Perf.crazyhouse:
-        return l10n.mobilePerfShortCrazyhouse;
-      case Perf.puzzle:
-        return l10n.mobilePerfShortPuzzle;
-      case Perf.storm:
-      case Perf.streak:
-        return shortTitle;
     }
   }
 
@@ -166,10 +118,6 @@ extension PerfExtension on Pick {
       final valueKey = _titleKey(value);
       if (_lowerCaseTitleMap.containsKey(valueKey)) {
         return _lowerCaseTitleMap[valueKey]!;
-      }
-      switch (valueKey) {
-        case 'puzzles':
-          return Perf.puzzle;
       }
     } else if (value is Map<String, dynamic>) {
       final perf = Perf.nameMap[value['key'] as String];

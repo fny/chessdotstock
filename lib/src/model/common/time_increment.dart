@@ -7,11 +7,6 @@ import 'package:lichess_mobile/src/model/common/speed.dart';
 class TimeIncrement implements Comparable<TimeIncrement> {
   const new(this.time, this.increment) : assert(time >= 0 && increment >= 0);
 
-  new fromDurations(Duration time, Duration increment)
-    : time = time.inSeconds,
-      increment = increment.inSeconds,
-      assert(time >= Duration.zero && increment >= Duration.zero);
-
   const new infinite() : time = 0, increment = 0;
 
   /// Clock initial time in seconds
@@ -42,8 +37,6 @@ class TimeIncrement implements Comparable<TimeIncrement> {
     }
   }
 
-  bool get isCustom => presets.contains(this) == false;
-
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -62,39 +55,6 @@ class TimeIncrement implements Comparable<TimeIncrement> {
   int compareTo(TimeIncrement other) {
     return estimatedDuration.compareTo(other.estimatedDuration);
   }
-
-  static const matrixPresets = [
-    TimeIncrement(60, 0),
-    TimeIncrement(120, 1),
-    TimeIncrement(180, 0),
-    TimeIncrement(180, 2),
-    TimeIncrement(300, 0),
-    TimeIncrement(300, 3),
-    TimeIncrement(600, 0),
-    TimeIncrement(600, 5),
-    TimeIncrement(900, 10),
-    TimeIncrement(1800, 0),
-    TimeIncrement(1800, 20),
-  ];
-
-  static const presets = [
-    TimeIncrement(0, 1),
-    TimeIncrement(60, 0),
-    TimeIncrement(60, 1),
-    TimeIncrement(120, 1),
-    TimeIncrement(180, 0),
-    TimeIncrement(180, 2),
-    TimeIncrement(300, 0),
-    TimeIncrement(300, 3),
-    TimeIncrement(600, 0),
-    TimeIncrement(600, 5),
-    TimeIncrement(900, 0),
-    TimeIncrement(900, 10),
-    TimeIncrement(1500, 0),
-    TimeIncrement(1800, 0),
-    TimeIncrement(1800, 20),
-    TimeIncrement(3600, 0),
-  ];
 }
 
 /// Displays a chess clock time in minutes from an amount of seconds

@@ -43,10 +43,8 @@ flutter test integration_test -d <device> --dart-define=PLAYER=<username>   # us
 Made from commit `272c59a58284cb3646a6259669f8724af4ec3f67` (version 0.33.1).
 
 - New: `lib/src/chessdotstock_app.dart`, `lib/src/model/chesscom/`, `lib/src/view/chesscom/`, `lib/src/service/local_analysis_service.dart`.
-- The rest of Lichess Mobile is still in the code, but its screens for accounts, play, puzzles and so on cannot be reached.
-- Removed: Firebase, notifications, the Android project, the home screen widgets, and the Maia opponents.
-
-The original readme is in [docs/lichess_mobile_readme.md](docs/lichess_mobile_readme.md).
+- Kept: the analysis board, the engine, the opening explorer, the endgame tablebase, the board and sound settings, and the widgets they need.
+- Removed: everything else, with its tests. That is accounts, play, puzzles, studies, tournaments, broadcasts, the board editor, notifications, Firebase, the Android project, the home screen widgets, and the Maia opponents.
 
 ## Releases
 

@@ -5,9 +5,9 @@ import 'package:dynamic_system_colors/dynamic_system_colors.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/duration.dart';
@@ -1151,9 +1151,7 @@ class const InlineMove({
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pieceNotation = ref
-        .watch(pieceNotationProvider)
-        .maybeWhen(data: (value) => value, orElse: () => defaultAccountPreferences.pieceNotation);
+    final pieceNotation = ref.watch(pieceNotationProvider).value;
     final moveFontFamily = pieceNotation == PieceNotation.symbol ? 'ChessFont' : null;
     final moveTextStyle = textStyle.copyWith(
       fontFamily: moveFontFamily,

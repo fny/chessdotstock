@@ -32,21 +32,6 @@ class LichessColors._() {
   });
   static const int _secondaryPrimaryValue = 0xFF629924;
 
-  // accent: orange
-  static const MaterialColor accent = MaterialColor(_accentPrimaryValue, <int, Color>{
-    50: Color(0xFFFAEAE0),
-    100: Color(0xFFF3CAB3),
-    200: Color(0xFFEBA780),
-    300: Color(0xFFE2844D),
-    400: Color(0xFFDC6926),
-    500: Color(_accentPrimaryValue),
-    600: Color(0xFFD14800),
-    700: Color(0xFFCC3F00),
-    800: Color(0xFFC63600),
-    900: Color(0xFFBC2600),
-  });
-  static const int _accentPrimaryValue = 0xFFD64F00;
-
   // brag: gold
   static const brag = Color(0xFFBF811D);
 
@@ -73,8 +58,6 @@ class LichessColors._() {
 
   // green
   static const green = secondary;
-
-  static const warn = brag;
 
   static const cyan = Color(0xFF56B4E9);
   static const blue = Color(0xFF0072B2);

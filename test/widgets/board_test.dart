@@ -2,9 +2,8 @@ import 'package:chessground/chessground.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/widgets/game_layout.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test_provider_scope.dart';
@@ -13,9 +12,19 @@ void main() {
   group('iOS back swipe', () {
     Future<void> pushBoardScreen(
       WidgetTester tester,
-      GameBoardParams boardParams, {
+      PlayerSide playerSide, {
       double sideMargin = 0,
     }) async {
+      final controller = ChessboardController(
+        game: buildGameData(
+          fen: Chess.initial.fen,
+          variant: Variant.standard,
+          position: Chess.initial,
+          playerSide: playerSide,
+          boardHighlights: true,
+        ),
+      );
+      addTearDown(controller.dispose);
       final app = await makeTestProviderScope(
         tester,
         child: MaterialApp(
@@ -26,11 +35,15 @@ void main() {
                   screen: Scaffold(
                     body: Padding(
                       padding: EdgeInsets.symmetric(horizontal: sideMargin),
-                      child: GameLayout(
-                        orientation: Side.white,
-                        boardParams: boardParams,
-                        topTable: const SizedBox(height: 100, child: Text('Top table')),
-                        bottomTable: const SizedBox(height: 100, child: Text('Bottom table')),
+                      child: Center(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) => BoardWidget(
+                            size: constraints.maxWidth,
+                            orientation: Side.white,
+                            settings: const ChessboardSettings(),
+                            controller: controller,
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -47,21 +60,10 @@ void main() {
       expect(find.byType(Chessboard), findsOneWidget);
     }
 
-    final interactiveParams = GameBoardParams.interactive(
-      variant: Variant.standard,
-      position: Chess.initial,
-      playerSide: PlayerSide.white,
-      onMove: (_, {viaDragAndDrop}) {},
-    );
-    const readonlyParams = GameBoardParams.readonly(
-      variant: Variant.standard,
-      position: Chess.initial,
-    );
-
     testWidgets('does not pop the screen when the drag starts on an interactive board', (
       tester,
     ) async {
-      await pushBoardScreen(tester, interactiveParams);
+      await pushBoardScreen(tester, PlayerSide.white);
 
       final boardRect = tester.getRect(find.byType(Chessboard));
       await tester.dragFrom(Offset(boardRect.left + 5, boardRect.center.dy), const Offset(300, 0));
@@ -71,7 +73,7 @@ void main() {
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('pops the screen when the drag starts on a non-interactive board', (tester) async {
-      await pushBoardScreen(tester, readonlyParams);
+      await pushBoardScreen(tester, PlayerSide.none);
 
       final boardRect = tester.getRect(find.byType(Chessboard));
       await tester.dragFrom(Offset(boardRect.left + 5, boardRect.center.dy), const Offset(300, 0));
@@ -81,7 +83,7 @@ void main() {
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('pops the screen when the drag starts outside of the board', (tester) async {
-      await pushBoardScreen(tester, interactiveParams);
+      await pushBoardScreen(tester, PlayerSide.white);
 
       final boardRect = tester.getRect(find.byType(Chessboard));
       await tester.dragFrom(Offset(5, boardRect.top - 20), const Offset(300, 0));
@@ -93,7 +95,7 @@ void main() {
     testWidgets('does not pop the screen when the drag starts beside an interactive board', (
       tester,
     ) async {
-      await pushBoardScreen(tester, interactiveParams, sideMargin: 12);
+      await pushBoardScreen(tester, PlayerSide.white, sideMargin: 12);
 
       final boardRect = tester.getRect(find.byType(Chessboard));
       expect(boardRect.left, greaterThanOrEqualTo(12));
@@ -106,7 +108,7 @@ void main() {
     testWidgets('pops the screen when the drag starts beside a non-interactive board', (
       tester,
     ) async {
-      await pushBoardScreen(tester, readonlyParams, sideMargin: 12);
+      await pushBoardScreen(tester, PlayerSide.none, sideMargin: 12);
 
       final boardRect = tester.getRect(find.byType(Chessboard));
       await tester.dragFrom(Offset(5, boardRect.center.dy), const Offset(300, 0));
@@ -118,7 +120,7 @@ void main() {
     testWidgets('pops the screen when the drag starts beside an inset board, above it', (
       tester,
     ) async {
-      await pushBoardScreen(tester, interactiveParams, sideMargin: 12);
+      await pushBoardScreen(tester, PlayerSide.white, sideMargin: 12);
 
       final boardRect = tester.getRect(find.byType(Chessboard));
       await tester.dragFrom(Offset(5, boardRect.top - 20), const Offset(300, 0));

@@ -21,7 +21,7 @@ import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.d
 import 'package:lichess_mobile/src/model/explorer/opening_explorer_repository.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
+import 'package:lichess_mobile/src/model/game/server_eval_event.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
@@ -138,7 +138,7 @@ class RetroController(final RetroOptions options)
       state = AsyncValue.data(retroState);
 
       _serverAnalysisStarted =
-          currentServerAnalysis.value == ServerAnalysisSource.game(gameId: options.id);
+          currentServerAnalysis.value == ServerAnalysisSource(gameId: options.id);
       currentServerAnalysis.addListener(_onCurrentServerAnalysisChanged);
 
       if (!_serverAnalysisStarted) {
@@ -191,11 +191,7 @@ class RetroController(final RetroOptions options)
           try {
             final entry = await ref
                 .read(openingExplorerRepositoryProvider)
-                .getMasterDatabase(
-                  branch.position.fen,
-                  since: MasterDb.earliestDate,
-                  withGames: false,
-                );
+                .getMasterDatabase(branch.position.fen, since: MasterDb.earliestDate);
 
             final masterMovesPlayedMoreThanOnce = entry.moves.where(
               (move) => move.white + move.draws + move.black > 1,
@@ -339,9 +335,9 @@ class RetroController(final RetroOptions options)
       if (pathChange) {
         final moveFeedbackService = ref.read(moveFeedbackServiceProvider);
         if (!isNavigating && isForward) {
-          moveFeedbackService.playedMove(currentNode.sanMove, variant: state.variant);
+          moveFeedbackService.playedMove(currentNode.sanMove);
         } else {
-          moveFeedbackService.replayedMove(currentNode.sanMove, variant: state.variant);
+          moveFeedbackService.replayedMove(currentNode.sanMove);
         }
       }
 
@@ -466,7 +462,7 @@ class RetroController(final RetroOptions options)
   }
 
   void _onCurrentServerAnalysisChanged() {
-    if (currentServerAnalysis.value == ServerAnalysisSource.game(gameId: options.id)) {
+    if (currentServerAnalysis.value == ServerAnalysisSource(gameId: options.id)) {
       _serverAnalysisStarted = true;
     } else if (_serverAnalysisStarted && !_serverAnalysisCompleter.isCompleted) {
       _logger.warning('Server analysis was interrupted for game ${options.id}');
@@ -518,7 +514,7 @@ sealed class const RetroState._()
   }) = _RetroState;
 
   @override
-  ServerAnalysisSource get serverAnalysisSource => ServerAnalysisSource.game(gameId: gameId);
+  ServerAnalysisSource get serverAnalysisSource => ServerAnalysisSource(gameId: gameId);
 
   @override
   bool get alwaysRequestCloudEval => false;

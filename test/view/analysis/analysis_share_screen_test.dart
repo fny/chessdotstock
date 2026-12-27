@@ -18,10 +18,6 @@ void main() {
     variant: Variant.standard,
   );
 
-  tearDown(() {
-    clearSavedStandaloneAnalysis();
-  });
-
   group('AnalysisShareScreen', () {
     testWidgets('last edited PGN header is saved on share', (tester) async {
       final app = await makeTestProviderScopeApp(

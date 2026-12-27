@@ -1,6 +1,5 @@
 import 'package:dartchess/dartchess.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
 
 part 'uci.freezed.dart';
@@ -10,13 +9,6 @@ part 'uci.g.dart';
 @Freezed(fromJson: true, toJson: true, toStringOverride: false)
 sealed class const UciCharPair._() with _$UciCharPair {
   const factory(String a, String b) = _UciCharPair;
-
-  factory fromStringId(String id) {
-    if (id.length != 2) {
-      throw ArgumentError('Invalid id $id');
-    }
-    return UciCharPair(id[0], id[1]);
-  }
 
   /// Creates a UciCharPair from a UCI move.
   ///
@@ -78,7 +70,9 @@ const _dropRoles = [Role.queen, Role.rook, Role.bishop, Role.knight, Role.pawn];
 sealed class const UciPath._() with _$UciPath {
   const factory(String value) = _UciPath;
 
+  @visibleForTesting
   factory fromId(UciCharPair id) => UciPath(id.toString());
+
   factory fromIds(Iterable<UciCharPair> ids) => UciPath(ids.map((id) => id.toString()).join(''));
 
   factory fromNodeList(Iterable<Branch> nodeList) {
@@ -94,13 +88,8 @@ sealed class const UciPath._() with _$UciPath {
   /// Creates a UciPath from a list of UCI moves.
   ///
   /// Throws an [ArgumentError] if any of the moves is invalid.
-  factory fromUciMoves(Iterable<UCIMove> moves) {
-    final path = StringBuffer();
-    for (final move in moves) {
-      path.write(UciCharPair.fromUci(move));
-    }
-    return UciPath(path.toString());
-  }
+  @visibleForTesting
+  factory fromUciMoves(Iterable<String> moves) => UciPath.fromIds(moves.map(UciCharPair.fromUci));
 
   static const empty = UciPath('');
 

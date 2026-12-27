@@ -61,27 +61,6 @@ class const EngineBudget({
     math.max(_kMinHashInMb, maxMemoryInMb ~/ kMaxResidentEngines),
   );
 
-  /// The threads the evaluator of an offline computer game asks for — the engine behind hints and
-  /// move feedback, not the one playing the moves.
-  ///
-  /// Half the budget, floored at 1. It searches during the player's turn, while the board is being
-  /// touched and animated, so an engine that saturates the device shows up as dropped frames.
-  int get offlineEvalThreads => math.max(1, maxCores ~/ 2);
-
-  /// The lines the evaluator of an offline computer game asks for.
-  ///
-  /// A third line is another whole search tree, so it is only worth asking for on a device with
-  /// cores to spare — where it buys a hint a third good move to choose between, instead of a
-  /// slower one with two.
-  int get offlineEvalMultiPv => maxCores >= 6 ? 3 : 2;
-
-  /// The threads the opponent of an offline computer game asks for, given what its level wants.
-  ///
-  /// The evaluator's figure when they are the same engine, because the alternative is tearing the
-  /// thread pool down and back up on every hand-off between them.
-  int offlineOpponentThreads({required bool sharesEngineWithEvaluator, required int threads}) =>
-      sharesEngineWithEvaluator ? offlineEvalThreads : _clamp(threads);
-
   /// A thread count a caller asked for, brought inside the budget.
   int _clamp(int requested) => math.min(math.max(1, requested), maxCores);
 

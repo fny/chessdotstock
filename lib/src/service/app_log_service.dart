@@ -1,51 +1,25 @@
-import 'dart:async';
 import 'dart:developer' as developer;
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/binding/binding.dart';
-import 'package:lichess_mobile/src/model/log/app_log_storage.dart';
-import 'package:lichess_mobile/src/model/settings/log_preferences.dart';
-import 'package:lichess_mobile/src/utils/lru_list.dart';
 import 'package:logging/logging.dart';
 
-const _loggersToShowInTerminal = {'HttpClient', 'Socket', 'PositionEvaluator', 'Stockfish', 'Lc0'};
-
-/// Loggers whose severe records are worth a non-fatal Crashlytics report on their own.
-///
-/// These are the engine plugins: they log the native diagnostics they can see — the lifecycle
-/// phase a start stalled in, the reason a write to the engine failed — and none of that reaches
-/// the app any other way. The app's own engine layer is deliberately absent: it reports its
-/// failures through `reportEngineFailure`, with the backend, variant and diagnostics attached as
-/// custom keys.
-const _loggersReportedToCrashlytics = {'Stockfish', 'Lc0'};
+const _loggersToShowInTerminal = {'HttpClient', 'Socket', 'PositionEvaluator', 'Stockfish'};
 
 /// Provides an instance of [AppLogService] using Riverpod.
 final appLogServiceProvider = Provider<AppLogService>(
-  (Ref ref) => AppLogService(ref),
+  (Ref ref) => const AppLogService(),
   name: 'AppLogServiceProvider',
 );
 
-/// Manages log entries created via [Logger] instances.
-///
-/// Log entries are stored in memory for the current session and persisted to the
-/// SQLite database so they survive app restarts.
-class AppLogService(final Ref ref) {
-  final _logs = LRUList<LogRecord>(capacity: 1024);
-
-  /// Currently stored log entries, ordered from oldest to newest.
-  Iterable<LogRecord> get logs => _logs.values;
-
+/// Shows the log entries created via [Logger] instances in the terminal, in debug mode.
+class const AppLogService() {
   void start() {
     if (kDebugMode) {
       Logger.root.level = Level.ALL;
     } else {
-      ref.listen(logPreferencesProvider.select((prefs) => prefs.level), (prev, next) {
-        if (next != prev) {
-          Logger.root.level = next;
-        }
-      }, fireImmediately: true);
+      Logger.root.level = Level.WARNING;
     }
 
     Logger.root.onRecord.listen((record) {
@@ -66,36 +40,8 @@ class AppLogService(final Ref ref) {
             '[${record.loggerName}] ${record.message}${record.error != null ? ' (${record.error})' : ''}',
           );
         }
-      } else {
-        if (_loggersReportedToCrashlytics.contains(record.loggerName) &&
-            record.level >= Level.SEVERE) {
-          // Help debugging engine failures in production. The message carries the diagnostics, so
-          // it goes in as the reason, which Crashlytics shows on the report itself.
-          LichessBinding.instance.firebaseCrashlytics.recordError(
-            record.error ?? record.message,
-            record.stackTrace,
-            reason: '[${record.loggerName}] ${record.message}',
-            fatal: false,
-          );
-        }
       }
-
-      _logs.put(record);
-
-      // Persist to database asynchronously (fire-and-forget).
-      // The try-catch guards against ref being invalid (e.g. disposed ProviderScope in tests).
-      scheduleMicrotask(() {
-        try {
-          ref
-              .read(appLogStorageProvider.future)
-              .then((storage) => storage.save(AppLogEntry.fromLogRecord(record)), onError: (_) {});
-        } catch (_) {}
-      });
     });
-  }
-
-  void clear() {
-    _logs.clear();
   }
 }
 

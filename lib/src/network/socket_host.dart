@@ -9,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:logging/logging.dart';
@@ -41,19 +40,14 @@ final socketHostResolverProvider = Provider<SocketHostResolver>(
   name: 'SocketHostResolverProvider',
 );
 
-/// The websocket domains given by the server, for each [SocketRouting].
+/// The websocket domains given by the server.
 @immutable
 class const SocketDomains({
-  /// The domains of [SocketRouting.direct].
+  /// The domains of the direct route.
   required final IList<String> main,
-
-  /// The domains of [SocketRouting.cdn], which go through the Content Delivery Network.
-  required final IList<String> alt,
 }) {
-  factory fromJson(Map<String, dynamic> json) => SocketDomains(
-    main: pick(json, 'main').asListOrEmpty((p) => p.asStringOrThrow()).lock,
-    alt: pick(json, 'alt').asListOrEmpty((p) => p.asStringOrThrow()).lock,
-  );
+  factory fromJson(Map<String, dynamic> json) =>
+      SocketDomains(main: pick(json, 'main').asListOrEmpty((p) => p.asStringOrThrow()).lock);
 }
 
 /// Resolves the host each new websocket connection goes to, from the domains served by
@@ -73,7 +67,7 @@ class SocketHostResolver(final Ref _ref) {
   Future<bool>? _pendingOnlineCheck;
   Future<void>? _pendingSwitch;
 
-  /// The host of a new websocket connection, following the [SocketRouting] preference.
+  /// The host of a new websocket connection.
   ///
   /// Completes synchronously while the domains are fresh. Otherwise it waits for them to be
   /// fetched, but no more than [_kFetchWait]. When they could not be fetched in time, it falls
@@ -139,7 +133,7 @@ class SocketHostResolver(final Ref _ref) {
       if (!await onlineCheck) return;
       // Another socket may have reported the same failure during the check.
       if (!_isCurrentHost(host)) return;
-      final list = _domainsFor(_domains!);
+      final list = _domains!.main;
       final next = list[(list.indexOf(host) + 1) % list.length];
       _logger.info('Socket host $host failed, switching to $next.');
       await LichessBinding.instance.sharedPreferences.setStringList(_kFailoverStorageKey, [
@@ -154,7 +148,7 @@ class SocketHostResolver(final Ref _ref) {
   /// Whether [host] is the one picked now, out of a list a failure can move away from.
   bool _isCurrentHost(String host) {
     final domains = _domains;
-    return domains != null && _domainsFor(domains).length > 1 && _pickHost(domains) == host;
+    return domains != null && domains.main.length > 1 && _pickHost(domains) == host;
   }
 
   /// The host a failure moved the sockets to, unless it was more than [_kFailoverDuration] ago.
@@ -187,7 +181,7 @@ class SocketHostResolver(final Ref _ref) {
 
   String _pickHost(SocketDomains? domains) {
     if (domains == null) return kLichessWSHost;
-    final list = _domainsFor(domains);
+    final list = domains.main;
     if (list.isEmpty) return kLichessWSHost;
     // The host a recent failure moved the sockets to, while the server still lists it.
     final failoverHost = _failoverHost();
@@ -199,12 +193,6 @@ class SocketHostResolver(final Ref _ref) {
     final hash = sri.codeUnits.fold(0, (h, c) => (h * 31 + c) & 0x7fffffff);
     return list[hash % list.length];
   }
-
-  IList<String> _domainsFor(SocketDomains domains) =>
-      switch (_ref.read(generalPreferencesProvider).socketRouting) {
-        .direct => domains.main,
-        .cdn => domains.alt.isNotEmpty ? domains.alt : domains.main,
-      };
 }
 
 /// How long a response with these [headers] may be reused, following its `Cache-Control` and `Age`

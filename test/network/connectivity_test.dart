@@ -9,14 +9,12 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/network/server_status.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 
 import '../test_container.dart';
 import '../utils/fake_connectivity.dart';
 import 'fake_http_client_factory.dart';
 import 'fake_websocket_channel.dart';
-import 'server_down_client.dart';
 
 /// A client that fails every request, as it would without any connectivity.
 final _deviceOfflineClient = MockClient((request) => throw const SocketException('No internet'));
@@ -450,23 +448,7 @@ void main() {
 
         // The network comes back, and neither the plugin nor the app lifecycle say so.
         network = (offline: false, checkDelay: Duration.zero);
-        container.read(lichessClientProvider).get(Uri(path: '/api/account'));
-        async.elapse(const Duration(milliseconds: 100));
-
-        expect(container.read(isDeviceOnlineProvider), isTrue);
-
-        async.flushTimers();
-      });
-    });
-
-    test('a response from the sessionless client counts too', () async {
-      final container = await makeOfflineContainer();
-
-      fakeAsync((async) {
-        startOffline(container, async);
-
-        network = (offline: false, checkDelay: Duration.zero);
-        container.read(sessionlessClientProvider).get(Uri.parse('https://explorer.lichess.ovh/x'));
+        container.read(sessionlessClientProvider).get(Uri.parse('https://api.chess.com/x'));
         async.elapse(const Duration(milliseconds: 100));
 
         expect(container.read(isDeviceOnlineProvider), isTrue);
@@ -489,7 +471,7 @@ void main() {
         // Meanwhile a cached response asks for a check of its own, which fails right away. It is
         // only a hint: the check that was already running keeps the last word.
         network = (offline: true, checkDelay: Duration.zero);
-        container.read(lichessClientProvider).get(Uri(path: '/api/account'));
+        container.read(sessionlessClientProvider).get(Uri.parse('https://api.chess.com/x'));
         async.elapse(const Duration(milliseconds: 100));
         expect(container.read(isDeviceOnlineProvider), isFalse);
 
@@ -508,7 +490,7 @@ void main() {
 
         // A response asks for a check, which takes seconds to find the network is back.
         network = (offline: false, checkDelay: const Duration(seconds: 3));
-        container.read(lichessClientProvider).get(Uri(path: '/api/account'));
+        container.read(sessionlessClientProvider).get(Uri.parse('https://api.chess.com/x'));
         async.elapse(const Duration(milliseconds: 100));
 
         // The network is gone again, and the user coming back to the app checks again. That
@@ -526,63 +508,6 @@ void main() {
 
         async.flushTimers();
       });
-    });
-  });
-
-  group('lichessConnectionStatusProvider', () {
-    test('returns online when network is available and server is reachable', () async {
-      final container = await makeContainer();
-
-      await container.read(connectivityChangesProvider.future);
-
-      expect(container.read(lichessConnectionStatusProvider), LichessConnectionStatus.online);
-    });
-
-    test('returns networkDown when network is unavailable', () async {
-      final container = await makeContainer(
-        overrides: {isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(false)},
-      );
-
-      expect(container.read(lichessConnectionStatusProvider), LichessConnectionStatus.networkDown);
-    });
-
-    test('returns serverDown when network is available but server is unreachable', () async {
-      final container = await lichessClientContainer(serverDownClient(statusCode: 502));
-
-      await container.read(connectivityChangesProvider.future);
-      await container.read(lichessClientProvider).get(Uri(path: '/api/account'));
-
-      expect(container.read(lichessConnectionStatusProvider), LichessConnectionStatus.serverDown);
-      expect(container.read(lichessConnectionStatusProvider).isServerUnavailable, isTrue);
-    });
-
-    test('returns serverMaintenance when the server is in planned maintenance', () async {
-      final container = await lichessClientContainer(serverDownClient(statusCode: 503));
-
-      await container.read(connectivityChangesProvider.future);
-      await container.read(lichessClientProvider).get(Uri(path: '/api/account'));
-
-      expect(
-        container.read(lichessConnectionStatusProvider),
-        LichessConnectionStatus.serverMaintenance,
-      );
-      expect(container.read(lichessConnectionStatusProvider).isServerUnavailable, isTrue);
-    });
-
-    test('networkDown takes precedence over an unreachable server', () async {
-      final container = await makeContainer(
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-            (ref) => FakeHttpClientFactory(() => serverDownClient(statusCode: 502)),
-          ),
-          isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(false),
-        },
-      );
-
-      await container.read(lichessClientProvider).get(Uri(path: '/api/account'));
-
-      expect(container.read(serverStatusProvider), ServerStatus.down);
-      expect(container.read(lichessConnectionStatusProvider), LichessConnectionStatus.networkDown);
     });
   });
 }

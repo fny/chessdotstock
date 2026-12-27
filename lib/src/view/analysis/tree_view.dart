@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
-import 'package:lichess_mobile/src/view/game/game_result_dialog.dart';
+import 'package:lichess_mobile/src/view/game/game_result.dart';
 import 'package:lichess_mobile/src/widgets/pgn.dart';
 import 'package:lichess_mobile/src/widgets/variations_bar.dart';
 import 'package:material_ui/material_ui.dart';
@@ -29,7 +29,6 @@ class const AnalysisTreeView(final AnalysisOptions options) extends ConsumerWidg
             DebouncedPgnTreeView(
               root: analysisState.root,
               currentPath: analysisState.currentPath,
-              livePath: analysisState.pathToLiveMove,
               pgnRootComments: analysisState.pgnRootComments,
               notifier: ref.read(ctrlProvider.notifier),
               // Avoid overlap with the divider of the analysis tab bar
@@ -37,7 +36,6 @@ class const AnalysisTreeView(final AnalysisOptions options) extends ConsumerWidg
               shouldShowComputerAnalysis: enableServerAnalysis,
               shouldShowComments: enableServerAnalysis && prefs.showPgnComments,
               shouldShowAnnotations: enableServerAnalysis && prefs.showAnnotations,
-              premovePaths: analysisState.forecast?.lines,
               displayMode: prefs.inlineNotation ? .inlineNotation : .twoColumn,
             ),
             if (analysisState.archivedGame != null)

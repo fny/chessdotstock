@@ -1,15 +1,10 @@
-/// @docImport 'package:lichess_mobile/src/binding/binding_fdroid.dart';
-library;
-
 import 'package:flutter/widgets.dart';
-import 'package:lichess_mobile/src/binding/crashlytics.dart';
-import 'package:lichess_mobile/src/binding/messaging_stub.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A singleton class that provides access to plugins and external APIs.
 ///
 /// Only one instance of this class will be created during the app's lifetime.
-/// See the concrete implementation [FdroidLichessBinding] for the app.
+/// See the concrete implementation [AppLichessBinding] for the app.
 ///
 /// Modeled after the Flutter framework's [WidgetsBinding] class.
 ///
@@ -55,42 +50,19 @@ abstract class LichessBinding() {
     return instance!;
   }
 
-  /// Counts how many times the app has been (cold) started.
-  int get numAppStarts;
-
   /// The shared preferences instance. Must be preloaded before use.
   ///
   /// This is a synchronous getter that throws an error if shared preferences
   /// have not yet been initialized.
   SharedPreferencesWithCache get sharedPreferences;
-
-  /// Initialize Firebase.
-  ///
-  /// This wraps `Firebase.initializeApp`.
-  ///
-  /// This should be called only once before the app starts.
-  Future<void> initializeFirebase();
-
-  /// Wraps [FirebaseMessaging.instance].
-  FirebaseMessaging get firebaseMessaging;
-
-  /// Wraps `FirebaseCrashlytics.instance`.
-  Crashlytics get firebaseCrashlytics;
-
-  /// Wraps [FirebaseMessaging.onMessage].
-  Stream<RemoteMessage> get firebaseMessagingOnMessage;
-
-  /// Wraps [FirebaseMessaging.onMessageOpenedApp].
-  Stream<RemoteMessage> get firebaseMessagingOnMessageOpenedApp;
-
-  /// Wraps [FirebaseMessaging.onBackgroundMessage].
-  void firebaseMessagingOnBackgroundMessage(BackgroundMessageHandler handler);
 }
 
-/// Base class for [LichessBinding] implementations, providing shared logic for the Play Store and
-/// F-Droid versions.
-abstract class LichessBindingBase() extends LichessBinding {
-  late Future<SharedPreferencesWithCache> _sharedPreferencesWithCache;
+/// The [LichessBinding] of the app.
+class AppLichessBinding() extends LichessBinding {
+  factory ensureInitialized() {
+    return LichessBinding.ensureInitialized(() => AppLichessBinding());
+  }
+
   SharedPreferencesWithCache? _syncSharedPreferencesWithCache;
 
   @override
@@ -111,34 +83,13 @@ abstract class LichessBindingBase() extends LichessBinding {
     return _syncSharedPreferencesWithCache!;
   }
 
-  static const String _kNumAppStartsKey = 'app_starts';
-
-  @override
-  int get numAppStarts => sharedPreferences.getInt(_kNumAppStartsKey) ?? 0;
-
   /// Preload shared preferences.
   ///
   /// This should be called only once before the app starts. Must be called before
   /// [sharedPreferences] is accessed.
   Future<void> preloadSharedPreferences() async {
-    _sharedPreferencesWithCache = SharedPreferencesWithCache.create(
+    _syncSharedPreferencesWithCache = await SharedPreferencesWithCache.create(
       cacheOptions: const SharedPreferencesWithCacheOptions(),
     );
-    _syncSharedPreferencesWithCache = await _sharedPreferencesWithCache;
-
-    final appStarts = sharedPreferences.getInt(_kNumAppStartsKey) ?? 0;
-    sharedPreferences.setInt(_kNumAppStartsKey, appStarts + 1);
   }
-
-  @override
-  FirebaseMessaging get firebaseMessaging => const FirebaseMessaging();
-
-  @override
-  void firebaseMessagingOnBackgroundMessage(BackgroundMessageHandler handler) {}
-
-  @override
-  Stream<RemoteMessage> get firebaseMessagingOnMessage => const Stream.empty();
-
-  @override
-  Stream<RemoteMessage> get firebaseMessagingOnMessageOpenedApp => const Stream.empty();
 }

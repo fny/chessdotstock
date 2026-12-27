@@ -6,7 +6,6 @@ import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
@@ -174,11 +173,6 @@ sealed class const PvData._() with _$PvData {
       final move = Move.parse(uciMove);
       final movesString = moves.join(' ');
       if (move == null) {
-        LichessBinding.instance.firebaseCrashlytics.recordError(
-          'Invalid UCI move: "$uciMove" in PV: $movesString for position: ${pos.fen} rule: ${pos.rule}',
-          null,
-          reason: 'Failed to parse UCI move from PV',
-        );
         _logger.warning(
           'Invalid UCI move: "$uciMove" in PV: $movesString for position: ${pos.fen}',
         );

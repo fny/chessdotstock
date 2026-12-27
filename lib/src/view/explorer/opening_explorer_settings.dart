@@ -1,21 +1,10 @@
 import 'dart:math';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.dart';
-import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/user/search_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
-import 'package:lichess_mobile/src/widgets/filter.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// The padding of each group of settings, also used by [_DateRangeInputs].
@@ -25,142 +14,7 @@ class const OpeningExplorerSettings() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(openingExplorerPreferencesProvider);
-    final isLoggedIn = ref.watch(isLoggedInProvider);
-    // Only the masters database is available without an account.
-    final db = isLoggedIn ? prefs.db : OpeningDatabase.master;
     final notifier = ref.read(openingExplorerPreferencesProvider.notifier);
-
-    Widget speedLabel(Speed speed) => Text(
-      String.fromCharCode(speed.icon.codePoint),
-      style: TextStyle(fontFamily: speed.icon.fontFamily, fontSize: 18.0),
-    );
-    String speedTooltip(Speed speed) =>
-        Perf.fromVariantAndSpeed(Variant.standard, speed).label(context.l10n);
-
-    final List<Widget> masterDbSettings = [
-      _DateRangeInputs(
-        key: const ValueKey(OpeningDatabase.master),
-        yearOnly: true,
-        earliest: MasterDb.earliestDate,
-        since: prefs.masterDb.since,
-        until: prefs.masterDb.until,
-        onChanged: (since, until) => notifier.setMasterDbDates(since: since, until: until),
-      ),
-    ];
-
-    final List<Widget> lichessDbSettings = [
-      Padding(
-        padding: _kGroupPadding,
-        child: Filter<Speed>(
-          filterName: context.l10n.timeControl,
-          filterType: FilterType.multipleChoice,
-          choices: LichessDb.kAvailableSpeeds,
-          choiceLabel: speedLabel,
-          choiceTooltip: speedTooltip,
-          choiceSelected: (speed) => prefs.lichessDb.speeds.contains(speed),
-          onSelected: (speed, _) => notifier.toggleLichessDbSpeed(speed),
-        ),
-      ),
-      Padding(
-        padding: _kGroupPadding,
-        child: Filter<int>(
-          filterName: context.l10n.rating,
-          filterType: FilterType.multipleChoice,
-          choices: LichessDb.kAvailableRatings,
-          choiceLabel: (rating) => Text(rating.toString()),
-          choiceTooltip: (rating) => rating == 400
-              ? '400-1000'
-              : rating == 2500
-              ? '2500+'
-              : '$rating-${rating + 200}',
-          choiceSelected: (rating) => prefs.lichessDb.ratings.contains(rating),
-          onSelected: (rating, _) => notifier.toggleLichessDbRating(rating),
-        ),
-      ),
-      _DateRangeInputs(
-        key: const ValueKey(OpeningDatabase.lichess),
-        earliest: LichessDb.earliestDate,
-        since: prefs.lichessDb.since,
-        until: prefs.lichessDb.until,
-        onChanged: (since, until) => notifier.setLichessDbDates(since: since, until: until),
-      ),
-    ];
-    final List<Widget> playerDbSettings = [
-      Padding(
-        padding: _kGroupPadding,
-        child: Text.rich(
-          TextSpan(
-            text: '${context.l10n.player}: ',
-            style: const TextStyle(fontSize: 18),
-            children: [
-              TextSpan(
-                recognizer: TapGestureRecognizer()
-                  ..onTap = () => Navigator.of(context).push(
-                    SearchScreen.buildRoute(
-                      onUserTap: (user) {
-                        notifier.setPlayerDbUsernameOrId(user.name);
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                  ),
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  decoration: TextDecoration.underline,
-                ),
-                text: prefs.playerDb.username ?? 'Select a Lichess player',
-              ),
-            ],
-          ),
-        ),
-      ),
-      Padding(
-        padding: _kGroupPadding,
-        child: Filter<Side>(
-          filterName: context.l10n.side,
-          filterType: FilterType.singleChoice,
-          choices: Side.values,
-          choiceLabel: (side) => Text(switch (side) {
-            Side.white => context.l10n.white,
-            Side.black => context.l10n.black,
-          }),
-          choiceSelected: (side) => prefs.playerDb.side == side,
-          onSelected: (side, _) => notifier.setPlayerDbSide(side),
-        ),
-      ),
-      Padding(
-        padding: _kGroupPadding,
-        child: Filter<Speed>(
-          filterName: context.l10n.timeControl,
-          filterType: FilterType.multipleChoice,
-          choices: PlayerDb.kAvailableSpeeds,
-          choiceLabel: speedLabel,
-          choiceTooltip: speedTooltip,
-          choiceSelected: (speed) => prefs.playerDb.speeds.contains(speed),
-          onSelected: (speed, _) => notifier.togglePlayerDbSpeed(speed),
-        ),
-      ),
-      Padding(
-        padding: _kGroupPadding,
-        child: Filter<GameMode>(
-          filterName: context.l10n.mode,
-          filterType: FilterType.multipleChoice,
-          choices: GameMode.values,
-          choiceLabel: (gameMode) => Text(switch (gameMode) {
-            GameMode.casual => context.l10n.casual,
-            GameMode.rated => context.l10n.rated,
-          }),
-          choiceSelected: (gameMode) => prefs.playerDb.gameModes.contains(gameMode),
-          onSelected: (gameMode, _) => notifier.togglePlayerDbGameMode(gameMode),
-        ),
-      ),
-      _DateRangeInputs(
-        key: const ValueKey(OpeningDatabase.player),
-        earliest: PlayerDb.earliestDate,
-        since: prefs.playerDb.since,
-        until: prefs.playerDb.until,
-        onChanged: (since, until) => notifier.setPlayerDbDates(since: since, until: until),
-      ),
-    ];
 
     return BottomSheetScrollableContainer(
       // With the groups' own padding, 16 around the content and between the groups.
@@ -168,38 +22,14 @@ class const OpeningExplorerSettings() extends ConsumerWidget {
       children: [
         Padding(
           padding: _kGroupPadding,
-          child: Column(
-            crossAxisAlignment: .start,
-            children: [
-              Filter<OpeningDatabase>(
-                filterName: context.l10n.database,
-                filterType: FilterType.singleChoice,
-                choices: OpeningDatabase.values,
-                choiceLabel: (choice) => Text(switch (choice) {
-                  OpeningDatabase.master => 'Masters',
-                  OpeningDatabase.lichess => 'Lichess',
-                  OpeningDatabase.player => context.l10n.player,
-                }),
-                choiceSelected: (choice) => choice == db,
-                choiceEnabled: (choice) => isLoggedIn || choice == OpeningDatabase.master,
-                onSelected: (choice, _) => notifier.setDatabase(choice),
-              ),
-              if (!isLoggedIn)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8.0),
-                  child: Text(
-                    'Sign in to use the Lichess and player databases.',
-                    style: TextTheme.of(context).bodySmall,
-                  ),
-                ),
-            ],
-          ),
+          child: Text('Games of masters', style: TextTheme.of(context).titleMedium),
         ),
-        ...switch (db) {
-          OpeningDatabase.master => masterDbSettings,
-          OpeningDatabase.lichess => lichessDbSettings,
-          OpeningDatabase.player => playerDbSettings,
-        },
+        _DateRangeInputs(
+          earliest: MasterDb.earliestDate,
+          since: prefs.masterDb.since,
+          until: prefs.masterDb.until,
+          onChanged: (since, until) => notifier.setMasterDbDates(since: since, until: until),
+        ),
       ],
     );
   }
@@ -211,12 +41,7 @@ class const _DateRangeInputs({
   required final DateTime? until,
   required final DateTime earliest,
   required final void Function(DateTime? since, DateTime? until) onChanged,
-  final bool yearOnly = false,
-  super.key,
 }) extends StatelessWidget {
-  String _format(DateTime date) =>
-      yearOnly ? '${date.year}' : '${date.year}-${date.month.toString().padLeft(2, '0')}';
-
   Future<void> _pickSince(BuildContext context) async {
     final date = await _pickDate(
       context,
@@ -246,18 +71,16 @@ class const _DateRangeInputs({
     DateTime? last,
   }) async {
     final today = DateUtils.dateOnly(DateTime.now());
-    final firstDate = DateTime(first.year, yearOnly ? 1 : first.month);
-    final lastDayOfLast = last != null
-        ? DateTime(last.year, yearOnly ? 13 : last.month + 1, 0)
-        : today;
+    final firstDate = DateTime(first.year);
+    final lastDayOfLast = last != null ? DateTime(last.year, 13, 0) : today;
     final lastDate = lastDayOfLast.isAfter(today) ? today : lastDayOfLast;
     final initial = selected ?? lastDate;
-    final initialMonth = DateTime(initial.year, initial.month);
-    final initialDate = initialMonth.isBefore(firstDate)
+    final initialYear = DateTime(initial.year);
+    final initialDate = initialYear.isBefore(firstDate)
         ? firstDate
-        : initialMonth.isAfter(lastDate)
+        : initialYear.isAfter(lastDate)
         ? lastDate
-        : initialMonth;
+        : initialYear;
 
     final DateTime? picked;
     if (Theme.of(context).platform == TargetPlatform.iOS) {
@@ -270,17 +93,16 @@ class const _DateRangeInputs({
     } else {
       picked = await showDialog<DateTime>(
         context: context,
-        builder: (_) => _MonthYearPickerDialog(
+        builder: (_) => _YearPickerDialog(
           title: title,
           selected: selected != null ? initialDate : null,
           firstDate: firstDate,
           lastDate: lastDate,
-          yearOnly: yearOnly,
         ),
       );
     }
     if (picked == null) return null;
-    return yearOnly ? DateTime.utc(picked.year) : DateTime.utc(picked.year, picked.month);
+    return DateTime.utc(picked.year);
   }
 
   Future<DateTime?> _showCupertinoPicker(
@@ -313,26 +135,17 @@ class const _DateRangeInputs({
                 ],
               ),
               Expanded(
-                child: yearOnly
-                    ? CupertinoPicker(
-                        itemExtent: 32.0,
-                        scrollController: FixedExtentScrollController(
-                          initialItem: initialDate.year - firstDate.year,
-                        ),
-                        onSelectedItemChanged: (index) =>
-                            selected = DateTime(firstDate.year + index),
-                        children: [
-                          for (var year = firstDate.year; year <= lastDate.year; year++)
-                            Center(child: Text('$year')),
-                        ],
-                      )
-                    : CupertinoDatePicker(
-                        mode: .monthYear,
-                        initialDateTime: initialDate,
-                        minimumDate: firstDate,
-                        maximumDate: lastDate,
-                        onDateTimeChanged: (date) => selected = date,
-                      ),
+                child: CupertinoPicker(
+                  itemExtent: 32.0,
+                  scrollController: FixedExtentScrollController(
+                    initialItem: initialDate.year - firstDate.year,
+                  ),
+                  onSelectedItemChanged: (index) => selected = DateTime(firstDate.year + index),
+                  children: [
+                    for (var year = firstDate.year; year <= lastDate.year; year++)
+                      Center(child: Text('$year')),
+                  ],
+                ),
               ),
             ],
           ),
@@ -350,7 +163,7 @@ class const _DateRangeInputs({
           Expanded(
             child: _DateField(
               label: context.l10n.since,
-              value: since != null ? _format(since!) : null,
+              value: since != null ? '${since!.year}' : null,
               onTap: () => _pickSince(context),
               onClear: () => onChanged(null, until),
             ),
@@ -359,7 +172,7 @@ class const _DateRangeInputs({
           Expanded(
             child: _DateField(
               label: context.l10n.until,
-              value: until != null ? _format(until!) : null,
+              value: until != null ? '${until!.year}' : null,
               onTap: () => _pickUntil(context),
               onClear: () => onChanged(since, null),
             ),
@@ -402,21 +215,18 @@ class const _DateField({
 const _kPickerColumns = 3;
 const _kPickerRowHeight = 52.0;
 
-/// A Material dialog picking a year, then a month of that year unless [yearOnly] is true.
-class const _MonthYearPickerDialog({
+/// A Material dialog picking a year.
+class const _YearPickerDialog({
   required final String title,
   required final DateTime? selected,
   required final DateTime firstDate,
   required final DateTime lastDate,
-  required final bool yearOnly,
 }) extends StatefulWidget {
   @override
-  State<_MonthYearPickerDialog> createState() => _MonthYearPickerDialogState();
+  State<_YearPickerDialog> createState() => _YearPickerDialogState();
 }
 
-class _MonthYearPickerDialogState() extends State<_MonthYearPickerDialog> {
-  int? _year;
-
+class _YearPickerDialogState() extends State<_YearPickerDialog> {
   // Scrolls the years so that the selected one, or else the last one, is visible.
   late final _scrollController = ScrollController(
     initialScrollOffset:
@@ -437,7 +247,6 @@ class _MonthYearPickerDialogState() extends State<_MonthYearPickerDialog> {
   @override
   Widget build(BuildContext context) {
     final localizations = MaterialLocalizations.of(context);
-    final year = _year;
     const gridDelegate = SliverGridDelegateWithFixedCrossAxisCount(
       crossAxisCount: _kPickerColumns,
       mainAxisExtent: _kPickerRowHeight,
@@ -448,54 +257,19 @@ class _MonthYearPickerDialogState() extends State<_MonthYearPickerDialog> {
       content: SizedBox(
         width: 300,
         height: 300,
-        child: year == null
-            ? GridView.builder(
-                controller: _scrollController,
-                gridDelegate: gridDelegate,
-                itemCount: widget.lastDate.year - widget.firstDate.year + 1,
-                itemBuilder: (context, index) {
-                  final year = widget.firstDate.year + index;
-                  return _PickerCell(
-                    label: '$year',
-                    isSelected: year == widget.selected?.year,
-                    onPressed: () => widget.yearOnly
-                        ? Navigator.of(context).pop(DateTime(year))
-                        : setState(() => _year = year),
-                  );
-                },
-              )
-            : Column(
-                children: [
-                  Row(
-                    children: [
-                      IconButton(
-                        icon: const Icon(Icons.arrow_back),
-                        tooltip: localizations.backButtonTooltip,
-                        onPressed: () => setState(() => _year = null),
-                      ),
-                      Text('$year', style: Theme.of(context).textTheme.titleMedium),
-                    ],
-                  ),
-                  Expanded(
-                    child: GridView.builder(
-                      gridDelegate: gridDelegate,
-                      itemCount: DateTime.monthsPerYear,
-                      itemBuilder: (context, index) {
-                        final month = DateTime(year, index + 1);
-                        final isEnabled =
-                            !month.isBefore(widget.firstDate) && !month.isAfter(widget.lastDate);
-                        return _PickerCell(
-                          label: DateFormat.MMM().format(month),
-                          isSelected:
-                              widget.selected?.year == year &&
-                              widget.selected?.month == month.month,
-                          onPressed: isEnabled ? () => Navigator.of(context).pop(month) : null,
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
+        child: GridView.builder(
+          controller: _scrollController,
+          gridDelegate: gridDelegate,
+          itemCount: widget.lastDate.year - widget.firstDate.year + 1,
+          itemBuilder: (context, index) {
+            final year = widget.firstDate.year + index;
+            return _PickerCell(
+              label: '$year',
+              isSelected: year == widget.selected?.year,
+              onPressed: () => Navigator.of(context).pop(DateTime(year)),
+            );
+          },
+        ),
       ),
       actions: [
         TextButton(
@@ -507,12 +281,11 @@ class _MonthYearPickerDialogState() extends State<_MonthYearPickerDialog> {
   }
 }
 
-/// A year or month of [_MonthYearPickerDialog], filled when [isSelected] and disabled when
-/// [onPressed] is null.
+/// A year of [_YearPickerDialog], filled when [isSelected].
 class const _PickerCell({
   required final String label,
   required final bool isSelected,
-  required final VoidCallback? onPressed,
+  required final VoidCallback onPressed,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

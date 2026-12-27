@@ -1,7 +1,6 @@
 import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartchess/dartchess.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
@@ -9,13 +8,11 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/utils/color_palette.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/settings/background_theme_choice_screen.dart';
 import 'package:lichess_mobile/src/view/settings/board_choice_screen.dart';
-import 'package:lichess_mobile/src/view/settings/color_scheme_debug_screen.dart';
 import 'package:lichess_mobile/src/view/settings/piece_set_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -68,7 +65,7 @@ class _BodyState() extends ConsumerState<_Body> {
 
   /// Opens the custom background selection screen.
   ///
-  /// Only an actual background color or image makes the background custom, so any transient
+  /// Only an actual background color makes the background custom, so any transient
   /// selection is discarded when the user comes back without having picked one.
   Future<void> pickCustomBackground() async {
     await Navigator.of(context).push(BackgroundChoiceScreen.buildRoute());
@@ -117,23 +114,11 @@ class _BodyState() extends ConsumerState<_Body> {
                 ListSection(
                   hasLeading: true,
                   children: [
-                    if (getSystemCorePalettes() != null)
-                      SwitchSettingTile(
-                        leading: const Icon(Icons.colorize_outlined),
-                        title: Text(context.l10n.mobileSystemColors),
-                        value: generalPrefs.systemColors,
-                        onChanged: (value) {
-                          ref.read(generalPreferencesProvider.notifier).toggleSystemColors();
-                        },
-                      ),
                     SettingsListTile(
                       icon: const Icon(Icons.brightness_medium_outlined),
                       settingsLabel: Text(context.l10n.background),
                       settingsValue: isCustomBackground
-                          ? backgroundColor?.label ??
-                                (generalPrefs.backgroundImage != null
-                                    ? context.l10n.backgroundImage
-                                    : context.l10n.mobileCustomizeButton)
+                          ? backgroundColor?.label ?? context.l10n.mobileCustomizeButton
                           : generalPrefs.themeMode.title(context.l10n),
                       trailing: backgroundColor != null
                           ? _ColorCircle(color: backgroundColor.darker)
@@ -163,7 +148,7 @@ class _BodyState() extends ConsumerState<_Body> {
                                 // written, so the two updates must be sequenced, or the second
                                 // one would overwrite the first with a stale state.
                                 notifier
-                                    .setBackground(backgroundColor: null, backgroundImage: null)
+                                    .setBackground(null)
                                     .then((_) => notifier.setBackgroundThemeMode(value));
                               } else {
                                 notifier.setBackgroundThemeMode(value);
@@ -352,13 +337,6 @@ class _BodyState() extends ConsumerState<_Body> {
                                 }
                               : null,
                         ),
-                        if (kDebugMode)
-                          ListTile(
-                            leading: const Icon(Icons.palette_outlined),
-                            title: const Text('Color scheme (debug)'),
-                            onTap: () =>
-                                Navigator.of(context).push(ColorSchemeDebugScreen.buildRoute()),
-                          ),
                       ],
                     ),
                   ],

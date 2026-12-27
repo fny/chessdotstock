@@ -4,12 +4,9 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/explorer/tablebase.dart';
 import 'package:lichess_mobile/src/model/explorer/tablebase_repository.dart';
-import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
 import '../../network/fake_http_client_factory.dart';
@@ -179,7 +176,7 @@ void main() {
       });
 
       final container = await lichessClientContainer(mockClient);
-      final client = container.read(lichessClientProvider);
+      final client = container.read(sessionlessClientProvider);
 
       final repo = TablebaseRepository(client);
 
@@ -236,7 +233,7 @@ void main() {
       });
 
       final container = await lichessClientContainer(mockClient);
-      final client = container.read(lichessClientProvider);
+      final client = container.read(sessionlessClientProvider);
       final repo = TablebaseRepository(client);
 
       await repo.getTablebaseEntry('fen', Variant.standard);
@@ -247,7 +244,7 @@ void main() {
       expect(paths, ['/standard', '/standard', '/atomic', '/antichess']);
     });
 
-    test('does not send the session of the signed in user', () async {
+    test('sends only the version of the app', () async {
       final requests = <http.BaseRequest>[];
       final container = await makeContainer(
         overrides: {
@@ -271,16 +268,11 @@ void main() {
             );
           }),
         },
-        authUser: const AuthUser(
-          token: 'test-token',
-          user: LightUser(id: UserId('test-user-id'), name: 'test-username'),
-        ),
       );
 
       await container.read(tablebaseRepositoryProvider).getTablebaseEntry('fen', Variant.standard);
 
       final headers = requests.single.headers;
-      expect(headers.containsKey('Authorization'), isFalse);
       expect(headers['User-Agent'], 'ChessDotStock/0.0.0');
     });
 

@@ -41,46 +41,10 @@ class const MoveConverter() implements JsonConverter<Move, String> {
   String toJson(Move object) => object.uci;
 }
 
-/// Returns `true` if the move is a pawn promotion move that is not yet promoted.
-bool isPromotionPawnMove(Position position, NormalMove move) {
-  return move.promotion == null &&
-      position.board.roleAt(move.from) == Role.pawn &&
-      ((move.to.rank == Rank.first && position.turn == Side.black) ||
-          (move.to.rank == Rank.eighth && position.turn == Side.white));
-}
-
 String fenToEpd(String fen) {
   // EPD is FEN without the halfmove clock and fullmove number
   return fen.split(' ').take(4).join(' ');
 }
-
-/// Set of supported variants for reading a game (not playing).
-const ISet<Variant> readSupportedVariants = ISetConst({
-  Variant.standard,
-  Variant.chess960,
-  Variant.fromPosition,
-  Variant.antichess,
-  Variant.atomic,
-  Variant.kingOfTheHill,
-  Variant.threeCheck,
-  Variant.racingKings,
-  Variant.horde,
-  Variant.crazyhouse,
-});
-
-/// List of supported variants for playing a game.
-const IList<Variant> playSupportedVariants = IListConst([
-  Variant.standard,
-  Variant.chess960,
-  Variant.kingOfTheHill,
-  Variant.threeCheck,
-  Variant.crazyhouse,
-  Variant.antichess,
-  Variant.atomic,
-  Variant.horde,
-  Variant.racingKings,
-  Variant.fromPosition,
-]);
 
 enum Variant() {
   standard,
@@ -168,21 +132,6 @@ enum Variant() {
         return l10n.variantCrazyhouseTitle;
     }
   }
-
-  bool sideCanCastle(Side side) {
-    if (this == Variant.racingKings) return false;
-    if (this == Variant.antichess) return false;
-    if (side == Side.white && this == Variant.horde) return false;
-    return true;
-  }
-
-  bool get hasEnPassant => this != Variant.racingKings;
-
-  bool get isReadSupported => readSupportedVariants.contains(this);
-
-  bool get isPlaySupported => playSupportedVariants.contains(this);
-
-  bool get hasDropMoves => this == Variant.crazyhouse;
 
   static final IMap<String, Variant> nameMap = IMap(values.asNameMap());
 
@@ -293,31 +242,6 @@ sealed class const FullOpening._() with _$FullOpening implements Opening {
 }
 
 extension ChessExtension on Pick {
-  Move asUciMoveOrThrow() {
-    final value = this.required().value;
-    if (value is Move) {
-      return value;
-    }
-    if (value is String) {
-      final move = Move.parse(value);
-      if (move != null) {
-        return move;
-      } else {
-        throw PickException.fromPick(this, "can't be casted to Move", detail: 'invalid UCI string');
-      }
-    }
-    throw PickException.fromPick(this, "can't be casted to Move");
-  }
-
-  Move? asUciMoveOrNull() {
-    if (value == null) return null;
-    try {
-      return asUciMoveOrThrow();
-    } catch (_) {
-      return null;
-    }
-  }
-
   Side asSideOrThrow() {
     final value = this.required().value;
     if (value is Side) {
@@ -342,19 +266,6 @@ extension ChessExtension on Pick {
     }
   }
 
-  Square asSquareOrThrow() {
-    return Square.parse(this.required().value as String)!;
-  }
-
-  Square? asSquareOrNull() {
-    if (value == null) return null;
-    try {
-      return asSquareOrThrow();
-    } catch (_) {
-      return null;
-    }
-  }
-
   Variant asVariantOrThrow() {
     final value = this.required().value;
     if (value is Variant) {
@@ -372,14 +283,5 @@ extension ChessExtension on Pick {
       }
     }
     throw PickException.fromPick(this, "can't be casted to Variant");
-  }
-
-  Variant? asVariantOrNull() {
-    if (value == null) return null;
-    try {
-      return asVariantOrThrow();
-    } catch (_) {
-      return null;
-    }
   }
 }

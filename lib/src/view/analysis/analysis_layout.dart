@@ -36,8 +36,7 @@ enum AnalysisTab(final IconData icon) {
   explorer(Icons.explore),
   moves(LichessIcons.flow_cascade),
   summary(Icons.area_chart),
-  moveTimes(Icons.punch_clock),
-  conditionalPremoves(Icons.save);
+  moveTimes(Icons.punch_clock);
 
   String l10n(AppLocalizations l10n) {
     switch (this) {
@@ -51,8 +50,6 @@ enum AnalysisTab(final IconData icon) {
         return l10n.computerAnalysis;
       case AnalysisTab.moveTimes:
         return l10n.moveTimes;
-      case AnalysisTab.conditionalPremoves:
-        return l10n.conditionalPremoves;
     }
   }
 }

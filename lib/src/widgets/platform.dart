@@ -7,10 +7,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
 import 'package:flutter/foundation.dart' show ValueListenable, kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ConsumerWidget, WidgetRef;
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/theme.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart'
-    show NavigationSheetScope, showAdaptiveNavigationSheet;
 import 'package:lichess_mobile/src/widgets/buttons.dart' show SemanticIconButton;
 import 'package:lichess_mobile/src/widgets/misc.dart' show AppBarTitleText;
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart'
@@ -21,7 +18,6 @@ import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         GlassAppBar,
         GlassBarItem,
         GlassBarItemBackground,
-        GlassButton,
         GlassContainer,
         GlassPinnedBarChrome,
         GlassScaffold,
@@ -93,32 +89,6 @@ int _iosMajorVersion() {
   return match != null ? int.parse(match.group(0)!) : 26;
 }
 
-/// A simple widget that builds different things on different platforms.
-class const PlatformWidget({
-  super.key,
-  required final WidgetBuilder androidBuilder,
-  required final WidgetBuilder iosBuilder,
-}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    if (Theme.of(context).platform == TargetPlatform.iOS) {
-      return iosBuilder(context);
-    } else {
-      return androidBuilder(context);
-    }
-  }
-}
-
-class const PlatformShareIcon({super.key}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return PlatformWidget(
-      androidBuilder: (_) => const Icon(Icons.share),
-      iosBuilder: (_) => const Icon(Icons.ios_share),
-    );
-  }
-}
-
 /// A platform-aware circular loading indicator to be used in [AppBar.actions].
 class const PlatformAppBarLoadingIndicator({super.key}) extends StatelessWidget {
   @override
@@ -165,13 +135,6 @@ const double _kStatusBarBlurMaxSigma = 8.0;
 
 /// Height of the tint of a [PlatformAppBar] below its buttons, when it has no bottom.
 const double _kGlassBarTintBottomPadding = 8.0;
-
-/// Space around a control (segmented control, chips) in the `bottom` of a [PlatformAppBar] on iOS:
-/// a gap below the app bar buttons, and the body's side padding.
-const EdgeInsets kGlassAppBarBottomPadding = EdgeInsets.fromLTRB(16.0, 12.0, 16.0, 8.0);
-
-/// Height of a control (segmented control, chips) in the `bottom` of a [PlatformAppBar] on iOS.
-const double kGlassAppBarBottomControlHeight = 36.0;
 
 /// The package's iOS 27 `glassEffect(.regular)` glass, in the brightness of the app theme: the
 /// glass of every liquid glass widget of the app.
@@ -299,8 +262,7 @@ const double _kPinnedCompactButtonsGap = 6.0;
 /// transparency on iOS.
 ///
 /// On iOS the [Scaffold] is placed inside a [GlassScaffold], which draws the [appBar] as a liquid
-/// glass navigation bar above the body. On the root screen of a tab the [appBar] is not sticky: it
-/// scrolls away with the body, like the iOS 26 main tabs.
+/// glass navigation bar above the body.
 ///
 /// Limitations:
 /// - It does not work with a [CustomScrollView] and [SliverAppBar] as the body.
@@ -330,16 +292,12 @@ class const PlatformScaffold({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // Check if a parent Scaffold has extendBody set to true.
-    // This is the case if this scaffold is built inside a root tab where the main scaffold holds
-    // the bottom navigation bar.
-    final hasExtendedBodyParentScaffold = MainTabScaffoldProperties.hasExtendedBody(context);
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
 
     final scaffold = Scaffold(
       // On iOS the background is painted by the GlassScaffold, behind the glass app bar.
       backgroundColor: isIOS ? Colors.transparent : null,
-      extendBody: extendBody ?? hasExtendedBodyParentScaffold,
+      extendBody: extendBody ?? false,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,
       appBar: isIOS ? null : appBar,
       body: body,
@@ -347,30 +305,17 @@ class const PlatformScaffold({
       persistentFooterButtons: persistentFooterButtons,
       floatingActionButton: floatingActionButton,
       bottomSheet: bottomSheet,
-      bottomNavigationBar:
-          bottomNavigationBar ??
-          (hasExtendedBodyParentScaffold
-              ? Container(
-                  color: Colors.transparent,
-                  height: MediaQuery.paddingOf(context).bottom,
-                  width: double.infinity,
-                )
-              : null),
+      bottomNavigationBar: bottomNavigationBar,
     );
 
     if (!isIOS) return scaffold;
 
-    final isTabRoot = hasExtendedBodyParentScaffold && (ModalRoute.of(context)?.isFirst ?? false);
-    final stickyAppBar = appBar != null && !isTabRoot;
     // A sticky app bar with a title, over scrolling content, is tinted while content is scrolled
     // under it, like a UIKit navigation bar. A search field is glass, so it does not count as a
     // title. Before iOS 26, the buttons are not glass either: every sticky app bar is tinted.
     final title = appBar?.title;
     final hasTintedAppBar =
-        stickyAppBar &&
-        extendBodyBehindAppBar &&
-        (!useLiquidGlass(context) ||
-            (title != null && title is! SearchFieldHero && title is! PlatformSearchBar));
+        appBar != null && extendBodyBehindAppBar && (!useLiquidGlass(context) || title != null);
     final hasLargeTitle = hasTintedAppBar && title != null && appBar!.largeTitle;
     final largeTitleHeight = hasLargeTitle ? _kLargeTitleHeight : 0.0;
     final bottomHeight =
@@ -397,7 +342,7 @@ class const PlatformScaffold({
         statusBarStyle: .auto,
         // The inner Scaffold already resizes for the keyboard.
         resizeToAvoidBottomInset: false,
-        appBar: stickyAppBar
+        appBar: appBar != null
             ? PreferredSize(
                 preferredSize: Size.fromHeight(appBarHeight),
                 child: IconTheme(data: iconTheme, child: appBar!),
@@ -412,7 +357,7 @@ class const PlatformScaffold({
         body: Builder(
           builder: (context) {
             final mediaQuery = MediaQuery.of(context);
-            if (!extendBodyBehindAppBar && stickyAppBar) {
+            if (!extendBodyBehindAppBar && appBar != null) {
               return Padding(
                 padding: EdgeInsets.only(top: mediaQuery.padding.top + appBarHeight),
                 child: MediaQuery.removePadding(
@@ -431,13 +376,7 @@ class const PlatformScaffold({
               ),
               child: IconTheme(
                 data: iconTheme,
-                child: appBar != null && !stickyAppBar
-                    ? _ScrollAwayAppBar(
-                        // The app bar insets itself with the top padding, without its own height.
-                        appBar: MediaQuery(data: mediaQuery, child: appBar!),
-                        child: scaffold,
-                      )
-                    : hasTintedAppBar
+                child: hasTintedAppBar
                     ? Stack(
                         children: [
                           _ScrollEdgeTint(
@@ -715,17 +654,7 @@ class const BlurredBarBackground({
         child: child,
       ),
     );
-    // At the top of a navigation sheet, the blur gets the rounded corners of the sheet: the clip of
-    // the sheet doesn't clip it, only the clip right around it does.
-    final sheetCornerRadius = atBottom
-        ? 0.0
-        : NavigationSheetScope.maybeOf(context)?.topCornerRadius ?? 0.0;
-    return sheetCornerRadius > 0
-        ? ClipRSuperellipse(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(sheetCornerRadius)),
-            child: blur,
-          )
-        : ClipRect(child: blur);
+    return ClipRect(child: blur);
   }
 }
 
@@ -748,58 +677,6 @@ ImageFilter _barTintFilter(BuildContext context) {
     ]),
     inner: blur,
   );
-}
-
-/// Places [appBar] above [child], and moves it up as the main scroll view of [child] scrolls.
-///
-/// The [appBar] covers the top padding of the [MediaQuery], which must account for its height.
-class const _ScrollAwayAppBar({required final Widget appBar, required final Widget child})
-    extends StatefulWidget {
-  @override
-  State<_ScrollAwayAppBar> createState() => _ScrollAwayAppBarState();
-}
-
-class _ScrollAwayAppBarState() extends State<_ScrollAwayAppBar> {
-  final ValueNotifier<double> _scrollOffset = ValueNotifier(0);
-
-  @override
-  void dispose() {
-    _scrollOffset.dispose();
-    super.dispose();
-  }
-
-  bool _onScrollNotification(ScrollNotification notification) {
-    if (notification.depth == 0 && notification.metrics.axis == Axis.vertical) {
-      _scrollOffset.value = notification.metrics.pixels;
-    }
-    return false;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.paddingOf(context).top;
-    return Stack(
-      children: [
-        NotificationListener<ScrollNotification>(
-          onNotification: _onScrollNotification,
-          child: widget.child,
-        ),
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          height: height,
-          child: ValueListenableBuilder(
-            valueListenable: _scrollOffset,
-            // Not clamped below 0, so that the app bar follows the content when it overscrolls.
-            builder: (context, offset, child) =>
-                Transform.translate(offset: Offset(0, -math.min(offset, height)), child: child),
-            child: widget.appBar,
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 class const PlatformAppBar({
@@ -862,14 +739,6 @@ class const PlatformAppBar({
   @override
   Size get preferredSize => _PreferredAppBarSize(kToolbarHeight, bottom?.preferredSize.height);
 
-  /// Whether the app bar has a close button that closes the navigation sheet it is in: on the first
-  /// page of the sheet ([showAdaptiveNavigationSheet]), without a leading of its own.
-  bool _impliesSheetClose(BuildContext context) =>
-      automaticallyImplyLeading &&
-      leading == null &&
-      (ModalRoute.of(context)?.isFirst ?? false) &&
-      NavigationSheetScope.maybeOf(context) != null;
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     assert(this.actions == null || actionsBuilder == null);
@@ -881,18 +750,11 @@ class const PlatformAppBar({
       final colorScheme = ColorScheme.of(context);
       final buttonHeight = compactButtons ? _kGlassCompactButtonHeight : _kGlassToolbarHeight;
       final buttonSettings = ios27GlassSettings(context);
-      // The app bar of the root screen of a tab has a large title, like the iOS 26 main tabs.
-      final isTabRoot =
-          MainTabScaffoldProperties.hasExtendedBody(context) &&
-          (ModalRoute.of(context)?.isFirst ?? false);
-      final defaultTitleStyle = isTabRoot
-          ? CupertinoTheme.of(context).textTheme.navLargeTitleTextStyle
-          : AppBarTheme.of(context).titleTextStyle;
+      final defaultTitleStyle = AppBarTheme.of(context).titleTextStyle;
       final parentRoute = ModalRoute.of(context);
       final isFullscreenDialog = parentRoute is PageRoute && parentRoute.fullscreenDialog;
       final impliesLeading =
           automaticallyImplyLeading && (parentRoute?.impliesAppBarDismissal ?? false);
-      final impliesSheetClose = _impliesSheetClose(context);
       final largeTitleOffset = largeTitle ? _LargeTitleScrollScope.maybeOf(context) : null;
       final inlineTitle = largeTitleOffset != null && title != null
           ? ValueListenableBuilder(
@@ -929,9 +791,8 @@ class const PlatformAppBar({
           : null;
 
       // The buttons are pinned above the navigator by its GlassNavigationShell, which morphs them
-      // into the next route's buttons (see [usePinnedNavBar]). Not for a tab root, whose header
-      // scrolls away. Compact buttons get the shell's size, with a gap below them instead.
-      if (usePinnedNavBar(context) && !isTabRoot) {
+      // into the next route's buttons (see [usePinnedNavBar]). Compact buttons get the shell's size, with a gap below them instead.
+      if (usePinnedNavBar(context)) {
         final foregroundColor = colorScheme.onSurface;
         // The shell builds the items in its own context: they get the themes of the screen and
         // the icon color of the bar.
@@ -1020,13 +881,6 @@ class const PlatformAppBar({
                 icon: const Icon(Icons.close_rounded),
                 label: MaterialLocalizations.of(context).closeButtonTooltip,
                 onTap: () => Navigator.maybePop(context),
-              )
-            else if (impliesSheetClose)
-              GlassBarItem.icon(
-                id: const ('leading', 0),
-                icon: const Icon(Icons.close_rounded),
-                label: MaterialLocalizations.of(context).closeButtonTooltip,
-                onTap: () => NavigationSheetScope.close(context),
               ),
           ],
           actions: [
@@ -1099,12 +953,6 @@ class const PlatformAppBar({
                     : MaterialLocalizations.of(context).backButtonTooltip,
                 onPressed: () => Navigator.maybePop(context),
               )
-            : impliesSheetClose
-            ? IconButton(
-                icon: Icon(Icons.close_rounded, color: colorScheme.onSurface),
-                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                onPressed: () => NavigationSheetScope.close(context),
-              )
             : null,
         actions: actions != null && actions.isNotEmpty
             ? [
@@ -1130,78 +978,13 @@ class const PlatformAppBar({
       titleSpacing: titleSpacing,
       title: title,
       titleTextStyle: titleTextStyle,
-      leading:
-          leading ??
-          (_impliesSheetClose(context)
-              ? IconButton(
-                  icon: const Icon(Icons.close),
-                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  onPressed: () => NavigationSheetScope.close(context),
-                )
-              : null),
+      leading: leading,
       leadingWidth: leadingWidth,
       actions: actions,
       bottom: bottom,
       centerTitle: centerTitle,
       automaticallyImplyLeading: automaticallyImplyLeading,
       animateColor: true,
-    );
-  }
-}
-
-const double _kGlassFloatingButtonHeight = 48.0;
-
-/// An extended floating action button, meant to be the [PlatformScaffold.floatingActionButton].
-///
-/// On iOS 26 and later it is a liquid glass capsule, otherwise a [FloatingActionButton.extended].
-class const PlatformFloatingActionButton({
-  super.key,
-  required final String label,
-  required final VoidCallback onPressed,
-  final Widget? icon,
-  final String? tooltip,
-}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    if (useLiquidGlass(context)) {
-      final foregroundColor = onProminentGlassColor(context);
-      return GlassButton.custom(
-        onTap: onPressed,
-        label: label,
-        settings: prominentGlassSettings(context),
-        height: _kGlassFloatingButtonHeight,
-        shape: const LiquidRoundedSuperellipse(borderRadius: _kGlassFloatingButtonHeight / 2),
-        // Floats alone over the content, there is no parent glass layer to share.
-        useOwnLayer: true,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: IconTheme.merge(
-            data: IconThemeData(color: foregroundColor),
-            child: Row(
-              mainAxisSize: .min,
-              spacing: 8.0,
-              children: [
-                ?icon,
-                Text(
-                  label,
-                  style: TextStyle(
-                    color: foregroundColor,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return FloatingActionButton.extended(
-      onPressed: onPressed,
-      tooltip: tooltip,
-      icon: icon,
-      label: Text(label),
     );
   }
 }

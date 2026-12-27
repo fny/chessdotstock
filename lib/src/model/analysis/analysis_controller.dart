@@ -9,30 +9,24 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:intl/intl.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
-import 'package:lichess_mobile/src/model/analysis/forecast.dart';
 import 'package:lichess_mobile/src/model/analysis/opening_explorer_mixin.dart';
 import 'package:lichess_mobile/src/model/analysis/server_analysis_mixin.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/common/uci.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
-import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_repository_providers.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
-import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
-import 'package:lichess_mobile/src/model/tv/tv_socket_events.dart';
+import 'package:lichess_mobile/src/model/game/server_eval_event.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
-import 'package:lichess_mobile/src/service/account_service.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 
@@ -42,12 +36,6 @@ final _dateFormat = DateFormat('yyyy.MM.dd');
 
 @freezed
 sealed class const AnalysisOptions._() with _$AnalysisOptions {
-  const factory standalone({
-    required Variant variant,
-    @Default(null) int? initialMoveCursor,
-    @Default(Side.white) Side orientation,
-  }) = Standalone;
-
   const factory pgn({
     required StringId id,
     required Side orientation,
@@ -63,25 +51,16 @@ sealed class const AnalysisOptions._() with _$AnalysisOptions {
     required GameId gameId,
   }) = ArchivedGame;
 
-  const factory activeCorrespondenceGame({
-    required Side orientation,
-    int? initialMoveCursor,
-    required GameFullId gameFullId,
-  }) = ActiveCorrespondenceGame;
-
   bool get isLichessGameAnalysis => this is ArchivedGame;
 
   GameId? get gameId => switch (this) {
     ArchivedGame(:final gameId) => gameId,
-    Pgn() || Standalone() => null,
-    ActiveCorrespondenceGame(:final gameFullId) => gameFullId.gameId,
+    Pgn() => null,
   };
 
   StringId get contextId => switch (this) {
     ArchivedGame(:final gameId) => gameId,
     Pgn(:final id) => id,
-    Standalone() => const StringId('standalone'),
-    ActiveCorrespondenceGame(:final gameFullId) => gameFullId.gameId,
   };
 }
 
@@ -116,13 +95,6 @@ final analysisControllerProvider = AsyncNotifierProvider.autoDispose
       name: 'AnalysisControllerProvider',
     );
 
-({Root root, UciPath path, Variant variant})? _savedStandalone;
-
-@visibleForTesting
-void clearSavedStandaloneAnalysis() {
-  _savedStandalone = null;
-}
-
 class AnalysisController(final AnalysisOptions options)
     extends AsyncNotifier<AnalysisState>
     with
@@ -132,11 +104,8 @@ class AnalysisController(final AnalysisOptions options)
     implements PgnTreeNotifier {
   static final Uri socketUri = Uri(path: '/analysis/socket/v5');
 
-  StreamSubscription<SocketEvent>? _socketSubscription;
-
   late Root _root;
   late Variant _variant;
-  late UciPath _currentPath;
 
   @override
   @protected
@@ -146,17 +115,9 @@ class AnalysisController(final AnalysisOptions options)
   @protected
   Root get positionTree => _root;
 
-  GameRepository get _gameRepository => ref.read(gameRepositoryProvider);
-
   @override
   Future<AnalysisState> build() async {
-    ref.onDispose(() {
-      _socketSubscription?.cancel();
-    });
-
     socketClient = ref.watch(socketPoolProvider).open(AnalysisController.socketUri);
-    _socketSubscription?.cancel();
-    _socketSubscription = socketClient.stream.listen(_handleSocketEvent);
 
     isOnline(ref.read(sessionlessClientProvider)).then((online) {
       if (!ref.mounted) return;
@@ -169,7 +130,6 @@ class AnalysisController(final AnalysisOptions options)
     late final LightOpening? opening;
     late final PlayersAnalysis? playersAnalysis;
     late final Division? division;
-    late final PlayableGame? activeCorrespondenceGame;
 
     ExportedGame? archivedGame;
 
@@ -182,7 +142,6 @@ class AnalysisController(final AnalysisOptions options)
           opening = archivedGame.data.opening;
           division = archivedGame.meta.division;
           playersAnalysis = archivedGame.playersAnalysis;
-          activeCorrespondenceGame = null;
         }
       case Pgn(:final variant, pgn: final gamePgn):
         {
@@ -191,33 +150,6 @@ class AnalysisController(final AnalysisOptions options)
           opening = null;
           division = null;
           playersAnalysis = null;
-          activeCorrespondenceGame = null;
-        }
-      case Standalone(:final variant):
-        {
-          _variant = _savedStandalone != null ? _savedStandalone!.variant : variant;
-          pgn = '';
-          opening = null;
-          division = null;
-          playersAnalysis = null;
-          activeCorrespondenceGame = null;
-
-          // We want to keep the standalone analysis session alive even if the user navigates away
-          ref.onCancel(() {
-            if (_root.mainline.isNotEmpty) {
-              _savedStandalone = (root: _root, path: _currentPath, variant: _variant);
-            }
-          });
-        }
-      case ActiveCorrespondenceGame(:final gameFullId):
-        {
-          final game = await _gameRepository.getActiveCorrespondenceGame(gameFullId);
-          _variant = game.meta.variant;
-          pgn = game.makePgn();
-          opening = game.meta.opening;
-          division = null;
-          playersAnalysis = null;
-          activeCorrespondenceGame = game;
         }
     }
 
@@ -249,61 +181,24 @@ class AnalysisController(final AnalysisOptions options)
 
     final isComputerAnalysisAllowed = switch (options) {
       Pgn(:final isComputerAnalysisAllowed) => isComputerAnalysisAllowed,
-      ArchivedGame() => isGameFinished || archivedGame?.source == .import,
-      Standalone() => true,
-      ActiveCorrespondenceGame() => false,
+      ArchivedGame() => isGameFinished,
     };
 
-    _root = switch (options) {
-      Standalone() when _savedStandalone != null => _savedStandalone!.root,
-      _ => Root.fromPgnGame(
-        game,
-        isLichessAnalysis: options.isLichessGameAnalysis,
-        onVisitNode: (root, branch, isMainline) {
-          if (isMainline &&
-              options.initialMoveCursor != null &&
-              branch.position.ply <= root.position.ply + options.initialMoveCursor!) {
-            path = path + branch.id;
-            lastMove = branch.sanMove.move;
-          }
-        },
-      ),
-    };
-
-    final currentPath = switch (options) {
-      Standalone() when _savedStandalone != null => _savedStandalone!.path,
-      _ => options.initialMoveCursor == null ? _root.mainlinePath : path,
-    };
-    final currentNode = _root.nodeAt(currentPath);
-
-    late final Forecast? forecast;
-
-    if (activeCorrespondenceGame != null) {
-      // Premove paths are saved on the server, so if the user has already added some premoves on web,
-      // we need to add them to our tree here as well.
-      final lastMainlineNode = _root.mainline.lastOrNull ?? _root;
-      // Adding nodes in the loop below changes _root.mainline, so save the current mainline path here
-      final gameMainlinePath = _root.mainlinePath;
-
-      final paths = <UciPath>[];
-      for (final line
-          in (activeCorrespondenceGame.correspondenceForecast ??
-              const IList<IList<SanMove>>.empty())) {
-        var position = lastMainlineNode.position;
-        final nodes = <Branch>[];
-        for (final sanMove in line) {
-          position = position.playUnchecked(sanMove.move);
-          nodes.add(Branch(position: position, sanMove: sanMove));
+    _root = Root.fromPgnGame(
+      game,
+      isLichessAnalysis: options.isLichessGameAnalysis,
+      onVisitNode: (root, branch, isMainline) {
+        if (isMainline &&
+            options.initialMoveCursor != null &&
+            branch.position.ply <= root.position.ply + options.initialMoveCursor!) {
+          path = path + branch.id;
+          lastMove = branch.sanMove.move;
         }
-        _root.addNodesAt(gameMainlinePath, nodes);
+      },
+    );
 
-        paths.add(UciPath.fromUciMoves(line.map((sanMove) => sanMove.move.uci)));
-      }
-
-      forecast = Forecast(onMyTurn: activeCorrespondenceGame.isMyTurn, lines: paths.lock);
-    } else {
-      forecast = null;
-    }
+    final currentPath = options.initialMoveCursor == null ? _root.mainlinePath : path;
+    final currentNode = _root.nodeAt(currentPath);
 
     // don't use ref.watch here: we don't want to invalidate state when the
     // analysis preferences change
@@ -316,10 +211,6 @@ class AnalysisController(final AnalysisOptions options)
       currentPath: currentPath,
       clocks: _getClocks(currentPath),
       mainlineClocks: _getMainlineClocks(),
-      pathToLiveMove: isGameFinished || options is Standalone || options is Pgn
-          ? null
-          : currentPath,
-      forecast: forecast,
       isOnMainline: _root.isOnMainline(currentPath),
       root: _root.view,
       currentNode: AnalysisCurrentNode.fromNode(currentNode),
@@ -343,7 +234,6 @@ class AnalysisController(final AnalysisOptions options)
     // We need to define the state value in the build method because `requestEval` require the state
     // to have a value.
     state = AsyncData(analysisState);
-    _currentPath = analysisState.currentPath;
 
     socketClient.firstConnection
         .timeout(const Duration(seconds: 3))
@@ -352,79 +242,10 @@ class AnalysisController(final AnalysisOptions options)
           if (!ref.mounted) return;
           if (state.requireValue.isEngineAvailable(evaluationPrefs)) {
             requestEval();
-          } else if (options case ActiveCorrespondenceGame(:final gameFullId)) {
-            socketClient.send('startWatching', gameFullId.gameId.value);
           }
         });
 
     return analysisState;
-  }
-
-  void clearSavedStandaloneAnalysis() {
-    _savedStandalone = null;
-    ref.invalidateSelf();
-  }
-
-  Future<void> onFocusRegained() async {
-    if (options case ActiveCorrespondenceGame(:final gameFullId)) {
-      final updatedGame = await _gameRepository.getActiveCorrespondenceGame(gameFullId);
-      _addNewLiveMoves(
-        updatedGame.steps
-            // Skip one more step, since the first one is the initial position
-            .skip(1 + state.requireValue.pathToLiveMove!.size)
-            .map((step) => step.sanMove!.move),
-      );
-    }
-  }
-
-  void _addNewLiveMoves(Iterable<Move> moves) {
-    final newLiveMovePath = _root.addMovesAt(state.requireValue.pathToLiveMove!, moves);
-
-    _root.promoteAt(newLiveMovePath!, toMainline: true);
-    _setPath(
-      // If the move cursor was on the live move, follow the game and move to the new live move.
-      // Otherwise, stay on the current path.
-      state.requireValue.pathToLiveMove == state.requireValue.currentPath
-          ? newLiveMovePath
-          : state.requireValue.currentPath,
-      shouldRecomputeRootView: true,
-      shouldForceShowVariation: true,
-    );
-
-    state = AsyncData(
-      state.requireValue.copyWith(
-        forecast: moves.fold(
-          state.requireValue.forecast,
-          (forecast, move) => forecast!.playMove(move),
-        ),
-        pathToLiveMove: newLiveMovePath,
-      ),
-    );
-  }
-
-  void _handleSocketEvent(SocketEvent event) {
-    if (!state.hasValue) {
-      return;
-    }
-
-    switch (event.topic) {
-      case 'fen':
-        _handleFenEvent(FenSocketEvent.fromJson(event.data as Map<String, dynamic>));
-    }
-  }
-
-  void _handleFenEvent(FenSocketEvent fenEvent) {
-    final isNewMove =
-        fenEvent.id == options.gameId &&
-        state.requireValue.liveMoveNode != null &&
-        // The server sends an initial FEN event on connection, ignore that here
-        !state.requireValue.liveMoveNode!.position.fen.startsWith(fenEvent.fen);
-
-    if (!isNewMove) {
-      return;
-    }
-
-    _addNewLiveMoves([fenEvent.lastMove]);
   }
 
   @override
@@ -554,65 +375,6 @@ class AnalysisController(final AnalysisOptions options)
     includeVariations: includeVariations,
   );
 
-  void addCurrentPathAsPremove() {
-    state = AsyncData(
-      state.requireValue.copyWith(
-        forecast: state.requireValue.forecast!.add(
-          state.requireValue.currentPath.stripPrefix(state.requireValue.pathToLiveMove!),
-        ),
-      ),
-    );
-
-    if (!state.requireValue.forecast!.onMyTurn) {
-      _syncForecast();
-    }
-  }
-
-  void playPendingMoveAndSaveForecast() {
-    if (!state.hasValue || state.requireValue.pendingMove == null) return;
-
-    final moveToPlay = state.requireValue.pendingMove!.move;
-
-    final newForecast = state.requireValue.forecast!.playMove(moveToPlay);
-
-    final newLiveMovePath = UciPath.join(
-      state.requireValue.pathToLiveMove!,
-      UciPath.fromId(UciCharPair.fromUci(moveToPlay.uci)),
-    );
-
-    _gameRepository.saveForecast(
-      gameId: (options as ActiveCorrespondenceGame).gameFullId,
-      forecast: newForecast.toApiForecast(_root.branchAt(newLiveMovePath)!.view),
-      moveToPlay: moveToPlay,
-    );
-
-    state = AsyncData(
-      state.requireValue.copyWith(
-        forecast: state.requireValue.forecast!.playMove(moveToPlay),
-        pathToLiveMove: newLiveMovePath,
-      ),
-    );
-  }
-
-  void removePremovePath(UciPath path) {
-    state = AsyncData(
-      state.requireValue.copyWith(forecast: state.requireValue.forecast!.remove(path)),
-    );
-
-    _syncForecast();
-  }
-
-  void _syncForecast() {
-    final pathToLiveMove = state.requireValue.pathToLiveMove!;
-
-    _gameRepository.saveForecast(
-      gameId: (options as ActiveCorrespondenceGame).gameFullId,
-      forecast: state.requireValue.forecast!.toApiForecast(
-        pathToLiveMove.isEmpty ? _root.view : _root.branchAt(pathToLiveMove)!.view,
-      ),
-    );
-  }
-
   void updatePgnHeader(String key, String value) {
     final headers = state.requireValue.pgnHeaders.add(key, value);
     state = AsyncData(state.requireValue.copyWith(pgnHeaders: headers));
@@ -635,29 +397,6 @@ class AnalysisController(final AnalysisOptions options)
     return _root.makePgn(curState.pgnHeaders, curState.pgnRootComments);
   }
 
-  /// Makes a PGN string up to the current node only.
-  String makeCurrentNodePgn() {
-    final nodes = _root.branchesOn(state.requireValue.currentPath);
-    return nodes.map((node) => node.sanMove.san).join(' ');
-  }
-
-  Future<void> toggleBookmark() async {
-    if (state.hasValue) {
-      final game = state.requireValue.archivedGame;
-      if (game == null) return;
-      final toggledBookmark = !(game.data.bookmarked ?? false);
-      await ref.read(accountServiceProvider).setGameBookmark(game.id, bookmark: toggledBookmark);
-      if (!ref.mounted) return;
-      state = AsyncValue.data(
-        state.requireValue.copyWith(
-          archivedGame: state.requireValue.archivedGame?.copyWith(
-            data: game.data.copyWith(bookmarked: toggledBookmark),
-          ),
-        ),
-      );
-    }
-  }
-
   void _setPath(
     UciPath path, {
     bool shouldForceShowVariation = false,
@@ -667,7 +406,6 @@ class AnalysisController(final AnalysisOptions options)
     bool isNavigating = false,
     bool keepCollapsed = false,
   }) {
-    _currentPath = path;
     final curState = state.requireValue;
     final pathChange = curState.currentPath != path;
     final (currentNode, opening) = nodeOpeningAt(_root, path);
@@ -701,9 +439,9 @@ class AnalysisController(final AnalysisOptions options)
       if (pathChange) {
         final moveFeedbackService = ref.read(moveFeedbackServiceProvider);
         if (!isNavigating && isForward) {
-          moveFeedbackService.playedMove(currentNode.sanMove, variant: curState.variant);
+          moveFeedbackService.playedMove(currentNode.sanMove);
         } else {
-          moveFeedbackService.replayedMove(currentNode.sanMove, variant: curState.variant);
+          moveFeedbackService.replayedMove(currentNode.sanMove);
         }
       }
 
@@ -760,11 +498,6 @@ class AnalysisController(final AnalysisOptions options)
       parentClock: (parent is Branch) ? parent.clock : null,
       clock: (node is Branch) ? node.clock : null,
     );
-  }
-
-  @override
-  Future<void> requestServerAnalysis([Side? side]) async {
-    super.requestServerAnalysis(side ?? options.orientation);
   }
 
   @override
@@ -828,12 +561,6 @@ sealed class const AnalysisState._()
     /// Read off the tree once, when the analysis is loaded, so moves added since are not part of
     /// it — the same way [archivedGame] holds the game as it was played.
     IList<Duration>? mainlineClocks,
-
-    /// If this is a correspondence game, the path to the last move that has been played.
-    required UciPath? pathToLiveMove,
-
-    /// If this is a correspondence game, stores the current set of conditional premoves.
-    required Forecast? forecast,
 
     /// Whether the current path is on the mainline.
     required bool isOnMainline,
@@ -911,9 +638,7 @@ sealed class const AnalysisState._()
   /// It must be a finished lichess game or an imported game.
   @override
   ServerAnalysisSource? get serverAnalysisSource =>
-      gameId != null && (pgnHeaders['Result'] != '*' || archivedGame?.source == .import)
-      ? ServerAnalysisSource.game(gameId: gameId!)
-      : null;
+      gameId != null && pgnHeaders['Result'] != '*' ? ServerAnalysisSource(gameId: gameId!) : null;
 
   /// Whether the user can request server analysis and has not yet done so.
   bool get canRequestServerAnalysis => serverAnalysisSource != null && !hasServerAnalysis;
@@ -929,43 +654,11 @@ sealed class const AnalysisState._()
   /// Whether the engine is allowed for this analysis.
   bool get isEngineAllowed => isComputerAnalysisAllowed;
 
-  ViewNode? get liveMoveNode => pathToLiveMove != null
-      ? pathToLiveMove!.isEmpty
-            ? root
-            : root.branchesOn(pathToLiveMove!).last
-      : null;
-
-  bool get branchedOffFromLiveMove =>
-      forecast != null &&
-      pathToLiveMove != null &&
-      currentPath != pathToLiveMove &&
-      currentPath.contains(pathToLiveMove!);
-
-  /// If the current node branches off from the live move and is not yet saved as a premove,
-  /// the part of [AnalysisState.currentPath] that would be saved as a premove line. null otherwise.
-  UciPath? get currentPremoveCandidate {
-    if (!branchedOffFromLiveMove) {
-      return null;
-    }
-
-    final candidate = currentPath.stripPrefix(pathToLiveMove!);
-    return forecast!.isCandidate(candidate) ? candidate : null;
-  }
-
   IList<PgnCommentShape> get pgnShapes => IList(
     (currentNode.isRoot ? pgnRootComments : currentNode.comments)
         ?.map((comment) => comment.shapes)
         .flattened,
   );
-
-  /// If it's our turn and we have branched off from the main line, this is the move we would play
-  /// if we to save the entire current path as a premove line.
-  SanMove? get pendingMove => forecast?.onMyTurn == true && branchedOffFromLiveMove
-      ? liveMoveNode!.childById(currentPath.stripPrefix(pathToLiveMove!).head!)?.sanMove
-      : null;
-
-  IList<UciPath>? get linesForPendingMove =>
-      pendingMove != null ? forecast?.linesStartingWith(pendingMove!.move) : null;
 
   @override
   bool isEngineAvailable(EngineEvaluationPrefState prefs) => isEngineAllowed && prefs.isEnabled;

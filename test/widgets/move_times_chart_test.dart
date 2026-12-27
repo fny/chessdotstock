@@ -1,15 +1,12 @@
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
 
-import '../network/fake_http_client_factory.dart';
-import '../test_helpers.dart';
+import '../model/game/fake_game_repository.dart';
 import '../test_provider_scope.dart';
 
 const _gameId = GameId('abcdefgh');
@@ -20,9 +17,8 @@ const _moves = 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4';
 const _clocks = [12000, 12000, 11800, 11700, 11500, 11000, 11300, 10600];
 
 Future<Widget> makeTestApp(WidgetTester tester, {List<int> clocks = _clocks}) {
-  final mockClient = MockClient((request) {
-    if (request.url.path == '/game/export/$_gameId') {
-      return mockResponse('''
+  final game =
+      '''
 {
   "id": "${_gameId.value}",
   "rated": true,
@@ -34,29 +30,22 @@ Future<Widget> makeTestApp(WidgetTester tester, {List<int> clocks = _clocks}) {
   "lastMoveAt": 1706186170504,
   "status": "resign",
   "players": {
-    "white": {"user": {"name": "veloce", "id": "veloce"}, "rating": 1789},
-    "black": {"user": {"name": "chabrot", "id": "chabrot"}, "rating": 1810}
+    "white": {"name": "veloce", "rating": 1789},
+    "black": {"name": "chabrot", "rating": 1810}
   },
   "winner": "white",
   "moves": "$_moves",
   ${clocks.isEmpty ? '' : '"clocks": [${clocks.join(',')}],'}
   "clock": {"initial": 120, "increment": 1, "totalTime": 160}
 }
-''', 200);
-    }
-    return mockResponse('', 404);
-  });
+''';
 
   return makeTestProviderScopeApp(
     tester,
     home: const AnalysisScreen(
       options: AnalysisOptions.archivedGame(orientation: Side.white, gameId: _gameId),
     ),
-    overrides: {
-      httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-        return FakeHttpClientFactory(() => mockClient);
-      }),
-    },
+    overrides: gameRepositoryOverride({_gameId: game}),
   );
 }
 

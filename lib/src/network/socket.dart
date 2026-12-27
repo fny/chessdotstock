@@ -9,17 +9,12 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/cupertino_web_socket.dart';
 import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/network/ok_http_web_socket.dart';
 import 'package:lichess_mobile/src/network/socket_host.dart';
 import 'package:logging/logging.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -59,14 +54,6 @@ const _globalSocketStreamAllowedTopics = {'n', 'message', 'challenges', 'announc
 
 final _globalStreamController = StreamController<SocketEvent>.broadcast();
 
-/// The global socket broadcast stream.
-///
-/// Only a subset of topics are allowed to be broadcasted to the global stream:
-/// - 'n' (number of players and games currently on the server)
-/// - 'message'
-/// - 'challenges'
-final socketGlobalStream = _globalStreamController.stream;
-
 /// Creates a WebSocket URI for the lichess server.
 ///
 /// [host] is the one [SocketHostResolver] resolves for each connection.
@@ -95,11 +82,6 @@ typedef _PendingAck = ({DateTime at, int id, Map<String, Object> message, String
 
 /// A lichess WebSocket client.
 ///
-/// Handles authentication:
-///  - adds the following headers on connect:
-///   - Authorization header when a token has been stored,
-///   - User-Agent header
-///
 /// Handles low-level ping/pong protocol, message acks, and automatic reconnections, event versioning.
 class SocketClient(
   /// The route to connect to.
@@ -108,7 +90,6 @@ class SocketClient(
   /// The current event version if this socket is versioned.
   var int? version,
   required final WebSocketChannelFactory channelFactory,
-  required final AuthUser? Function() getSession,
   required final PackageInfo packageInfo,
   required final BaseDeviceInfo deviceInfo,
 
@@ -237,9 +218,6 @@ class SocketClient(
   /// The socket events broadcast stream.
   Stream<SocketEvent> get stream => _streamController.stream;
 
-  /// The stream that emits each time the socket is (re)connected.
-  Stream<void> get connectedStream => _socketOpenController.stream;
-
   /// The average lag computed from ping/pong protocol.
   ///
   /// A duration of zero means the socket is not connected.
@@ -282,12 +260,7 @@ class SocketClient(
     _ackResendTimer?.cancel();
     _ackResendTimer = Timer.periodic(resendAckDelay, (_) => _resendAcks());
 
-    final authUser = getSession();
-
-    final headers = {
-      'User-Agent': makeUserAgent(packageInfo, deviceInfo, sri, authUser?.user),
-      if (authUser != null) 'Authorization': 'Bearer ${signBearerToken(authUser.token)}',
-    };
+    final headers = {'User-Agent': makeUserAgent(packageInfo, deviceInfo, sri)};
 
     nbConnectionAttempts++;
 
@@ -631,15 +604,9 @@ class SocketClient(
       if (retries < _kVersionGapMaxRetries) return;
 
       final firstVersion = _versionGapEvents.firstKey();
-      final topic = _versionGapEvents[firstVersion]?.topic;
       _clearVersionGap();
       final message = 'Cannot solve event gap: version incoming $firstVersion vs current $version';
       _logger.severe(message);
-      LichessBinding.instance.firebaseCrashlytics.recordError(
-        message,
-        null,
-        information: ['socket.route: $route', 'event.topic: $topic'],
-      );
       onEventGapFailure?.call();
     });
   }
@@ -710,7 +677,7 @@ class SocketClient(
 
     _averageLag.value = Duration.zero;
     _startFailing();
-    // Neither dart:io, [CupertinoWebSocket] nor [OkHttpWebSocket] lets a broken connection end on
+    // Neither dart:io nor [CupertinoWebSocket] lets a broken connection end on
     // an error: they close it, with [WebSocketStatus.protocolError] when the socket failed, and
     // [WebSocketStatus.abnormalClosure] when it went away without a close frame. Any other code
     // comes from a close frame the host sent, which says that it is up. So does an [error], which
@@ -916,7 +883,6 @@ class SocketPool(
       resolveHost: _ref.read(socketHostResolverProvider).resolve,
       onHostFailure: _ref.read(socketHostResolverProvider).reportFailure,
       channelFactory: _ref.read(webSocketChannelFactoryProvider),
-      getSession: () => _ref.read(authControllerProvider),
       packageInfo: _ref.read(preloadedDataProvider).requireValue.packageInfo,
       deviceInfo: _ref.read(preloadedDataProvider).requireValue.deviceInfo,
       pingDelay: const Duration(seconds: 25),
@@ -1033,31 +999,6 @@ class SocketPool(
     currentClient.connect();
   }
 
-  /// Call when the session changes: the socket carries the token, so it has to be reopened.
-  ///
-  /// A socket closed in the background stays closed; it will carry the new session whenever it is
-  /// opened again.
-  @visibleForTesting
-  void onAuthChanged() {
-    if (currentClient.isActive) {
-      currentClient.connect();
-    }
-  }
-
-  /// Call when the routing preference changes: the socket has to be reopened on a host of the new
-  /// route.
-  ///
-  /// A socket closed in the background stays closed; it will connect to the new route whenever it
-  /// is opened again.
-  @visibleForTesting
-  void onRoutingChanged() {
-    // The other clients of the pool are closed: they will resolve a host of the new route when
-    // they are opened again.
-    if (currentClient.isActive) {
-      currentClient.connect();
-    }
-  }
-
   /// Reflects [client]'s connection state in the pool's own, for as long as it is the current one.
   void _mirrorCurrentClientState(SocketClient client) {
     client.averageLag.addListener(() {
@@ -1109,7 +1050,6 @@ class SocketPool(
         route,
         version: version,
         channelFactory: _ref.read(webSocketChannelFactoryProvider),
-        getSession: () => _ref.read(authControllerProvider),
         packageInfo: _ref.read(preloadedDataProvider).requireValue.packageInfo,
         deviceInfo: _ref.read(preloadedDataProvider).requireValue.deviceInfo,
         sri: _ref.read(preloadedDataProvider).requireValue.sri,
@@ -1185,14 +1125,6 @@ final socketPoolProvider = Provider<SocketPool>((Ref ref) {
 
   pool.currentClient.connect();
 
-  // force reconnect to the current socket with the new token
-  final subscription = authEventsStream.listen((_) => pool.onAuthChanged());
-
-  ref.listen(
-    generalPreferencesProvider.select((prefs) => prefs.socketRouting),
-    (_, _) => pool.onRoutingChanged(),
-  );
-
   // Observing the app lifecycle here rather than in [SocketPool], because an
   // [AppLifecycleListener] needs a [WidgetsBinding], which the pool must not require of the tests
   // that build one.
@@ -1202,86 +1134,12 @@ final socketPoolProvider = Provider<SocketPool>((Ref ref) {
   );
 
   ref.onDispose(() {
-    subscription.cancel();
     appLifecycleListener.dispose();
     pool.dispose();
   });
 
   return pool;
 }, name: 'SocketPoolProvider');
-
-typedef SocketPingState = ({Duration averageLag, int rating, bool isActive});
-
-/// A provider that exposes the average lag and ping rating for a given socket route.
-final socketPingProvider = NotifierProvider.autoDispose
-    .family<SocketPingNotifier, SocketPingState, Uri?>(
-      SocketPingNotifier.new,
-      name: 'SocketPingProvider',
-    );
-
-/// Average lag and ping rating computed from WebSocket ping/pong protocol.
-///
-/// If [route] is provided, it will return the average lag for that route only, and if any other route
-/// is active, it will return [Duration.zero], meaning the socket is not connected.
-/// If no route is provided, it will return the average lag for the current active route.
-class SocketPingNotifier(final Uri? route) extends Notifier<SocketPingState> {
-  @override
-  SocketPingState build({Uri? route}) {
-    final pool = ref.watch(socketPoolProvider);
-
-    // A socket only notices a network that went away when a ping goes unanswered, up to
-    // [SocketClient.pingMaxLag] later. Connectivity knows first, so the indicator does not have to
-    // go on showing a lag measured over a network that is no longer there.
-    ref.watch(isDeviceOnlineProvider);
-
-    pool.averageLag.addListener(_listener);
-
-    ref.onDispose(() {
-      pool.averageLag.removeListener(_listener);
-    });
-
-    return _getPing(_currentRouteLag);
-  }
-
-  Duration get _currentRouteLag {
-    if (!ref.read(isDeviceOnlineProvider)) return Duration.zero;
-    final pool = ref.read(socketPoolProvider);
-    return route != null
-        ? route == pool.currentClient.route
-              ? pool.averageLag.value
-              : Duration.zero
-        : pool.averageLag.value;
-  }
-
-  /// Whether the socket for this route is actively trying to connect or is connected.
-  bool get _currentRouteIsActive {
-    final pool = ref.read(socketPoolProvider);
-    return route != null
-        ? route == pool.currentClient.route && pool.currentClient.isActive
-        : pool.currentClient.isActive;
-  }
-
-  SocketPingState _getPing(Duration lag) => (
-    averageLag: lag,
-    isActive: _currentRouteIsActive,
-    rating: lag.inMicroseconds == 0
-        ? 0
-        : lag.inMicroseconds < 150000
-        ? 4
-        : lag.inMicroseconds < 300000
-        ? 3
-        : lag.inMicroseconds < 500000
-        ? 2
-        : 1,
-  );
-
-  void _listener() {
-    final newState = _getPing(_currentRouteLag);
-    if (state != newState) {
-      state = newState;
-    }
-  }
-}
 
 /// A provider for the [WebSocketChannelFactory].
 final webSocketChannelFactoryProvider = Provider<WebSocketChannelFactory>((Ref ref) {
@@ -1291,12 +1149,11 @@ final webSocketChannelFactoryProvider = Provider<WebSocketChannelFactory>((Ref r
 /// Whether [error] is the network simply not being there.
 ///
 /// These are the exceptions [WebSocketChannelFactory.create] documents that say nothing beyond
-/// that, along with the [CupertinoWebSocketException]s and [OkHttpWebSocketException]s that mean
+/// that, along with the [CupertinoWebSocketException]s that mean
 /// the same. Anything else means the server answered.
 bool _isTransportUnavailable(Object error) => switch (error) {
   SocketException() || TimeoutException() => true,
   CupertinoWebSocketException(:final isTransportUnavailable) => isTransportUnavailable,
-  OkHttpWebSocketException(:final isTransportUnavailable) => isTransportUnavailable,
   _ => false,
 };
 
@@ -1305,11 +1162,9 @@ bool _isTransportUnavailable(Object error) => switch (error) {
 ///
 /// An [HttpException] is a connection closed before the host answered the upgrade request, which
 /// is how a middlebox blocking the host may cut it. Unlike a [WebSocketException], for an upgrade
-/// the host refused. On iOS, [CupertinoWebSocketException.isHostFailure] makes the same split, and
-/// [OkHttpWebSocketException.isHostFailure] on Android.
+/// the host refused. On iOS, [CupertinoWebSocketException.isHostFailure] makes the same split.
 bool isSocketHostFailure(Object error) => switch (error) {
   CupertinoWebSocketException(:final isHostFailure) => isHostFailure,
-  OkHttpWebSocketException(:final isHostFailure) => isHostFailure,
   _ => _isTransportUnavailable(error) || error is TlsException || error is HttpException,
 };
 
@@ -1319,24 +1174,19 @@ bool isSocketHostFailure(Object error) => switch (error) {
 /// if it came from a web page, and Lichess only accepts that from its own app and website.
 const _useCupertinoWebSocket = bool.fromEnvironment('CUPERTINO_WEBSOCKET');
 
-/// Whether to open the WebSocket connections with OkHttp on Android rather than with `dart:io`.
-///
-/// On by default; `--dart-define=OKHTTP_WEBSOCKET=false` turns it off, to compare the two.
-const _useOkHttpWebSocket = bool.fromEnvironment('OKHTTP_WEBSOCKET', defaultValue: true);
-
 /// A factory to create a [WebSocketChannel].
 ///
 /// This is useful to be able to mock the [WebSocketChannel] in tests.
 class const WebSocketChannelFactory() {
   /// Creates a [WebSocketChannel] from the given [url].
   ///
-  /// On iOS the connection goes through `NSURLSession` (see [CupertinoWebSocket]), and on Android
-  /// through OkHttp (see [OkHttpWebSocket]), so that it follows the system proxy and VPN settings;
-  /// elsewhere it is a `dart:io` [WebSocket].
+  /// On iOS the connection goes through `NSURLSession` (see [CupertinoWebSocket]), so that it
+  /// follows the system proxy and VPN settings, if [_useCupertinoWebSocket] is set; otherwise it is a
+  /// `dart:io` [WebSocket].
   ///
   /// Throws a [TimeoutException] if the connection takes too long.
-  /// Throws a [SocketException] (`dart:io`), a [CupertinoWebSocketException] (iOS) or an
-  /// [OkHttpWebSocketException] (Android) if the connection fails.
+  /// Throws a [SocketException] (`dart:io`), or a [CupertinoWebSocketException] (iOS) if the
+  /// connection fails.
   Future<WebSocketChannel> create(
     String url, {
     Map<String, String> headers = const {},
@@ -1344,15 +1194,6 @@ class const WebSocketChannelFactory() {
   }) async {
     if (_useCupertinoWebSocket && Platform.isIOS) {
       final socket = await CupertinoWebSocket.connect(
-        Uri.parse(url),
-        headers: headers,
-        timeout: timeout,
-      );
-      return AdapterWebSocketChannel(socket);
-    }
-
-    if (_useOkHttpWebSocket && Platform.isAndroid) {
-      final socket = await OkHttpWebSocket.connect(
         Uri.parse(url),
         headers: headers,
         timeout: timeout,

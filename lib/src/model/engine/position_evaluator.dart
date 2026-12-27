@@ -5,7 +5,6 @@ import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/uci.dart';
@@ -14,13 +13,10 @@ import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
 import 'package:lichess_mobile/src/model/engine/engine_factory.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
-import 'package:lichess_mobile/src/model/engine/engine_slot.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine_repository.dart';
 import 'package:lichess_mobile/src/model/engine/work.dart';
 import 'package:lichess_mobile/src/model/ui_events.dart';
 import 'package:lichess_mobile/src/service/weights_service.dart';
@@ -78,24 +74,6 @@ StockfishFlavor evaluatorFlavorFor(
     ? (enginePref ?? ref.read(engineEvaluationPreferencesProvider).enginePref).flavor
     : StockfishFlavor.variant;
 
-/// The engine the evaluator will run [variant] on, played from [position].
-///
-/// The slot rather than the [EngineSpec] because resolving a spec is asynchronous — it depends on
-/// whether the NNUE file is on disk — while the caller needs the answer now, in order to build a
-/// search request. What it is asked is whether some other role shares the evaluator's engine, and
-/// the slot settles that: the `latestNoNNUE` → `light` fallback can make this name the wrong
-/// Stockfish, but only a variant or an unplayable material ever resolves to Fairy.
-EngineSlot evaluatorEngineSlotFor(
-  Ref ref,
-  Variant variant,
-  Position position, {
-  ChessEnginePref? enginePref,
-}) => switch (evaluatorFlavorFor(ref, variant, position, enginePref: enginePref)) {
-  StockfishFlavor.variant => EngineSlot.fairy,
-  StockfishFlavor.light => EngineSlot.sfLight,
-  StockfishFlavor.latestNoNNUE => EngineSlot.sfLatest,
-};
-
 /// Evaluates positions for analysis.
 ///
 /// It does not play moves, does not start engines, and does not know what a skill level is: an
@@ -144,8 +122,12 @@ class PositionEvaluator(
   /// disposes it once the grace window passes with nobody else watching.
   ProviderSubscription<AsyncValue<Engine>>? _engineSubscription;
 
-  /// The choice [_spec] was resolved from.
-  _EngineChoice? _engineChoice;
+  /// The flavor [_spec] was resolved from.
+  ///
+  /// The *requested* flavor, not the effective one, so that a latestNoNNUE→light fallback does not
+  /// make every later latestNoNNUE request look like a change of engine. The variant is not part of
+  /// this: it is a per-search option, so two variants share one Fairy-Stockfish engine.
+  StockfishFlavor? _engineChoice;
 
   /// Set while the spec for a flavor is being resolved, which is async because it depends on
   /// whether the NNUE file is on disk.
@@ -238,16 +220,6 @@ class PositionEvaluator(
 
   /// The work being evaluated, if any.
   EvalWork? get currentWork => state.currentWork;
-
-  /// Whether the external engine the user chose is in use, including while it starts.
-  ///
-  /// False once it has fallen back to this device's engine.
-  bool get usesExternalEngine {
-    final id = _chosenExternalEngineId;
-    if (id == null) return false;
-    if (_resolvingSpec || _engineChoice?.externalEngineId != id) return true;
-    return _spec is ExternalEngineSpec;
-  }
 
   /// Stops the current evaluation.
   ///
@@ -373,7 +345,7 @@ class PositionEvaluator(
   }
 
   /// Points the service at the engine [choice] needs, and lets go of the previous one.
-  Future<void> _acquireEngine(_EngineChoice choice) async {
+  Future<void> _acquireEngine(StockfishFlavor choice) async {
     final generation = _generation;
     _resolvingSpec = true;
     _setEngine(const AsyncLoading());
@@ -410,7 +382,7 @@ class PositionEvaluator(
 
     if (value case AsyncError(:final error, :final stackTrace)) {
       _detachEngine();
-      _handleFailure(_asFailure(error, stackTrace, spec), spec);
+      _handleFailure(_asFailure(error, stackTrace, spec));
       _releaseEngine(invalidate: true);
       _setEngine(AsyncError(error, stackTrace));
       _abandonPendingWork();
@@ -482,16 +454,9 @@ class PositionEvaluator(
     ),
   }.withContext(maxMemoryInMb: budget.maxMemoryInMb);
 
-  /// The spec for [choice], falling back to this device's engine when the external one is
-  /// unavailable, and to the light engine when the NNUE file is not on disk.
-  Future<EngineSpec> _resolveSpec(_EngineChoice choice) async {
-    if (choice.externalEngineId case final id?) {
-      final engine = await _findExternalEngine(id);
-      if (engine != null) return ExternalEngineSpec(engine);
-      _logger.warning('External engine $id is unavailable, falling back to this device');
-    }
-
-    switch (choice.flavor) {
+  /// The spec for [choice], falling back to the light engine when the NNUE file is not on disk.
+  Future<EngineSpec> _resolveSpec(StockfishFlavor choice) async {
+    switch (choice) {
       case StockfishFlavor.variant:
         return const StockfishSpec.fairy();
       case StockfishFlavor.light:
@@ -505,42 +470,12 @@ class PositionEvaluator(
     }
   }
 
-  /// The registered engine [id], if the user still has it and it plays the context's variant.
-  Future<ExternalEngine?> _findExternalEngine(String id) async {
-    // The list is auto-disposed, so a bare read could let it go before the fetch completes.
-    final subscription = ref.listen(externalEnginesProvider, (_, _) {});
-    try {
-      final engines = await ref.read(externalEnginesProvider.future);
-      return findExternalEngine(engines, id, context.variant);
-    } catch (e, st) {
-      _logger.warning('Could not fetch the external engines', e, st);
-      return null;
-    } finally {
-      subscription.close();
-    }
-  }
-
   /// The engine to evaluate [work] with.
   ///
   /// The material is read from the root of the tree rather than from the position being evaluated,
   /// so that the engine cannot change under the user as pieces come off the board.
-  _EngineChoice _choiceFor(EvalWork work) => (
-    flavor: evaluatorFlavorFor(
-      ref,
-      work.variant,
-      work.initialPosition,
-      enginePref: context.enginePref,
-    ),
-    externalEngineId: _chosenExternalEngineId,
-  );
-
-  /// The external engine the user chose, if any.
-  ///
-  /// A context that names its own engine (practice mode, offline games) keeps it, and a logged out
-  /// user has no external engine.
-  String? get _chosenExternalEngineId => context.enginePref == null && ref.read(isLoggedInProvider)
-      ? ref.read(engineEvaluationPreferencesProvider).externalEngineId
-      : null;
+  StockfishFlavor _choiceFor(EvalWork work) =>
+      evaluatorFlavorFor(ref, work.variant, work.initialPosition, enginePref: context.enginePref);
 
   /// Runs whatever work is current on the engine that has just become available.
   void _computeCurrentWork() {
@@ -701,35 +636,23 @@ class PositionEvaluator(
   // Failure reporting
   // ---------------------------------------------------------------------------
 
-  /// Logs a failure, reports it to Crashlytics, and tells the user about it if the engine is not
+  /// Logs a failure, and tells the user about it if the engine is not
   /// coming back.
-  void _handleFailure(EngineFailure failure, EngineSpec spec) {
+  void _handleFailure(EngineFailure failure) {
     _logger.severe(failure.toString(), failure.error, failure.stackTrace);
 
     if (failure.isUnrecoverable) {
       _unrecoverableFailure = failure;
     }
 
-    // An unreachable provider is not an app defect.
-    if (spec is! ExternalEngineSpec) {
-      // Fire and forget: reportEngineFailure never throws.
-      reportEngineFailure(failure);
-    }
-
-    _notifyUser(failure, spec: spec);
+    _notifyUser(failure);
   }
 
-  /// Tells the user about a failure they can act on: an engine gone until the app restarts, or an
-  /// external engine, whose failures the lichess website shows too.
+  /// Tells the user about a failure they can act on: an engine gone until the app restarts.
   ///
   /// Other failures are left to the engine button, which already shows an error state.
-  void _notifyUser(EngineFailure failure, {EngineSpec? spec}) {
-    final message = switch (spec) {
-      ExternalEngineSpec() => failure.message,
-      _ when failure.isUnrecoverable => _kUnrecoverableEngineMessage,
-      _ => null,
-    };
-    if (message == null) return;
+  void _notifyUser(EngineFailure failure) {
+    if (!failure.isUnrecoverable) return;
 
     final now = DateTime.now();
     if (_lastUserNotification != null &&
@@ -737,7 +660,7 @@ class PositionEvaluator(
       return;
     }
 
-    ref.read(uiEventBusProvider).emit(ShowErrorEvent(message));
+    ref.read(uiEventBusProvider).emit(const ShowErrorEvent(_kUnrecoverableEngineMessage));
     _lastUserNotification = now;
   }
 
@@ -791,14 +714,6 @@ class PositionEvaluator(
     _evalController.close();
   }
 }
-
-/// What the evaluator asked for: a flavor, and the external engine chosen over it if any.
-///
-/// The *requested* flavor, not the effective one, so that a latestNoNNUE→light fallback does not
-/// make every later latestNoNNUE request look like a change of engine. The same goes for an
-/// external engine that fell back to this device. The variant is not part of this: it is a
-/// per-search option now, so two variants share one Fairy-Stockfish engine.
-typedef _EngineChoice = ({StockfishFlavor flavor, String? externalEngineId});
 
 /// A record type holding the current engine evaluation state.
 typedef EngineEvaluationState = ({

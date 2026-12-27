@@ -1,9 +1,5 @@
-import 'dart:io';
-
-import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Various system utilities.
 class const System._() {
@@ -22,52 +18,4 @@ class const System._() {
       return null;
     }
   }
-
-  /// Returns the default browser's package name and version, or `null` if it can't be determined.
-  ///
-  /// Only available on Android (returns `null` on other platforms).
-  Future<({String package, String? version})?> getDefaultBrowser() async {
-    if (!Platform.isAndroid) {
-      return null;
-    }
-    try {
-      final info = await _channel.invokeMapMethod<String, String?>('getDefaultBrowser');
-      final package = info?['package'];
-      if (package == null) {
-        return null;
-      }
-      return (package: package, version: info?['version']);
-    } on PlatformException catch (e) {
-      debugPrint('Failed to get default browser: ${e.message}');
-      return null;
-    } on MissingPluginException catch (_) {
-      return null;
-    }
-  }
-
-  /// Clear all user data from the app.
-  ///
-  /// Only available on Android.
-  Future<bool> clearUserData() async {
-    if (Platform.isAndroid) {
-      try {
-        final result = await _channel.invokeMethod<bool>('clearApplicationUserData');
-        return result ?? false;
-      } on PlatformException catch (e) {
-        debugPrint('Failed to clear user data: ${e.message}');
-        return false;
-      }
-    }
-
-    throw UnimplementedError('This method is only available on Android');
-  }
 }
-
-/// A provider that returns OS version of an Android device.
-final androidVersionProvider = FutureProvider<AndroidBuildVersion?>((ref) async {
-  if (!Platform.isAndroid) {
-    return null;
-  }
-  final info = await DeviceInfoPlugin().androidInfo;
-  return info.version;
-});

@@ -34,7 +34,6 @@ void main() {
       expect(converted.winner, game.winner);
       expect(converted.white.name, game.white.username);
       expect(converted.black.rating, game.black.rating);
-      expect(converted.white.user, isNull);
       expect(converted.playersAnalysis, isNull);
       // Chess.com gives the last position: getting there proves that every move was read.
       expect(converted.lastPosition.board.fen, game.finalFen!.split(' ').first);

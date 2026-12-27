@@ -5,7 +5,6 @@ import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/utils/color_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
 part 'board_preferences.freezed.dart';
@@ -48,34 +47,12 @@ class BoardPreferences() extends Notifier<BoardPrefs> with PreferencesStorage<Bo
     await save(state.copyWith(boardTheme: boardTheme));
   }
 
-  Future<void> togglePremoves() async {
-    await save(state.copyWith(premoves: !state.premoves));
-  }
-
-  Future<void> toggleConfirmResignAndDraw() async {
-    await save(state.copyWith(confirmResignAndDraw: !state.confirmResignAndDraw));
-  }
-
   Future<void> setPieceShiftMethod(PieceShiftMethod pieceShiftMethod) async {
     await save(state.copyWith(pieceShiftMethod: pieceShiftMethod));
   }
 
-  Future<void> toggleMoveOnRelease() async {
-    await save(state.copyWith(moveOnRelease: !state.moveOnRelease));
-  }
-
-  Future<void> setCastlingMethod(CastlingMethod castlingMethod) {
-    return save(state.copyWith(castlingMethod: castlingMethod));
-  }
-
   Future<void> toggleHapticFeedback() {
     return save(state.copyWith(hapticFeedback: !state.hapticFeedback));
-  }
-
-  Future<void> toggleImmersiveModeWhilePlaying() {
-    return save(
-      state.copyWith(immersiveModeWhilePlaying: !(state.immersiveModeWhilePlaying ?? false)),
-    );
   }
 
   Future<void> toggleShowLegalMoves() {
@@ -106,24 +83,8 @@ class BoardPreferences() extends Notifier<BoardPrefs> with PreferencesStorage<Bo
     return save(state.copyWith(magnifyDraggedPiece: !state.magnifyDraggedPiece));
   }
 
-  Future<void> setDragTargetKind(DragTargetKind dragTargetKind) {
-    return save(state.copyWith(dragTargetKind: dragTargetKind));
-  }
-
-  Future<void> setMaterialDifferenceFormat(MaterialDifferenceFormat materialDifferenceFormat) {
-    return save(state.copyWith(materialDifferenceFormat: materialDifferenceFormat));
-  }
-
-  Future<void> setClockPosition(ClockPosition clockPosition) {
-    return save(state.copyWith(clockPosition: clockPosition));
-  }
-
   Future<void> setLandscapeBoardPosition(LandscapeBoardPosition landscapeBoardPosition) {
     return save(state.copyWith(landscapeBoardPosition: landscapeBoardPosition));
-  }
-
-  Future<void> toggleMoveListDisplay() {
-    return save(state.copyWith(moveListDisplay: !state.moveListDisplay));
   }
 
   Future<void> toggleEnableShapeDrawings() {
@@ -155,19 +116,11 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     required PieceSet pieceSet,
     @JsonKey(defaultValue: BoardTheme.brown, unknownEnumValue: BoardTheme.brown)
     required BoardTheme boardTheme,
-    bool? immersiveModeWhilePlaying,
     required bool hapticFeedback,
     required bool showLegalMoves,
     required bool boardHighlights,
     required bool coordinates,
     required bool pieceAnimation,
-    @JsonKey(
-      defaultValue: MaterialDifferenceFormat.materialDifference,
-      unknownEnumValue: MaterialDifferenceFormat.materialDifference,
-    )
-    required MaterialDifferenceFormat materialDifferenceFormat,
-    @JsonKey(defaultValue: ClockPosition.right, unknownEnumValue: ClockPosition.right)
-    required ClockPosition clockPosition,
     @JsonKey(
       defaultValue: LandscapeBoardPosition.left,
       unknownEnumValue: LandscapeBoardPosition.left,
@@ -175,21 +128,10 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     required LandscapeBoardPosition landscapeBoardPosition,
     @JsonKey(defaultValue: PieceShiftMethod.either, unknownEnumValue: PieceShiftMethod.either)
     required PieceShiftMethod pieceShiftMethod,
-    @JsonKey(defaultValue: false) required bool moveOnRelease,
-    @JsonKey(
-      defaultValue: CastlingMethod.kingOverRook,
-      unknownEnumValue: CastlingMethod.kingOverRook,
-    )
-    required CastlingMethod castlingMethod,
-    @JsonKey(defaultValue: true) required bool moveListDisplay,
-    @JsonKey(defaultValue: true) required bool premoves,
-    @JsonKey(defaultValue: true) required bool confirmResignAndDraw,
 
     /// Whether to enable shape drawings on the board for games and puzzles.
     @JsonKey(defaultValue: true) required bool enableShapeDrawings,
     @JsonKey(defaultValue: true) required bool magnifyDraggedPiece,
-    @JsonKey(defaultValue: DragTargetKind.circle, unknownEnumValue: DragTargetKind.circle)
-    required DragTargetKind dragTargetKind,
     @JsonKey(defaultValue: ShapeColor.green, unknownEnumValue: ShapeColor.green)
     required ShapeColor shapeColor,
     @JsonKey(defaultValue: false) required bool showBorder,
@@ -206,24 +148,15 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
   static const defaults = BoardPrefs(
     pieceSet: PieceSet.cburnett,
     boardTheme: BoardTheme.brown,
-    immersiveModeWhilePlaying: false,
     hapticFeedback: true,
     showLegalMoves: true,
     boardHighlights: true,
     coordinates: true,
     pieceAnimation: true,
-    materialDifferenceFormat: MaterialDifferenceFormat.materialDifference,
-    clockPosition: ClockPosition.right,
     landscapeBoardPosition: LandscapeBoardPosition.left,
-    moveListDisplay: true,
-    premoves: true,
-    confirmResignAndDraw: true,
     pieceShiftMethod: PieceShiftMethod.either,
-    moveOnRelease: false,
-    castlingMethod: CastlingMethod.kingOverRook,
     enableShapeDrawings: true,
     magnifyDraggedPiece: true,
-    dragTargetKind: DragTargetKind.circle,
     shapeColor: ShapeColor.green,
     showBorder: false,
     dimInDarkMode: true,
@@ -231,11 +164,6 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     contrast: kBoardDefaultContrastFilter,
     hue: kBoardDefaultHueFilter,
   );
-
-  bool get hasColorAdjustments =>
-      brightness != kBoardDefaultBrightnessFilter ||
-      contrast != kBoardDefaultContrastFilter ||
-      hue != kBoardDefaultHueFilter;
 
   /// Whether the boards are dimmed when the app has the [appBrightness], overriding the
   /// [brightness] filter.
@@ -261,9 +189,7 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
       animationDuration: pieceAnimationDuration,
       dragFeedbackScale: magnifyDraggedPiece ? 2.0 : 1.0,
       dragFeedbackOffset: Offset(0.0, magnifyDraggedPiece ? -1.0 : 0.0),
-      dragTargetKind: dragTargetKind,
       pieceShiftMethod: pieceShiftMethod,
-      moveOnRelease: moveOnRelease,
       drawShape: DrawShapeOptions(enable: enableShapeDrawings, newShapeColor: shapeColor.color),
       enableDrops: variant == Variant.crazyhouse,
       canPromoteToKing: variant == Variant.antichess,
@@ -295,7 +221,6 @@ enum ShapeColor() {
 
 /// The chessboard theme.
 enum BoardTheme(final String label, final String gifApiName) {
-  system('System', 'system'),
   brown('Brown', 'brown'),
   wood('Wood', 'wood'),
   wood2('Wood 2', 'wood2'),
@@ -324,8 +249,6 @@ enum BoardTheme(final String label, final String gifApiName) {
 
   ChessboardColorScheme get colors {
     switch (this) {
-      case BoardTheme.system:
-        return getBoardColorScheme() ?? ChessboardColorScheme.brown;
       case BoardTheme.blue:
         return ChessboardColorScheme.blue;
       case BoardTheme.blue2:
@@ -380,21 +303,6 @@ enum BoardTheme(final String label, final String gifApiName) {
   }
 
   Widget get thumbnail => switch (this) {
-    BoardTheme.system => SizedBox(
-      height: 44,
-      width: 44 * 6,
-      child: Row(
-        children: [
-          for (final c in const [1, 2, 3, 4, 5, 6])
-            Container(
-              width: 44,
-              color: c.isEven
-                  ? BoardTheme.system.colors.darkSquare
-                  : BoardTheme.system.colors.lightSquare,
-            ),
-        ],
-      ),
-    ),
     BoardTheme.ic => SizedBox(
       height: 44,
       width: 44 * 6,
@@ -416,30 +324,6 @@ enum BoardTheme(final String label, final String gifApiName) {
   };
 }
 
-enum MaterialDifferenceFormat() {
-  materialDifference,
-  capturedPieces,
-  hidden;
-
-  bool get visible => this != MaterialDifferenceFormat.hidden;
-
-  String l10n(AppLocalizations l10n) => switch (this) {
-    MaterialDifferenceFormat.materialDifference => l10n.preferencesMaterialDifference,
-    MaterialDifferenceFormat.capturedPieces => l10n.mobileSettingsMaterialDifferenceCapturedPieces,
-    MaterialDifferenceFormat.hidden => l10n.puzzleHidden, // should be good to reuse this
-  };
-}
-
-enum ClockPosition() {
-  left,
-  right;
-
-  String label(AppLocalizations l10n) => switch (this) {
-    ClockPosition.left => l10n.mobilePositionLeft,
-    ClockPosition.right => l10n.mobilePositionRight,
-  };
-}
-
 enum LandscapeBoardPosition(final TextDirection textDirection) {
   left(TextDirection.ltr),
   right(TextDirection.rtl);
@@ -449,22 +333,3 @@ enum LandscapeBoardPosition(final TextDirection textDirection) {
     LandscapeBoardPosition.right => l10n.mobilePositionRight,
   };
 }
-
-enum CastlingMethod() {
-  /// Allow castling by moving either the king over the rook or two squares (to match lichess website).
-  kingOverRook,
-
-  /// Allow castling only by moving the king two squares.
-  kingTwoSquares;
-
-  String l10n(AppLocalizations l10n) => switch (this) {
-    CastlingMethod.kingOverRook => l10n.preferencesCastleByMovingOntoTheRook,
-    CastlingMethod.kingTwoSquares => l10n.preferencesCastleByMovingTwoSquares,
-  };
-}
-
-String dragTargetKindLabel(AppLocalizations l10n, DragTargetKind kind) => switch (kind) {
-  DragTargetKind.circle => l10n.mobileSettingsDraggedTargetCircle,
-  DragTargetKind.square => l10n.mobileSettingsDraggedTargetSquare,
-  DragTargetKind.none => l10n.none,
-};

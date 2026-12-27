@@ -3,7 +3,6 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -29,8 +28,6 @@ class const AnalysisShareScreen({required final AnalysisOptions options}) extend
     );
   }
 }
-
-const Set<String> _ratingHeaders = {'WhiteElo', 'BlackElo', 'WhiteRatingDiff', 'BlackRatingDiff'};
 
 class const _EditPgnTagsForm(final AnalysisOptions options) extends ConsumerStatefulWidget {
   @override
@@ -73,7 +70,6 @@ class _EditPgnTagsFormState() extends ConsumerState<_EditPgnTagsForm> {
   Widget build(BuildContext context) {
     final ctrlProvider = analysisControllerProvider(widget.options);
     final pgnHeaders = ref.watch(ctrlProvider.select((c) => c.requireValue.pgnHeaders));
-    final showRatingAsync = ref.watch(showRatingsPrefProvider);
 
     void focusAndSelectNextField(int index, IMap<String, String> pgnHeaders) {
       if (index + 1 < pgnHeaders.entries.length) {
@@ -104,83 +100,77 @@ class _EditPgnTagsFormState() extends ConsumerState<_EditPgnTagsForm> {
       }
     }
 
-    return switch (showRatingAsync) {
-      AsyncData(:final value) => ListView(
-        padding: Styles.verticalBodyPadding.add(MediaQuery.paddingOf(context)),
-        children: [
-          Column(
-            children: pgnHeaders.entries
-                .where((e) => value != ShowRatings.no || !_ratingHeaders.contains(e.key))
-                .mapIndexed((index, e) {
-                  return _EditablePgnField(
-                    entry: e,
-                    controller: _controllers[e.key]!,
-                    focusNode: _focusNodes[e.key]!,
-                    onTap: () {
-                      _controllers[e.key]!.selection = TextSelection(
-                        baseOffset: 0,
-                        extentOffset: _controllers[e.key]!.text.length,
-                      );
-                      if (e.key == 'Result') {
-                        _showResultChoicePicker(
-                          e,
-                          context: context,
-                          onEntryChanged: () {
-                            focusAndSelectNextField(index, pgnHeaders);
-                          },
-                        );
-                      } else if (e.key == 'Date') {
-                        _showDatePicker(
-                          e,
-                          context: context,
-                          onEntryChanged: () {
-                            focusAndSelectNextField(index, pgnHeaders);
-                          },
-                        );
-                      }
-                    },
-                    onSubmitted: (value) {
-                      ref.read(ctrlProvider.notifier).updatePgnHeader(e.key, value);
+    return ListView(
+      padding: Styles.verticalBodyPadding.add(MediaQuery.paddingOf(context)),
+      children: [
+        Column(
+          children: pgnHeaders.entries.mapIndexed((index, e) {
+            return _EditablePgnField(
+              entry: e,
+              controller: _controllers[e.key]!,
+              focusNode: _focusNodes[e.key]!,
+              onTap: () {
+                _controllers[e.key]!.selection = TextSelection(
+                  baseOffset: 0,
+                  extentOffset: _controllers[e.key]!.text.length,
+                );
+                if (e.key == 'Result') {
+                  _showResultChoicePicker(
+                    e,
+                    context: context,
+                    onEntryChanged: () {
                       focusAndSelectNextField(index, pgnHeaders);
                     },
                   );
-                })
-                .toList(),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(24.0),
-            child: Builder(
-              builder: (context) {
-                return FilledButton(
-                  onPressed: () {
-                    // Flush all text field values into state before
-                    // generating the PGN. We can't rely on unfocus
-                    // alone because the focus listener may not fire
-                    // synchronously or may not fire at all if focus
-                    // was already lost.
-                    final notifier = ref.read(analysisControllerProvider(widget.options).notifier);
-                    for (final entry in _controllers.entries) {
-                      notifier.updatePgnHeader(entry.key, entry.value.text);
-                    }
-                    FocusScope.of(context).unfocus();
-                    launchShareDialog(
-                      context,
-                      ShareParams(
-                        text: ref
-                            .read(analysisControllerProvider(widget.options).notifier)
-                            .makeExportPgn(),
-                      ),
-                    );
-                  },
-                  child: Text(context.l10n.mobileShareGamePGN),
-                );
+                } else if (e.key == 'Date') {
+                  _showDatePicker(
+                    e,
+                    context: context,
+                    onEntryChanged: () {
+                      focusAndSelectNextField(index, pgnHeaders);
+                    },
+                  );
+                }
               },
-            ),
+              onSubmitted: (value) {
+                ref.read(ctrlProvider.notifier).updatePgnHeader(e.key, value);
+                focusAndSelectNextField(index, pgnHeaders);
+              },
+            );
+          }).toList(),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Builder(
+            builder: (context) {
+              return FilledButton(
+                onPressed: () {
+                  // Flush all text field values into state before
+                  // generating the PGN. We can't rely on unfocus
+                  // alone because the focus listener may not fire
+                  // synchronously or may not fire at all if focus
+                  // was already lost.
+                  final notifier = ref.read(analysisControllerProvider(widget.options).notifier);
+                  for (final entry in _controllers.entries) {
+                    notifier.updatePgnHeader(entry.key, entry.value.text);
+                  }
+                  FocusScope.of(context).unfocus();
+                  launchShareDialog(
+                    context,
+                    ShareParams(
+                      text: ref
+                          .read(analysisControllerProvider(widget.options).notifier)
+                          .makeExportPgn(),
+                    ),
+                  );
+                },
+                child: Text(context.l10n.mobileShareGamePGN),
+              );
+            },
           ),
-        ],
-      ),
-      _ => const SizedBox.shrink(),
-    };
+        ),
+      ],
+    );
   }
 
   Future<void> _showDatePicker(

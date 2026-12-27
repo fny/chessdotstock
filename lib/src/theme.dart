@@ -3,7 +3,6 @@ import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/utils/color_palette.dart';
 import 'package:material_color_utilities/material_color_utilities.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -32,10 +31,13 @@ ColorScheme makeIOSAccentColorScheme({required Color seedColor, required Brightn
     onPrimary: tone(isDark ? 10 : 100),
     inversePrimary: tone(inverseAccentTone),
     surfaceTint: tone(accentTone),
-    error: Color(materialErrorPalette.get(isDark ? _kIOSErrorDarkTone : _kIOSAccentLightTone)),
-    onError: Color(materialErrorPalette.get(100)),
+    error: Color(_materialErrorPalette.get(isDark ? _kIOSErrorDarkTone : _kIOSAccentLightTone)),
+    onError: Color(_materialErrorPalette.get(100)),
   );
 }
+
+/// The Material error palette (hue 25, chroma 84), the default one of [DynamicScheme].
+final _materialErrorPalette = TonalPalette.of(25, 84);
 
 /// Chroma of the iOS accent primary palette: tonal spot uses 36, vibrant goes up to the gamut limit.
 const _kIOSPrimaryChroma = 48.0;
@@ -59,12 +61,10 @@ ThemeData makeAppTheme(
   BuildContext context, {
   required BackgroundThemeMode themeMode,
   required (BackgroundColor, bool)? backgroundColor,
-  required BackgroundImage? backgroundImage,
-  required bool systemColors,
   required BoardTheme boardTheme,
 }) {
   final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
-  final isForcedDarkMode = backgroundColor != null || backgroundImage != null;
+  final isForcedDarkMode = backgroundColor != null;
   final brightness = isForcedDarkMode
       ? Brightness.dark
       : switch (themeMode) {
@@ -73,24 +73,15 @@ ThemeData makeAppTheme(
           BackgroundThemeMode.system => MediaQuery.platformBrightnessOf(context),
         };
 
-  final theme = backgroundColor == null && backgroundImage == null
-      ? _makeDefaultTheme(
-          brightness,
-          themeMode: themeMode,
-          systemColors: systemColors,
-          boardTheme: boardTheme,
+  final theme = backgroundColor == null
+      ? _makeDefaultTheme(brightness, themeMode: themeMode, boardTheme: boardTheme, isIOS: isIOS)
+      : _makeBackgroundColorTheme(
+          baseTheme: backgroundColor.$1.baseTheme,
+          seedColor: backgroundColor.$2 ? backgroundColor.$1.darker : backgroundColor.$1.color,
           isIOS: isIOS,
-        )
-      : _makeBackgroundImageTheme(
-          baseTheme: backgroundImage?.baseTheme ?? backgroundColor!.$1.baseTheme,
-          seedColor:
-              backgroundImage?.seedColor ??
-              (backgroundColor!.$2 ? backgroundColor.$1.darker : backgroundColor.$1.color),
-          isIOS: isIOS,
-          isBackgroundImage: backgroundImage != null,
         );
 
-  // The elements next to the board don't follow the app color scheme (system colors, background,
+  // The elements next to the board don't follow the app color scheme (background,
   // iOS accent colors): the fidelity variant keeps their colors close to the board ones.
   final boardColorScheme = ColorScheme.fromSeed(
     seedColor: boardTheme.colors.darkSquare,
@@ -152,17 +143,9 @@ extension CustomThemeBuildContext on BuildContext {
 ThemeData _makeDefaultTheme(
   Brightness brightness, {
   required BackgroundThemeMode themeMode,
-  required bool systemColors,
   required BoardTheme boardTheme,
   required bool isIOS,
 }) {
-  final dynamicColorSchemes = getDynamicColorSchemes();
-  final systemScheme = switch (brightness) {
-    .light => dynamicColorSchemes?.light,
-    .dark => dynamicColorSchemes?.dark,
-  };
-  final hasSystemColors = systemScheme != null && systemColors;
-
   final neutralScheme = ColorScheme.fromSeed(
     seedColor: boardTheme.colors.darkSquare,
     brightness: brightness,
@@ -172,7 +155,7 @@ ThemeData _makeDefaultTheme(
       ? makeIOSAccentColorScheme(seedColor: boardTheme.colors.darkSquare, brightness: brightness)
       : ColorScheme.fromSeed(seedColor: boardTheme.colors.darkSquare, brightness: brightness);
   // makes a theme with neutral surfaces and default colors
-  final boardScheme = defaultScheme.copyWith(
+  final baseScheme = defaultScheme.copyWith(
     surface: neutralScheme.surface,
     onSurface: neutralScheme.onSurface,
     surfaceDim: neutralScheme.surfaceDim,
@@ -191,8 +174,6 @@ ThemeData _makeDefaultTheme(
   );
 
   final textTheme = isIOS ? kCupertinoDefaultTextTheme : null;
-
-  final baseScheme = hasSystemColors ? systemScheme : boardScheme;
 
   // On iOS light mode, like the iOS grouped lists, cards stand out brighter on a darker background.
   final isIOSLight = isIOS && brightness == .light;
@@ -280,13 +261,12 @@ ThemeData _makeDefaultTheme(
   );
 }
 
-ThemeData _makeBackgroundImageTheme({
+ThemeData _makeBackgroundColorTheme({
   required ThemeData baseTheme,
   required Color seedColor,
   required bool isIOS,
-  required bool isBackgroundImage,
 }) {
-  final baseSurfaceAlpha = isBackgroundImage ? 0.5 : 0.3;
+  const baseSurfaceAlpha = 0.3;
 
   return baseTheme.copyWith(
     colorScheme: baseTheme.colorScheme.copyWith(
@@ -346,7 +326,7 @@ ThemeData _makeBackgroundImageTheme({
           ),
     scaffoldBackgroundColor: seedColor.withValues(alpha: 0),
     appBarTheme: _appBarTheme.copyWith(
-      backgroundColor: isBackgroundImage ? null : seedColor.withValues(alpha: kCupertinoBarOpacity),
+      backgroundColor: seedColor.withValues(alpha: kCupertinoBarOpacity),
       scrolledUnderElevation: isIOS ? 0 : null,
       titleTextStyle: isIOS
           ? const CupertinoTextThemeData().navTitleTextStyle.copyWith(
@@ -355,18 +335,9 @@ ThemeData _makeBackgroundImageTheme({
           : null,
     ),
     navigationBarTheme: isIOS
-        ? NavigationBarThemeData(
-            backgroundColor: isBackgroundImage
-                ? baseTheme.colorScheme.surface.withValues(alpha: baseSurfaceAlpha)
-                : seedColor.withValues(alpha: kCupertinoBarOpacity),
-          )
+        ? NavigationBarThemeData(backgroundColor: seedColor.withValues(alpha: kCupertinoBarOpacity))
         : null,
-    bottomAppBarTheme: BottomAppBarThemeData(
-      color: isBackgroundImage
-          ? baseTheme.colorScheme.surface.withValues(alpha: baseSurfaceAlpha)
-          : seedColor,
-      elevation: isIOS ? 0 : null,
-    ),
+    bottomAppBarTheme: BottomAppBarThemeData(color: seedColor, elevation: isIOS ? 0 : null),
     searchBarTheme: isIOS ? _kCupertinoSearchBarTheme : null,
     splashFactory: isIOS ? NoSplash.splashFactory : null,
     sliderTheme: kSliderTheme,

@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/network/server_status.dart';
 import 'package:lichess_mobile/src/utils/rate_limit.dart';
 import 'package:logging/logging.dart';
 
@@ -42,44 +41,6 @@ bool isDeviceOnlineIn(AsyncValue<ConnectivityStatus> status) => switch (status) 
   AsyncValue(:final value?) => value.isOnline,
   _ => true,
 };
-
-/// Represents the connection state of the app with respect to the lichess server.
-enum LichessConnectionStatus() {
-  /// The device is online and the lichess server is reachable.
-  online,
-
-  /// The device has no network connection.
-  networkDown,
-
-  /// The device is online but the lichess server is undergoing planned maintenance.
-  serverMaintenance,
-
-  /// The device is online but the lichess server is unreachable.
-  serverDown;
-
-  /// Whether the lichess server is unavailable, be it for maintenance or an outage.
-  ///
-  /// The device itself is online in both cases, so offline features keep working.
-  bool get isServerUnavailable => this == .serverMaintenance || this == .serverDown;
-}
-
-/// A provider that exposes the current [LichessConnectionStatus].
-///
-/// Reserve this for the tabs that show a [ServerOutageDisplay]: it is the only place where a
-/// lichess outage should change the UI. Elsewhere, gate on [isDeviceOnlineProvider] instead — a
-/// disabled link does not explain itself, so it is better to let the user follow it and see the
-/// error than to grey it out because the server happens to be down.
-///
-/// Beware too that other lichess services, such as the opening explorer or the tablebase, run on
-/// their own servers and may well be reachable while the main server is down.
-final lichessConnectionStatusProvider = Provider.autoDispose<LichessConnectionStatus>((ref) {
-  if (!ref.watch(isDeviceOnlineProvider)) return LichessConnectionStatus.networkDown;
-  return switch (ref.watch(serverStatusProvider)) {
-    ServerStatus.up => LichessConnectionStatus.online,
-    ServerStatus.maintenance => LichessConnectionStatus.serverMaintenance,
-    ServerStatus.down => LichessConnectionStatus.serverDown,
-  };
-}, name: 'LichessConnectionStatusProvider');
 
 /// This provider is used to check the device's connectivity status, reacting to changes in
 /// connectivity and app lifecycle events.
@@ -164,12 +125,6 @@ class ConnectivityChangesNotifier() extends AsyncNotifier<ConnectivityStatus> {
   }
 
   Future<void> _onAppLifecycleChange(AppLifecycleState appState) async {
-    if (appState == AppLifecycleState.resumed) {
-      // Give the lichess server the benefit of the doubt again whenever the user comes back to
-      // the app: see [ServerStatusNotifier.onAppResumed].
-      ref.read(serverStatusProvider.notifier).onAppResumed();
-    }
-
     final settled = _settledStatus;
     if (settled == null) {
       return;

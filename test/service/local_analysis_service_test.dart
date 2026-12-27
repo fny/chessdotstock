@@ -269,6 +269,6 @@ void main() {
     expect(state.playersAnalysis, isNotNull);
     expect(state.acplChartData, isNotEmpty);
     expect(state.canRequestServerAnalysis, isFalse);
-    expect(sources, [ServerAnalysisSource.game(gameId: mateGame.id), null]);
+    expect(sources, [ServerAnalysisSource(gameId: mateGame.id), null]);
   });
 }

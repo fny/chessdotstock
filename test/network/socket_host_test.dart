@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/socket_host.dart';
 
@@ -60,22 +59,6 @@ void main() {
 
     expect(_main, contains(host));
     expect(server.requests, 1);
-  });
-
-  test('picks one of the alt domains with the CDN routing', () async {
-    final server = _SocketsServer();
-    final container = await lichessClientContainer(server.client);
-    await container.read(generalPreferencesProvider.notifier).setSocketRouting(.cdn);
-
-    expect(_alt, contains(await _resolve(container.read(socketHostResolverProvider))));
-  });
-
-  test('the CDN routing falls back to the main domains when there is no alt domain', () async {
-    final server = _SocketsServer()..body = _json(alt: []);
-    final container = await lichessClientContainer(server.client);
-    await container.read(generalPreferencesProvider.notifier).setSocketRouting(.cdn);
-
-    expect(_main, contains(await _resolve(container.read(socketHostResolverProvider))));
   });
 
   test('falls back to the default host when the server has no domain', () async {

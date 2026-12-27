@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
 
@@ -106,43 +104,4 @@ class const EngineFailure({
       'hash=${hashSizeInMb == null ? 'unknown' : '${hashSizeInMb}MB'}]. '
       '${diagnostics ?? 'No diagnostics.'}'
       '${error == null ? '' : ' Error: $error'}';
-}
-
-/// Records an engine failure as a non-fatal error in Crashlytics, enriched with the native
-/// engine's lifecycle diagnostics so that a failure to start can be told apart from a wedge, and
-/// both from the device conditions that produced them.
-///
-/// This never throws: telemetry must not interfere with the engine.
-Future<void> reportEngineFailure(EngineFailure failure) async {
-  try {
-    final crashlytics = LichessBinding.instance.firebaseCrashlytics;
-    final diagnostics = failure.diagnostics;
-
-    await crashlytics.setCustomKey('engine_failure_kind', failure.kind.name);
-    await crashlytics.setCustomKey('engine_backend', failure.engine);
-    await crashlytics.setCustomKey('engine_variant', failure.variant?.name ?? 'unknown');
-    await crashlytics.setCustomKey('engine_state', failure.engineState ?? 'unknown');
-    await crashlytics.setCustomKey('engine_max_memory_mb', failure.maxMemoryInMb ?? -1);
-    await crashlytics.setCustomKey('engine_hash_mb', failure.hashSizeInMb ?? -1);
-    await crashlytics.setCustomKey('engine_phase', diagnostics?.phase ?? 'unknown');
-    await crashlytics.setCustomKey(
-      'engine_phase_step',
-      diagnostics == null || diagnostics.step.isEmpty ? 'unknown' : diagnostics.step,
-    );
-    await crashlytics.setCustomKey(
-      'engine_phase_elapsed_ms',
-      diagnostics?.elapsed.inMilliseconds ?? -1,
-    );
-    await crashlytics.setCustomKey('engine_native_error', diagnostics?.lastError ?? 'none');
-    await crashlytics.setCustomKey('engine_unrecoverable', failure.isUnrecoverable);
-
-    await crashlytics.recordError(
-      failure.error ?? failure.message,
-      failure.stackTrace,
-      reason: failure.toString(),
-      fatal: false,
-    );
-  } catch (e) {
-    debugPrint('Failed to report engine failure: $e');
-  }
 }

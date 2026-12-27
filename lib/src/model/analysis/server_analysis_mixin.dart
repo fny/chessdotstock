@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
+import 'package:lichess_mobile/src/model/game/server_eval_event.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
 
@@ -46,10 +46,10 @@ mixin ServerAnalysisMixin<T extends ServerAnalysisMixinState> on AnyNotifier<Asy
   }
 
   @mustCallSuper
-  Future<void> requestServerAnalysis([Side? side]) async {
+  Future<void> requestServerAnalysis() async {
     final serverAnalysisSource = state.requireValue.serverAnalysisSource;
     if (serverAnalysisSource != null) {
-      await ref.read(serverAnalysisServiceProvider).requestAnalysis(serverAnalysisSource, side);
+      await ref.read(serverAnalysisServiceProvider).requestAnalysis(serverAnalysisSource);
     } else {
       return await Future.error('Cannot request server analysis');
     }

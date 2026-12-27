@@ -18,10 +18,6 @@ The app talks directly to these services. Like any website, they can see your IP
 
 What they do with it is described in the [privacy policy of Chess.com](https://www.chess.com/legal/privacy) and the [privacy policy of Lichess](https://lichess.org/privacy).
 
-## Photos
-
-If you choose a picture as the background of the app, it stays on your device.
-
 ## Contact
 
 Open an issue at <https://github.com/fny/chessdotstock/issues>.
