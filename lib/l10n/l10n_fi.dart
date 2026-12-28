@@ -946,13 +946,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Vaihda tasoa';
+  String get appChangeStrength => 'Vaihda analyysin vahvuutta';
 
   @override
   String get appGetLichessAnalysis => 'Hae analyysi Lichess-palvelusta';
 
   @override
-  String get appAnalysisLevel => 'Analyysin taso';
+  String get appAnalysisStrength => 'Analyysin vahvuus';
 
   @override
   String get appLevelQuick => 'Nopea';
@@ -964,10 +964,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appLevelStandardInfo => 'Hyvä tasapaino';
 
   @override
-  String get appLevelStrong => 'Vahva';
+  String get appLevelAdvanced => 'Edistynyt';
 
   @override
-  String get appLevelStrongInfo => 'Samankaltainen kuin Lichess-analyysi';
+  String get appLevelAdvancedInfo => 'Samankaltainen kuin Lichess-analyysi';
 
   @override
   String get appLevelDeep => 'Syvä';

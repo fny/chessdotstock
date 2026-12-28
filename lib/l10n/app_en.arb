@@ -450,14 +450,14 @@
       }
     }
   },
-  "appChangeLevel": "Change Analysis Level",
+  "appChangeStrength": "Change Analysis Strength",
   "appGetLichessAnalysis": "Get the Analysis from Lichess",
-  "appAnalysisLevel": "Analysis Level",
+  "appAnalysisStrength": "Analysis Strength",
   "appLevelQuick": "Quick",
   "appLevelQuickInfo": "Finds the obvious mistakes",
   "appLevelStandardInfo": "A good balance",
-  "appLevelStrong": "Strong",
-  "appLevelStrongInfo": "Similar to a Lichess analysis",
+  "appLevelAdvanced": "Advanced",
+  "appLevelAdvancedInfo": "Similar to a Lichess analysis",
   "appLevelDeep": "Deep",
   "appLevelDeepInfo": "For complex positions",
   "appLevelMaximum": "Maximum",

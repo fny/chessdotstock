@@ -946,13 +946,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'स्तर बदलें';
+  String get appChangeStrength => 'विश्लेषण की ताक़त बदलें';
 
   @override
   String get appGetLichessAnalysis => 'Lichess से विश्लेषण पाएँ';
 
   @override
-  String get appAnalysisLevel => 'विश्लेषण का स्तर';
+  String get appAnalysisStrength => 'विश्लेषण की ताक़त';
 
   @override
   String get appLevelQuick => 'तेज़';
@@ -964,10 +964,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appLevelStandardInfo => 'अच्छा संतुलन';
 
   @override
-  String get appLevelStrong => 'मज़बूत';
+  String get appLevelAdvanced => 'उन्नत';
 
   @override
-  String get appLevelStrongInfo => 'Lichess के विश्लेषण जैसा';
+  String get appLevelAdvancedInfo => 'Lichess के विश्लेषण जैसा';
 
   @override
   String get appLevelDeep => 'गहरा';

@@ -261,7 +261,7 @@ void main() {
     final app = await makeTestProviderScopeApp(tester, home: const AppSettingsScreen());
     await tester.pumpWidget(app);
     await tester.pumpAndSettle();
-    expect(find.text('Analysis Level'), findsOneWidget);
+    expect(find.text('Analysis Strength'), findsOneWidget);
     expect(find.text('Source Code', skipOffstage: false), findsOneWidget);
 
     await tester.tap(find.text('Board Settings'));
@@ -285,7 +285,7 @@ void main() {
     final container = ProviderScope.containerOf(
       tester.element(find.byType(PrecomputeSettingsScreen)),
     );
-    expect(container.read(precomputePreferencesProvider).strength, PrecomputeStrength.strong);
+    expect(container.read(precomputePreferencesProvider).strength, PrecomputeStrength.advanced);
 
     await tester.tap(find.text('Quick'));
     await tester.pumpAndSettle();

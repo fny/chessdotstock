@@ -930,13 +930,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => '수준 변경';
+  String get appChangeStrength => '분석 강도 변경';
 
   @override
   String get appGetLichessAnalysis => 'Lichess에서 분석 가져오기';
 
   @override
-  String get appAnalysisLevel => '분석 수준';
+  String get appAnalysisStrength => '분석 강도';
 
   @override
   String get appLevelQuick => '빠름';
@@ -948,10 +948,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appLevelStandardInfo => '적절한 균형';
 
   @override
-  String get appLevelStrong => '강함';
+  String get appLevelAdvanced => '고급';
 
   @override
-  String get appLevelStrongInfo => 'Lichess 분석과 비슷함';
+  String get appLevelAdvancedInfo => 'Lichess 분석과 비슷함';
 
   @override
   String get appLevelDeep => '깊음';

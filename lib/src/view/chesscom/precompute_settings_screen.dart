@@ -22,7 +22,7 @@ class const PrecomputeSettingsScreen({super.key}) extends ConsumerWidget {
     );
 
     return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.appAnalysisLevel)),
+      appBar: PlatformAppBar(title: Text(context.l10n.appAnalysisStrength)),
       body: ListView(
         children: [
           ListSection(

@@ -946,13 +946,13 @@ class AppLocalizationsGsw extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Change Analysis Level';
+  String get appChangeStrength => 'Change Analysis Strength';
 
   @override
   String get appGetLichessAnalysis => 'Get the Analysis from Lichess';
 
   @override
-  String get appAnalysisLevel => 'Analysis Level';
+  String get appAnalysisStrength => 'Analysis Strength';
 
   @override
   String get appLevelQuick => 'Quick';
@@ -964,10 +964,10 @@ class AppLocalizationsGsw extends AppLocalizations {
   String get appLevelStandardInfo => 'A good balance';
 
   @override
-  String get appLevelStrong => 'Strong';
+  String get appLevelAdvanced => 'Advanced';
 
   @override
-  String get appLevelStrongInfo => 'Similar to a Lichess analysis';
+  String get appLevelAdvancedInfo => 'Similar to a Lichess analysis';
 
   @override
   String get appLevelDeep => 'Deep';

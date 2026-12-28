@@ -946,13 +946,13 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Αλλαγή επιπέδου';
+  String get appChangeStrength => 'Αλλαγή ισχύος ανάλυσης';
 
   @override
   String get appGetLichessAnalysis => 'Λήψη της ανάλυσης από το Lichess';
 
   @override
-  String get appAnalysisLevel => 'Επίπεδο ανάλυσης';
+  String get appAnalysisStrength => 'Ισχύς ανάλυσης';
 
   @override
   String get appLevelQuick => 'Γρήγορο';
@@ -964,10 +964,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get appLevelStandardInfo => 'Καλή ισορροπία';
 
   @override
-  String get appLevelStrong => 'Ισχυρό';
+  String get appLevelAdvanced => 'Προχωρημένο';
 
   @override
-  String get appLevelStrongInfo => 'Παρόμοιο με ανάλυση του Lichess';
+  String get appLevelAdvancedInfo => 'Παρόμοιο με ανάλυση του Lichess';
 
   @override
   String get appLevelDeep => 'Βαθύ';

@@ -58,7 +58,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
             children: [
               SettingsListTile(
                 icon: const Icon(Icons.insights_outlined),
-                settingsLabel: Text(context.l10n.appAnalysisLevel),
+                settingsLabel: Text(context.l10n.appAnalysisStrength),
                 settingsValue: strength.label(context.l10n),
                 onTap: () => Navigator.of(context).push(PrecomputeSettingsScreen.buildRoute()),
               ),

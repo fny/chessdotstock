@@ -930,13 +930,13 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Đổi mức độ';
+  String get appChangeStrength => 'Đổi độ mạnh phân tích';
 
   @override
   String get appGetLichessAnalysis => 'Lấy phân tích từ Lichess';
 
   @override
-  String get appAnalysisLevel => 'Mức độ phân tích';
+  String get appAnalysisStrength => 'Độ mạnh phân tích';
 
   @override
   String get appLevelQuick => 'Nhanh';
@@ -948,10 +948,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appLevelStandardInfo => 'Cân bằng tốt';
 
   @override
-  String get appLevelStrong => 'Mạnh';
+  String get appLevelAdvanced => 'Nâng cao';
 
   @override
-  String get appLevelStrongInfo => 'Tương tự phân tích của Lichess';
+  String get appLevelAdvancedInfo => 'Tương tự phân tích của Lichess';
 
   @override
   String get appLevelDeep => 'Sâu';

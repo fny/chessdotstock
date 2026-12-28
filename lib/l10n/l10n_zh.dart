@@ -930,13 +930,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => '更改级别';
+  String get appChangeStrength => '更改分析强度';
 
   @override
   String get appGetLichessAnalysis => '获取 Lichess 的分析';
 
   @override
-  String get appAnalysisLevel => '分析级别';
+  String get appAnalysisStrength => '分析强度';
 
   @override
   String get appLevelQuick => '快速';
@@ -948,10 +948,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appLevelStandardInfo => '均衡之选';
 
   @override
-  String get appLevelStrong => '强';
+  String get appLevelAdvanced => '高级';
 
   @override
-  String get appLevelStrongInfo => '与 Lichess 的分析相近';
+  String get appLevelAdvancedInfo => '与 Lichess 的分析相近';
 
   @override
   String get appLevelDeep => '深入';
@@ -2101,13 +2101,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get appChangeLevel => '變更等級';
+  String get appChangeStrength => '變更分析強度';
 
   @override
   String get appGetLichessAnalysis => '取得 Lichess 的分析';
 
   @override
-  String get appAnalysisLevel => '分析等級';
+  String get appAnalysisStrength => '分析強度';
 
   @override
   String get appLevelQuick => '快速';
@@ -2119,10 +2119,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get appLevelStandardInfo => '均衡之選';
 
   @override
-  String get appLevelStrong => '強';
+  String get appLevelAdvanced => '進階';
 
   @override
-  String get appLevelStrongInfo => '與 Lichess 的分析相近';
+  String get appLevelAdvancedInfo => '與 Lichess 的分析相近';
 
   @override
   String get appLevelDeep => '深入';

@@ -1770,11 +1770,11 @@ abstract class AppLocalizations {
   /// **'Analyze Again: {param}'**
   String appAnalyzeAgain(String param);
 
-  /// No description provided for @appChangeLevel.
+  /// No description provided for @appChangeStrength.
   ///
   /// In en, this message translates to:
-  /// **'Change Analysis Level'**
-  String get appChangeLevel;
+  /// **'Change Analysis Strength'**
+  String get appChangeStrength;
 
   /// No description provided for @appGetLichessAnalysis.
   ///
@@ -1782,11 +1782,11 @@ abstract class AppLocalizations {
   /// **'Get the Analysis from Lichess'**
   String get appGetLichessAnalysis;
 
-  /// No description provided for @appAnalysisLevel.
+  /// No description provided for @appAnalysisStrength.
   ///
   /// In en, this message translates to:
-  /// **'Analysis Level'**
-  String get appAnalysisLevel;
+  /// **'Analysis Strength'**
+  String get appAnalysisStrength;
 
   /// No description provided for @appLevelQuick.
   ///
@@ -1806,17 +1806,17 @@ abstract class AppLocalizations {
   /// **'A good balance'**
   String get appLevelStandardInfo;
 
-  /// No description provided for @appLevelStrong.
+  /// No description provided for @appLevelAdvanced.
   ///
   /// In en, this message translates to:
-  /// **'Strong'**
-  String get appLevelStrong;
+  /// **'Advanced'**
+  String get appLevelAdvanced;
 
-  /// No description provided for @appLevelStrongInfo.
+  /// No description provided for @appLevelAdvancedInfo.
   ///
   /// In en, this message translates to:
   /// **'Similar to a Lichess analysis'**
-  String get appLevelStrongInfo;
+  String get appLevelAdvancedInfo;
 
   /// No description provided for @appLevelDeep.
   ///

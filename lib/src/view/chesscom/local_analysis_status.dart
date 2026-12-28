@@ -117,7 +117,7 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
             TextButton(
               style: linkStyle,
               onPressed: () => Navigator.of(context).push(PrecomputeSettingsScreen.buildRoute()),
-              child: Text(context.l10n.appChangeLevel),
+              child: Text(context.l10n.appChangeStrength),
             ),
           const SizedBox(height: 12.0),
           TextButton(

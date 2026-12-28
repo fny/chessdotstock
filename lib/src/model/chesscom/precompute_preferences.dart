@@ -19,7 +19,7 @@ final precomputePreferencesProvider = NotifierProvider<PrecomputePreferences, Pr
 enum PrecomputeStrength(final int nodes) {
   quick(100000),
   standard(400000),
-  strong(1000000),
+  advanced(1000000),
   deep(5000000),
   max(20000000),
 
@@ -29,7 +29,7 @@ enum PrecomputeStrength(final int nodes) {
   String label(AppLocalizations l10n) => switch (this) {
     quick => l10n.appLevelQuick,
     standard => l10n.appLevelStandard,
-    strong => l10n.appLevelStrong,
+    advanced => l10n.appLevelAdvanced,
     deep => l10n.appLevelDeep,
     max => l10n.appLevelMaximum,
     custom => l10n.appLevelCustom,
@@ -38,7 +38,7 @@ enum PrecomputeStrength(final int nodes) {
   String description(AppLocalizations l10n) => switch (this) {
     quick => l10n.appLevelQuickInfo,
     standard => l10n.appLevelStandardInfo,
-    strong => l10n.appLevelStrongInfo,
+    advanced => l10n.appLevelAdvancedInfo,
     deep => l10n.appLevelDeepInfo,
     max => l10n.appLevelMaximumInfo,
     custom => l10n.appLevelCustomInfo,
@@ -110,8 +110,9 @@ class PrecomputePreferences()
 @Freezed(fromJson: true, toJson: true)
 sealed class const PrecomputePrefs._() with _$PrecomputePrefs implements Serializable {
   const factory({
-    @Default(PrecomputeStrength.strong)
-    @JsonKey(unknownEnumValue: PrecomputeStrength.strong)
+    // This level was saved as `strong` before it had this name: the fallback reads it correctly.
+    @Default(PrecomputeStrength.advanced)
+    @JsonKey(unknownEnumValue: PrecomputeStrength.advanced)
     PrecomputeStrength strength,
     @Default(PrecomputeLimitKind.nodes)
     @JsonKey(unknownEnumValue: PrecomputeLimitKind.nodes)

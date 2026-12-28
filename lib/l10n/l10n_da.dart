@@ -946,13 +946,13 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Skift niveau';
+  String get appChangeStrength => 'Skift analysestyrke';
 
   @override
   String get appGetLichessAnalysis => 'Hent analysen fra Lichess';
 
   @override
-  String get appAnalysisLevel => 'Analyseniveau';
+  String get appAnalysisStrength => 'Analysestyrke';
 
   @override
   String get appLevelQuick => 'Hurtig';
@@ -964,10 +964,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get appLevelStandardInfo => 'En god balance';
 
   @override
-  String get appLevelStrong => 'Stærk';
+  String get appLevelAdvanced => 'Avanceret';
 
   @override
-  String get appLevelStrongInfo => 'Svarer til en analyse fra Lichess';
+  String get appLevelAdvancedInfo => 'Svarer til en analyse fra Lichess';
 
   @override
   String get appLevelDeep => 'Dyb';

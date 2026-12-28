@@ -946,13 +946,13 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Промяна на нивото';
+  String get appChangeStrength => 'Промяна на силата на анализа';
 
   @override
   String get appGetLichessAnalysis => 'Вземане на анализа от Lichess';
 
   @override
-  String get appAnalysisLevel => 'Ниво на анализ';
+  String get appAnalysisStrength => 'Сила на анализа';
 
   @override
   String get appLevelQuick => 'Бързо';
@@ -964,10 +964,10 @@ class AppLocalizationsBg extends AppLocalizations {
   String get appLevelStandardInfo => 'Добър баланс';
 
   @override
-  String get appLevelStrong => 'Силно';
+  String get appLevelAdvanced => 'Напреднало';
 
   @override
-  String get appLevelStrongInfo => 'Подобно на анализ от Lichess';
+  String get appLevelAdvancedInfo => 'Подобно на анализ от Lichess';
 
   @override
   String get appLevelDeep => 'Дълбоко';

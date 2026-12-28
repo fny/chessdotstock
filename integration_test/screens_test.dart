@@ -168,7 +168,7 @@ void main() {
       await settle();
     });
     await step('analysis level', () async {
-      await tap(find.text('Analysis Level'));
+      await tap(find.text('Analysis Strength'));
       await shot('22-level');
       await scrollDown();
       await shot('23-level-end');

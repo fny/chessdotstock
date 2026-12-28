@@ -946,13 +946,13 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'تغییر سطح';
+  String get appChangeStrength => 'تغییر قدرت تحلیل';
 
   @override
   String get appGetLichessAnalysis => 'دریافت تحلیل از Lichess';
 
   @override
-  String get appAnalysisLevel => 'سطح تحلیل';
+  String get appAnalysisStrength => 'قدرت تحلیل';
 
   @override
   String get appLevelQuick => 'سریع';
@@ -964,10 +964,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appLevelStandardInfo => 'تعادلی خوب';
 
   @override
-  String get appLevelStrong => 'قوی';
+  String get appLevelAdvanced => 'پیشرفته';
 
   @override
-  String get appLevelStrongInfo => 'مشابه تحلیل Lichess';
+  String get appLevelAdvancedInfo => 'مشابه تحلیل Lichess';
 
   @override
   String get appLevelDeep => 'عمیق';

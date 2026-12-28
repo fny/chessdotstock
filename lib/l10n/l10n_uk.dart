@@ -978,13 +978,13 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Змінити рівень';
+  String get appChangeStrength => 'Змінити силу аналізу';
 
   @override
   String get appGetLichessAnalysis => 'Отримати аналіз із Lichess';
 
   @override
-  String get appAnalysisLevel => 'Рівень аналізу';
+  String get appAnalysisStrength => 'Сила аналізу';
 
   @override
   String get appLevelQuick => 'Швидкий';
@@ -996,10 +996,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appLevelStandardInfo => 'Добрий баланс';
 
   @override
-  String get appLevelStrong => 'Сильний';
+  String get appLevelAdvanced => 'Просунутий';
 
   @override
-  String get appLevelStrongInfo => 'Подібний до аналізу Lichess';
+  String get appLevelAdvancedInfo => 'Подібний до аналізу Lichess';
 
   @override
   String get appLevelDeep => 'Глибокий';

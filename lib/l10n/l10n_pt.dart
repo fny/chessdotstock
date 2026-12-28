@@ -946,13 +946,13 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Mudar o nível';
+  String get appChangeStrength => 'Mudar a potência de análise';
 
   @override
   String get appGetLichessAnalysis => 'Obter a análise do Lichess';
 
   @override
-  String get appAnalysisLevel => 'Nível de análise';
+  String get appAnalysisStrength => 'Potência de análise';
 
   @override
   String get appLevelQuick => 'Rápido';
@@ -964,10 +964,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appLevelStandardInfo => 'Um bom equilíbrio';
 
   @override
-  String get appLevelStrong => 'Forte';
+  String get appLevelAdvanced => 'Avançado';
 
   @override
-  String get appLevelStrongInfo => 'Semelhante a uma análise do Lichess';
+  String get appLevelAdvancedInfo => 'Semelhante a uma análise do Lichess';
 
   @override
   String get appLevelDeep => 'Profundo';
@@ -2133,13 +2133,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   }
 
   @override
-  String get appChangeLevel => 'Mudar o nível';
+  String get appChangeStrength => 'Mudar a potência de análise';
 
   @override
   String get appGetLichessAnalysis => 'Obter a análise do Lichess';
 
   @override
-  String get appAnalysisLevel => 'Nível de análise';
+  String get appAnalysisStrength => 'Potência de análise';
 
   @override
   String get appLevelQuick => 'Rápido';
@@ -2151,10 +2151,10 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get appLevelStandardInfo => 'Um bom equilíbrio';
 
   @override
-  String get appLevelStrong => 'Forte';
+  String get appLevelAdvanced => 'Avançado';
 
   @override
-  String get appLevelStrongInfo => 'Semelhante a uma análise do Lichess';
+  String get appLevelAdvancedInfo => 'Semelhante a uma análise do Lichess';
 
   @override
   String get appLevelDeep => 'Profundo';

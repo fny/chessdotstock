@@ -930,13 +930,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Ubah tingkat';
+  String get appChangeStrength => 'Ubah kekuatan analisis';
 
   @override
   String get appGetLichessAnalysis => 'Ambil analisis dari Lichess';
 
   @override
-  String get appAnalysisLevel => 'Tingkat analisis';
+  String get appAnalysisStrength => 'Kekuatan analisis';
 
   @override
   String get appLevelQuick => 'Cepat';
@@ -948,10 +948,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get appLevelStandardInfo => 'Keseimbangan yang baik';
 
   @override
-  String get appLevelStrong => 'Kuat';
+  String get appLevelAdvanced => 'Lanjutan';
 
   @override
-  String get appLevelStrongInfo => 'Mirip dengan analisis Lichess';
+  String get appLevelAdvancedInfo => 'Mirip dengan analisis Lichess';
 
   @override
   String get appLevelDeep => 'Dalam';

@@ -65,7 +65,7 @@ void main() {
     await screenshot(tester, '04-summary');
 
     // The simulator only runs debug builds, where Stockfish is many times slower.
-    await tester.tap(find.text('Change Analysis Level'));
+    await tester.tap(find.text('Change Analysis Strength'));
     await waitFor(tester, find.text('Quick'));
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Quick'));

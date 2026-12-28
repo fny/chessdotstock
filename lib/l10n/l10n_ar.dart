@@ -1010,13 +1010,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'تغيير المستوى';
+  String get appChangeStrength => 'تغيير قوة التحليل';
 
   @override
   String get appGetLichessAnalysis => 'الحصول على التحليل من Lichess';
 
   @override
-  String get appAnalysisLevel => 'مستوى التحليل';
+  String get appAnalysisStrength => 'قوة التحليل';
 
   @override
   String get appLevelQuick => 'سريع';
@@ -1028,10 +1028,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appLevelStandardInfo => 'توازن جيد';
 
   @override
-  String get appLevelStrong => 'قوي';
+  String get appLevelAdvanced => 'متقدم';
 
   @override
-  String get appLevelStrongInfo => 'مشابه لتحليل Lichess';
+  String get appLevelAdvancedInfo => 'مشابه لتحليل Lichess';
 
   @override
   String get appLevelDeep => 'عميق';

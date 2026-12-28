@@ -930,13 +930,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'レベルを変更';
+  String get appChangeStrength => '解析の強さを変更';
 
   @override
   String get appGetLichessAnalysis => 'Lichess の解析を取得';
 
   @override
-  String get appAnalysisLevel => '解析レベル';
+  String get appAnalysisStrength => '解析の強さ';
 
   @override
   String get appLevelQuick => 'クイック';
@@ -948,10 +948,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appLevelStandardInfo => 'バランス重視';
 
   @override
-  String get appLevelStrong => '強力';
+  String get appLevelAdvanced => '高度';
 
   @override
-  String get appLevelStrongInfo => 'Lichess の解析と同程度';
+  String get appLevelAdvancedInfo => 'Lichess の解析と同程度';
 
   @override
   String get appLevelDeep => '深い';

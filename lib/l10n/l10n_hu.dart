@@ -946,13 +946,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Szint módosítása';
+  String get appChangeStrength => 'Elemzés erősségének módosítása';
 
   @override
   String get appGetLichessAnalysis => 'Elemzés lekérése a Lichess oldalról';
 
   @override
-  String get appAnalysisLevel => 'Elemzés szintje';
+  String get appAnalysisStrength => 'Elemzés erőssége';
 
   @override
   String get appLevelQuick => 'Gyors';
@@ -964,10 +964,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appLevelStandardInfo => 'Jó egyensúly';
 
   @override
-  String get appLevelStrong => 'Erős';
+  String get appLevelAdvanced => 'Haladó';
 
   @override
-  String get appLevelStrongInfo => 'Hasonló a Lichess elemzéséhez';
+  String get appLevelAdvancedInfo => 'Hasonló a Lichess elemzéséhez';
 
   @override
   String get appLevelDeep => 'Mély';

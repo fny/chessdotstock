@@ -962,13 +962,13 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Schimbă nivelul';
+  String get appChangeStrength => 'Schimbă puterea analizei';
 
   @override
   String get appGetLichessAnalysis => 'Obține analiza de la Lichess';
 
   @override
-  String get appAnalysisLevel => 'Nivelul analizei';
+  String get appAnalysisStrength => 'Puterea analizei';
 
   @override
   String get appLevelQuick => 'Rapid';
@@ -980,10 +980,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appLevelStandardInfo => 'Un echilibru bun';
 
   @override
-  String get appLevelStrong => 'Puternic';
+  String get appLevelAdvanced => 'Avansat';
 
   @override
-  String get appLevelStrongInfo => 'Similar cu o analiză Lichess';
+  String get appLevelAdvancedInfo => 'Similar cu o analiză Lichess';
 
   @override
   String get appLevelDeep => 'Profund';

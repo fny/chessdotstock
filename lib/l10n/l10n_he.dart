@@ -962,13 +962,13 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'שינוי הרמה';
+  String get appChangeStrength => 'שינוי עוצמת הניתוח';
 
   @override
   String get appGetLichessAnalysis => 'קבלת הניתוח מ-Lichess';
 
   @override
-  String get appAnalysisLevel => 'רמת הניתוח';
+  String get appAnalysisStrength => 'עוצמת הניתוח';
 
   @override
   String get appLevelQuick => 'מהירה';
@@ -980,10 +980,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appLevelStandardInfo => 'איזון טוב';
 
   @override
-  String get appLevelStrong => 'חזקה';
+  String get appLevelAdvanced => 'מתקדמת';
 
   @override
-  String get appLevelStrongInfo => 'דומה לניתוח של Lichess';
+  String get appLevelAdvancedInfo => 'דומה לניתוח של Lichess';
 
   @override
   String get appLevelDeep => 'עמוקה';

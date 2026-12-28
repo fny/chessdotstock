@@ -978,13 +978,13 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Změnit úroveň';
+  String get appChangeStrength => 'Změnit sílu analýzy';
 
   @override
   String get appGetLichessAnalysis => 'Získat analýzu z Lichess';
 
   @override
-  String get appAnalysisLevel => 'Úroveň analýzy';
+  String get appAnalysisStrength => 'Síla analýzy';
 
   @override
   String get appLevelQuick => 'Rychlá';
@@ -996,10 +996,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appLevelStandardInfo => 'Dobrý kompromis';
 
   @override
-  String get appLevelStrong => 'Silná';
+  String get appLevelAdvanced => 'Pokročilá';
 
   @override
-  String get appLevelStrongInfo => 'Podobná analýze Lichess';
+  String get appLevelAdvancedInfo => 'Podobná analýze Lichess';
 
   @override
   String get appLevelDeep => 'Hluboká';

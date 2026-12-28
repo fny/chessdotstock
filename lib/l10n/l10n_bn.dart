@@ -946,13 +946,13 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'স্তর বদলান';
+  String get appChangeStrength => 'বিশ্লেষণের শক্তি বদলান';
 
   @override
   String get appGetLichessAnalysis => 'Lichess থেকে বিশ্লেষণ আনুন';
 
   @override
-  String get appAnalysisLevel => 'বিশ্লেষণের স্তর';
+  String get appAnalysisStrength => 'বিশ্লেষণের শক্তি';
 
   @override
   String get appLevelQuick => 'দ্রুত';
@@ -964,10 +964,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get appLevelStandardInfo => 'ভালো ভারসাম্য';
 
   @override
-  String get appLevelStrong => 'শক্তিশালী';
+  String get appLevelAdvanced => 'উন্নত';
 
   @override
-  String get appLevelStrongInfo => 'Lichess-এর বিশ্লেষণের মতো';
+  String get appLevelAdvancedInfo => 'Lichess-এর বিশ্লেষণের মতো';
 
   @override
   String get appLevelDeep => 'গভীর';

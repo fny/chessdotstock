@@ -946,13 +946,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get appChangeLevel => 'Düzeyi değiştir';
+  String get appChangeStrength => 'Analiz gücünü değiştir';
 
   @override
   String get appGetLichessAnalysis => 'Analizi Lichess\'ten al';
 
   @override
-  String get appAnalysisLevel => 'Analiz düzeyi';
+  String get appAnalysisStrength => 'Analiz gücü';
 
   @override
   String get appLevelQuick => 'Hızlı';
@@ -964,10 +964,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appLevelStandardInfo => 'İyi bir denge';
 
   @override
-  String get appLevelStrong => 'Güçlü';
+  String get appLevelAdvanced => 'Gelişmiş';
 
   @override
-  String get appLevelStrongInfo => 'Lichess analizine benzer';
+  String get appLevelAdvancedInfo => 'Lichess analizine benzer';
 
   @override
   String get appLevelDeep => 'Derin';
