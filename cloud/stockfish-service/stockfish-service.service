@@ -1,0 +1,13 @@
+[Unit]
+Description=Stockfish analysis service
+After=network-online.target
+ConditionPathExists=/opt/stockfish-service/server.py
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/stockfish-service/server.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
