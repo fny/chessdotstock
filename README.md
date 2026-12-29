@@ -1,4 +1,4 @@
-# ChessDotStock
+# chess[dot]stock
 
 An iOS app that loads the games of a chess.com player and analyzes them on the analysis board of Lichess, with Stockfish 19 on the device.
 

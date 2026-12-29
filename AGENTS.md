@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents when working with code in this r
 
 ## Project Overview
 
-ChessDotStock is an iOS app made with Flutter (the version is in `.fvmrc`). It loads the games of a chess.com player and analyzes them on the analysis board of Lichess with Stockfish. It is a cut-down copy of Lichess Mobile: only what the app uses was kept. It uses Riverpod for state management, Freezed for immutable data classes, code generation (data classes, JSON, localization) and Stockfish via `multistockfish`.
+chess[dot]stock is an iOS app made with Flutter (the version is in `.fvmrc`). It loads the games of a chess.com player and analyzes them on the analysis board of Lichess with Stockfish. It is a cut-down copy of Lichess Mobile: only what the app uses was kept. It uses Riverpod for state management, Freezed for immutable data classes, code generation (data classes, JSON, localization) and Stockfish via `multistockfish`.
 
 The names `lichess_mobile` (the Dart package) and `Lichess...` (classes) come from the original.
 

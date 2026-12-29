@@ -1074,7 +1074,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock là phần mềm tự do (GPL-3.0), được làm từ mã nguồn của Lichess Mobile và dùng Stockfish. Ứng dụng không liên kết với Lichess hay Chess.com.';
+  String get appAboutInfo => 'chess[dot]stock là phần mềm tự do (GPL-3.0), được làm từ mã nguồn của Lichess Mobile và dùng Stockfish. Ứng dụng không liên kết với Lichess hay Chess.com.';
 
   @override
   String get appOriginalCode => 'Mã nguồn gốc của Lichess Mobile';

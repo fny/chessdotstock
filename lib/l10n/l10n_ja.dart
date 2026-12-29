@@ -1074,7 +1074,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock は、Lichess Mobile のコードと Stockfish を使って作られた自由ソフトウェア（GPL-3.0）です。Lichess および Chess.com とは提携していません。';
+  String get appAboutInfo => 'chess[dot]stock は、Lichess Mobile のコードと Stockfish を使って作られた自由ソフトウェア（GPL-3.0）です。Lichess および Chess.com とは提携していません。';
 
   @override
   String get appOriginalCode => 'Lichess Mobile の元のコード';

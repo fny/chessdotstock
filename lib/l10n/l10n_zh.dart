@@ -1074,7 +1074,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock 是自由软件（GPL-3.0），基于 Lichess Mobile 的代码并使用 Stockfish 制作。它与 Lichess 或 Chess.com 没有关联。';
+  String get appAboutInfo => 'chess[dot]stock 是自由软件（GPL-3.0），基于 Lichess Mobile 的代码并使用 Stockfish 制作。它与 Lichess 或 Chess.com 没有关联。';
 
   @override
   String get appOriginalCode => 'Lichess Mobile 原始代码';
@@ -2245,7 +2245,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock 是自由軟體（GPL-3.0），以 Lichess Mobile 的程式碼為基礎並使用 Stockfish 製作。它與 Lichess 或 Chess.com 沒有關聯。';
+  String get appAboutInfo => 'chess[dot]stock 是自由軟體（GPL-3.0），以 Lichess Mobile 的程式碼為基礎並使用 Stockfish 製作。它與 Lichess 或 Chess.com 沒有關聯。';
 
   @override
   String get appOriginalCode => 'Lichess Mobile 原始程式碼';

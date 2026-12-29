@@ -306,7 +306,7 @@
   "appDeleteAnalyses": "Poista analyysit",
   "appDeleteAllAnalyses": "Poista kaikki analyysit",
   "appAnalyzedGames": "Analysoituja pelejä: {param}",
-  "appAboutInfo": "ChessDotStock on vapaa ohjelmisto (GPL-3.0), joka on tehty Lichess Mobile -sovelluksen koodista ja käyttää Stockfish-moottoria. Se ei ole sidoksissa Lichess- tai Chess.com-palveluun.",
+  "appAboutInfo": "chess[dot]stock on vapaa ohjelmisto (GPL-3.0), joka on tehty Lichess Mobile -sovelluksen koodista ja käyttää Stockfish-moottoria. Se ei ole sidoksissa Lichess- tai Chess.com-palveluun.",
   "appOriginalCode": "Alkuperäinen Lichess Mobile -koodi",
   "appLicenses": "Lisenssit",
   "appMovingPieces": "Nappuloiden siirtäminen",

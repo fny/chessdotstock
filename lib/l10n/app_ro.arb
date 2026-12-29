@@ -306,7 +306,7 @@
   "appDeleteAnalyses": "Șterge analizele",
   "appDeleteAllAnalyses": "Șterge toate analizele",
   "appAnalyzedGames": "Partide analizate: {param}",
-  "appAboutInfo": "ChessDotStock este software liber (GPL-3.0), realizat din codul Lichess Mobile și cu Stockfish. Nu este afiliat cu Lichess sau Chess.com.",
+  "appAboutInfo": "chess[dot]stock este software liber (GPL-3.0), realizat din codul Lichess Mobile și cu Stockfish. Nu este afiliat cu Lichess sau Chess.com.",
   "appOriginalCode": "Codul original Lichess Mobile",
   "appLicenses": "Licențe",
   "appMovingPieces": "Mutarea pieselor",

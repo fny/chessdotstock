@@ -1154,7 +1154,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock برنامج حر (GPL-3.0) مبني على شيفرة Lichess Mobile ويستخدم Stockfish. وهو غير تابع لـ Lichess أو Chess.com.';
+  String get appAboutInfo => 'chess[dot]stock برنامج حر (GPL-3.0) مبني على شيفرة Lichess Mobile ويستخدم Stockfish. وهو غير تابع لـ Lichess أو Chess.com.';
 
   @override
   String get appOriginalCode => 'الشيفرة الأصلية لـ Lichess Mobile';

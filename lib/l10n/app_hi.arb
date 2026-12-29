@@ -260,7 +260,7 @@
   "appDeleteAnalyses": "विश्लेषण हटाएँ",
   "appDeleteAllAnalyses": "सभी विश्लेषण हटाएँ",
   "appAnalyzedGames": "विश्लेषित बाज़ियाँ: {param}",
-  "appAboutInfo": "ChessDotStock एक मुक्त सॉफ़्टवेयर (GPL-3.0) है, जो Lichess Mobile के कोड और Stockfish से बना है। इसका Lichess या Chess.com से कोई संबंध नहीं है।",
+  "appAboutInfo": "chess[dot]stock एक मुक्त सॉफ़्टवेयर (GPL-3.0) है, जो Lichess Mobile के कोड और Stockfish से बना है। इसका Lichess या Chess.com से कोई संबंध नहीं है।",
   "appOriginalCode": "Lichess Mobile का मूल कोड",
   "appLicenses": "लाइसेंस",
   "appMovingPieces": "मोहरे चलाना",

@@ -1090,7 +1090,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock on vapaa ohjelmisto (GPL-3.0), joka on tehty Lichess Mobile -sovelluksen koodista ja käyttää Stockfish-moottoria. Se ei ole sidoksissa Lichess- tai Chess.com-palveluun.';
+  String get appAboutInfo => 'chess[dot]stock on vapaa ohjelmisto (GPL-3.0), joka on tehty Lichess Mobile -sovelluksen koodista ja käyttää Stockfish-moottoria. Se ei ole sidoksissa Lichess- tai Chess.com-palveluun.';
 
   @override
   String get appOriginalCode => 'Alkuperäinen Lichess Mobile -koodi';

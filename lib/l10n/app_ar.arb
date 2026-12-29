@@ -306,7 +306,7 @@
   "appDeleteAnalyses": "حذف التحليلات",
   "appDeleteAllAnalyses": "حذف كل التحليلات",
   "appAnalyzedGames": "المباريات المحلَّلة: {param}",
-  "appAboutInfo": "ChessDotStock برنامج حر (GPL-3.0) مبني على شيفرة Lichess Mobile ويستخدم Stockfish. وهو غير تابع لـ Lichess أو Chess.com.",
+  "appAboutInfo": "chess[dot]stock برنامج حر (GPL-3.0) مبني على شيفرة Lichess Mobile ويستخدم Stockfish. وهو غير تابع لـ Lichess أو Chess.com.",
   "appOriginalCode": "الشيفرة الأصلية لـ Lichess Mobile",
   "appLicenses": "التراخيص",
   "appMovingPieces": "تحريك القطع",

@@ -304,7 +304,7 @@
   "appDeleteAnalyses": "解析を削除",
   "appDeleteAllAnalyses": "すべての解析を削除",
   "appAnalyzedGames": "解析済みの対局：{param}",
-  "appAboutInfo": "ChessDotStock は、Lichess Mobile のコードと Stockfish を使って作られた自由ソフトウェア（GPL-3.0）です。Lichess および Chess.com とは提携していません。",
+  "appAboutInfo": "chess[dot]stock は、Lichess Mobile のコードと Stockfish を使って作られた自由ソフトウェア（GPL-3.0）です。Lichess および Chess.com とは提携していません。",
   "appOriginalCode": "Lichess Mobile の元のコード",
   "appLicenses": "ライセンス",
   "appMovingPieces": "駒の動かし方",

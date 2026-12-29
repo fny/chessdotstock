@@ -275,7 +275,7 @@
   "appDeleteAnalyses": "Обриши анализе",
   "appDeleteAllAnalyses": "Обриши све анализе",
   "appAnalyzedGames": "Анализиране партије: {param}",
-  "appAboutInfo": "ChessDotStock је слободан софтвер (GPL-3.0), направљен од кода Lichess Mobile и уз Stockfish. Није повезан са Lichess ни Chess.com.",
+  "appAboutInfo": "chess[dot]stock је слободан софтвер (GPL-3.0), направљен од кода Lichess Mobile и уз Stockfish. Није повезан са Lichess ни Chess.com.",
   "appOriginalCode": "Изворни код Lichess Mobile",
   "appLicenses": "Лиценце",
   "appMovingPieces": "Померање фигура",

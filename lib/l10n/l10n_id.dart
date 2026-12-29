@@ -1074,7 +1074,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock adalah perangkat lunak bebas (GPL-3.0), dibuat dari kode Lichess Mobile dan dengan Stockfish. Aplikasi ini tidak berafiliasi dengan Lichess atau Chess.com.';
+  String get appAboutInfo => 'chess[dot]stock adalah perangkat lunak bebas (GPL-3.0), dibuat dari kode Lichess Mobile dan dengan Stockfish. Aplikasi ini tidak berafiliasi dengan Lichess atau Chess.com.';
 
   @override
   String get appOriginalCode => 'Kode asli Lichess Mobile';

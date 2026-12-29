@@ -251,7 +251,7 @@
   "appDeleteAnalyses": "מחיקת הניתוחים",
   "appDeleteAllAnalyses": "מחיקת כל הניתוחים",
   "appAnalyzedGames": "משחקים שנותחו: {param}",
-  "appAboutInfo": "ChessDotStock היא תוכנה חופשית (GPL-3.0), שנבנתה מהקוד של Lichess Mobile ועם Stockfish. היא אינה קשורה ל-Lichess או ל-Chess.com.",
+  "appAboutInfo": "chess[dot]stock היא תוכנה חופשית (GPL-3.0), שנבנתה מהקוד של Lichess Mobile ועם Stockfish. היא אינה קשורה ל-Lichess או ל-Chess.com.",
   "appOriginalCode": "הקוד המקורי של Lichess Mobile",
   "appLicenses": "רישיונות",
   "appMovingPieces": "הזזת כלים",

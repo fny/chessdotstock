@@ -1090,7 +1090,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'A ChessDotStock szabad szoftver (GPL-3.0), amely a Lichess Mobile kódjából és a Stockfish motorral készült. Nem áll kapcsolatban a Lichess vagy a Chess.com oldallal.';
+  String get appAboutInfo => 'A chess[dot]stock szabad szoftver (GPL-3.0), amely a Lichess Mobile kódjából és a Stockfish motorral készült. Nem áll kapcsolatban a Lichess vagy a Chess.com oldallal.';
 
   @override
   String get appOriginalCode => 'Az eredeti Lichess Mobile-kód';

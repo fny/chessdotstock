@@ -298,7 +298,7 @@
   "appDeleteAnalyses": "Hapus analisis",
   "appDeleteAllAnalyses": "Hapus semua analisis",
   "appAnalyzedGames": "Partai yang dianalisis: {param}",
-  "appAboutInfo": "ChessDotStock adalah perangkat lunak bebas (GPL-3.0), dibuat dari kode Lichess Mobile dan dengan Stockfish. Aplikasi ini tidak berafiliasi dengan Lichess atau Chess.com.",
+  "appAboutInfo": "chess[dot]stock adalah perangkat lunak bebas (GPL-3.0), dibuat dari kode Lichess Mobile dan dengan Stockfish. Aplikasi ini tidak berafiliasi dengan Lichess atau Chess.com.",
   "appOriginalCode": "Kode asli Lichess Mobile",
   "appLicenses": "Lisensi",
   "appMovingPieces": "Menggerakkan bidak",

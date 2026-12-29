@@ -1,8 +1,8 @@
-# Privacy policy of ChessDotStock
+# Privacy policy of chess[dot]stock
 
 Last updated: December 27, 2026
 
-ChessDotStock has no accounts, no ads, no analytics and no trackers. Its developer does not run a server and does not receive any data from the app.
+chess[dot]stock has no accounts, no ads, no analytics and no trackers. Its developer does not run a server and does not receive any data from the app.
 
 ## What stays on your device
 
@@ -22,4 +22,4 @@ What they do with it is described in the [privacy policy of Chess.com](https://w
 
 Open an issue at <https://github.com/fny/chessdotstock/issues>.
 
-ChessDotStock is not affiliated with Chess.com or Lichess.
+chess[dot]stock is not affiliated with Chess.com or Lichess.

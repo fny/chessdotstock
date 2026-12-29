@@ -127,7 +127,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
               ListTile(
                 leading: const Icon(Icons.code),
                 title: Text(context.l10n.sourceCode),
-                subtitle: version == null ? null : Text('ChessDotStock $version'),
+                subtitle: version == null ? null : Text('chess[dot]stock $version'),
                 onTap: () => launchUrl(
                   // The code of this very version, as the GPL asks: each release has a tag.
                   Uri.parse(version == null ? _kSourceUrl : '$_kSourceUrl/tree/v$version'),
@@ -155,7 +155,7 @@ class const AppSettingsScreen({super.key}) extends ConsumerWidget {
                 title: Text(context.l10n.appLicenses),
                 onTap: () => showLicensePage(
                   context: context,
-                  applicationName: 'ChessDotStock',
+                  applicationName: 'chess[dot]stock',
                   applicationVersion: version,
                 ),
               ),

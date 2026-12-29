@@ -305,7 +305,7 @@
   "appDeleteAnalyses": "Xóa các phân tích",
   "appDeleteAllAnalyses": "Xóa tất cả các phân tích",
   "appAnalyzedGames": "Số ván cờ đã phân tích: {param}",
-  "appAboutInfo": "ChessDotStock là phần mềm tự do (GPL-3.0), được làm từ mã nguồn của Lichess Mobile và dùng Stockfish. Ứng dụng không liên kết với Lichess hay Chess.com.",
+  "appAboutInfo": "chess[dot]stock là phần mềm tự do (GPL-3.0), được làm từ mã nguồn của Lichess Mobile và dùng Stockfish. Ứng dụng không liên kết với Lichess hay Chess.com.",
   "appOriginalCode": "Mã nguồn gốc của Lichess Mobile",
   "appLicenses": "Giấy phép",
   "appMovingPieces": "Di chuyển quân cờ",

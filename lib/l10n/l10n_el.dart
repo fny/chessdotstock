@@ -1090,7 +1090,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'Το ChessDotStock είναι ελεύθερο λογισμικό (GPL-3.0), φτιαγμένο από τον κώδικα του Lichess Mobile και με το Stockfish. Δεν συνδέεται με το Lichess ή το Chess.com.';
+  String get appAboutInfo => 'Το chess[dot]stock είναι ελεύθερο λογισμικό (GPL-3.0), φτιαγμένο από τον κώδικα του Lichess Mobile και με το Stockfish. Δεν συνδέεται με το Lichess ή το Chess.com.';
 
   @override
   String get appOriginalCode => 'Αρχικός κώδικας του Lichess Mobile';

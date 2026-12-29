@@ -306,7 +306,7 @@
   "appDeleteAnalyses": "Eliminar los análisis",
   "appDeleteAllAnalyses": "Eliminar todos los análisis",
   "appAnalyzedGames": "Partidas analizadas: {param}",
-  "appAboutInfo": "ChessDotStock es software libre (GPL-3.0), hecho a partir del código de Lichess Mobile y con Stockfish. No está afiliado a Lichess ni a Chess.com.",
+  "appAboutInfo": "chess[dot]stock es software libre (GPL-3.0), hecho a partir del código de Lichess Mobile y con Stockfish. No está afiliado a Lichess ni a Chess.com.",
   "appOriginalCode": "Código original de Lichess Mobile",
   "appLicenses": "Licencias",
   "appMovingPieces": "Mover las piezas",

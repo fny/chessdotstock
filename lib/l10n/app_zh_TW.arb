@@ -297,7 +297,7 @@
   "appDeleteAnalyses": "刪除分析",
   "appDeleteAllAnalyses": "刪除所有分析",
   "appAnalyzedGames": "已分析的棋局：{param}",
-  "appAboutInfo": "ChessDotStock 是自由軟體（GPL-3.0），以 Lichess Mobile 的程式碼為基礎並使用 Stockfish 製作。它與 Lichess 或 Chess.com 沒有關聯。",
+  "appAboutInfo": "chess[dot]stock 是自由軟體（GPL-3.0），以 Lichess Mobile 的程式碼為基礎並使用 Stockfish 製作。它與 Lichess 或 Chess.com 沒有關聯。",
   "appOriginalCode": "Lichess Mobile 原始程式碼",
   "appLicenses": "授權條款",
   "appMovingPieces": "移動棋子",

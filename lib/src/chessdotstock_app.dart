@@ -41,7 +41,7 @@ Future<void> initializeEnginePreferences() => LichessBinding.instance.sharedPref
   ),
 );
 
-/// The entry point of ChessDotStock: loads what the app needs, then shows it.
+/// The entry point of chess[dot]stock: loads what the app needs, then shows it.
 class const ChessdotstockInitializationScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -96,7 +96,7 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       locale: locale,
-      title: 'ChessDotStock',
+      title: 'chess[dot]stock',
       debugShowCheckedModeBanner: false,
       theme: makeAppTheme(
         context,

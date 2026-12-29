@@ -303,7 +303,7 @@
   "appDeleteAnalyses": "Διαγραφή των αναλύσεων",
   "appDeleteAllAnalyses": "Διαγραφή όλων των αναλύσεων",
   "appAnalyzedGames": "Παρτίδες που αναλύθηκαν: {param}",
-  "appAboutInfo": "Το ChessDotStock είναι ελεύθερο λογισμικό (GPL-3.0), φτιαγμένο από τον κώδικα του Lichess Mobile και με το Stockfish. Δεν συνδέεται με το Lichess ή το Chess.com.",
+  "appAboutInfo": "Το chess[dot]stock είναι ελεύθερο λογισμικό (GPL-3.0), φτιαγμένο από τον κώδικα του Lichess Mobile και με το Stockfish. Δεν συνδέεται με το Lichess ή το Chess.com.",
   "appOriginalCode": "Αρχικός κώδικας του Lichess Mobile",
   "appLicenses": "Άδειες χρήσης",
   "appMovingPieces": "Μετακίνηση κομματιών",

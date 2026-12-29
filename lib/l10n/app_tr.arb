@@ -306,7 +306,7 @@
   "appDeleteAnalyses": "Analizleri sil",
   "appDeleteAllAnalyses": "Tüm analizleri sil",
   "appAnalyzedGames": "Analiz edilen oyunlar: {param}",
-  "appAboutInfo": "ChessDotStock, Lichess Mobile kodundan ve Stockfish ile yapılmış özgür bir yazılımdır (GPL-3.0). Lichess veya Chess.com ile bağlantısı yoktur.",
+  "appAboutInfo": "chess[dot]stock, Lichess Mobile kodundan ve Stockfish ile yapılmış özgür bir yazılımdır (GPL-3.0). Lichess veya Chess.com ile bağlantısı yoktur.",
   "appOriginalCode": "Özgün Lichess Mobile kodu",
   "appLicenses": "Lisanslar",
   "appMovingPieces": "Taşları oynatma",

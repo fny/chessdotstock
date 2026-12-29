@@ -1090,7 +1090,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get appAboutInfo => 'ChessDotStock is vrije software (GPL-3.0), gemaakt met de code van Lichess Mobile en met Stockfish. Het is niet verbonden aan Lichess of Chess.com.';
+  String get appAboutInfo => 'chess[dot]stock is vrije software (GPL-3.0), gemaakt met de code van Lichess Mobile en met Stockfish. Het is niet verbonden aan Lichess of Chess.com.';
 
   @override
   String get appOriginalCode => 'Oorspronkelijke code van Lichess Mobile';

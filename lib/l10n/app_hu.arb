@@ -282,7 +282,7 @@
   "appDeleteAnalyses": "Elemzések törlése",
   "appDeleteAllAnalyses": "Minden elemzés törlése",
   "appAnalyzedGames": "Elemzett játszmák: {param}",
-  "appAboutInfo": "A ChessDotStock szabad szoftver (GPL-3.0), amely a Lichess Mobile kódjából és a Stockfish motorral készült. Nem áll kapcsolatban a Lichess vagy a Chess.com oldallal.",
+  "appAboutInfo": "A chess[dot]stock szabad szoftver (GPL-3.0), amely a Lichess Mobile kódjából és a Stockfish motorral készült. Nem áll kapcsolatban a Lichess vagy a Chess.com oldallal.",
   "appOriginalCode": "Az eredeti Lichess Mobile-kód",
   "appLicenses": "Licencek",
   "appMovingPieces": "Bábuk mozgatása",
