@@ -26,13 +26,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileChessEngine => 'Σκακιστική Μηχανή';
 
   @override
-  String get mobileChooseCustomBackground => 'Επιλέξτε ένα δικός σας φόντο';
-
-  @override
   String get mobileClearButton => 'Εκκαθάριση';
-
-  @override
-  String get mobileCustomizeButton => 'Προσαρμογή';
 
   @override
   String get mobileNextMistake => 'Επόμενο λάθος';
@@ -129,9 +123,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Η βάση των φινάλε δεν είναι διαθέσιμη εκτός σύνδεσης.';
-
-  @override
-  String get mobileTheme => 'Εμφάνιση';
 
   @override
   String get preferencesDisplay => 'Εμφάνιση';
@@ -256,16 +247,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get calculatingMoves => 'Υπολογισμός κινήσεων...';
 
   @override
-  String get cloudAnalysis => 'Ανάλυση σε νέφος';
-
-  @override
   String get goDeeper => 'Βαθύτερα';
 
   @override
   String get showThreat => 'Εμφάνιση απειλής';
-
-  @override
-  String get toggleLocalEvaluation => 'Εναλλαγή τοπικής αξιολόγησης';
 
   @override
   String get promoteVariation => 'Προώθηση βαριάντας';
@@ -341,6 +326,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get multipleLines => 'Πολλαπλές γραμμές';
+
+  @override
+  String get search => 'Αναζήτηση';
 
   @override
   String get searchTime => 'Χρόνος αναζήτησης';
@@ -844,13 +832,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get appTitle => 'Ανάλυση παρτίδων του Chess.com με το Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Εκτελείται στη συσκευή σας';
+  String get appNoLoginRequired => 'Δεν απαιτείται σύνδεση.';
 
   @override
-  String get appUsername => 'Όνομα χρήστη στο Chess.com';
+  String get appUsername => 'Οποιοδήποτε όνομα χρήστη στο Chess.com';
 
   @override
   String get appLoadGames => 'Φόρτωση παρτίδων';
+
+  @override
+  String get appExamples => 'Παραδείγματα';
 
   @override
   String get appUsernameRules => 'Ένα όνομα χρήστη έχει μόνο γράμματα, ψηφία, - και _.';
@@ -887,6 +878,12 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Οι νέες παρτίδες μπορεί να εμφανιστούν μετά από μία ώρα ή περισσότερο.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Το Chess.com δεν έχει δημοσιεύσει ακόμη τις πιο πρόσφατες παρτίδες.';
+
+  @override
   String get appAllGamesShown => 'Αυτές είναι όλες οι παρτίδες.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Ανάλυση αυτής της παρτίδας';
+
+  @override
+  String get appAnalyze => 'Ανάλυση';
 
   @override
   String get appCancelAnalysis => 'Ακύρωση της ανάλυσης';
@@ -941,18 +941,13 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Νέα ανάλυση: $param';
-  }
+  String get appReanalyze => 'Νέα ανάλυση';
 
   @override
   String get appChangeStrength => 'Αλλαγή ισχύος ανάλυσης';
 
   @override
-  String get appGetLichessAnalysis => 'Λήψη της ανάλυσης από το Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Ισχύς ανάλυσης';
+  String get appGameAnalysis => 'Ανάλυση παρτίδας';
 
   @override
   String get appLevelQuick => 'Γρήγορο';
@@ -1033,44 +1028,16 @@ class AppLocalizationsEl extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Παίρνει βαθιές αξιολογήσεις γνωστών ανοιγμάτων από το lichess.org αντί να τις υπολογίζει.';
 
   @override
-  String get appImportQuestion => 'Εισαγωγή αυτής της παρτίδας στο Lichess;';
-
-  @override
-  String get appImportInfo => 'Το Lichess μπορεί να αναλύσει την παρτίδα στους διακομιστές του, αλλά χρειάζεται ένα αντίγραφο. Όποιος έχει τη διεύθυνση του αντιγράφου θα μπορεί να το δει, και δεν μπορεί να διαγραφεί.';
-
-  @override
-  String get appImport => 'Εισαγωγή';
-
-  @override
-  String get appLichessAnalysisReceived => 'Αυτή είναι πλέον η ανάλυση από το Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Δεν έχει αναλυθεί ακόμα';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Ανοίξτε την παρτίδα στο Lichess, συνδεθείτε και πατήστε «$param». Όταν ολοκληρωθεί, επιστρέψτε και λάβετε ξανά την ανάλυση.';
-  }
-
-  @override
-  String get appOpenLichess => 'Άνοιγμα του Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Πάρα πολλά αιτήματα στο Lichess. Δοκιμάστε ξανά σε ένα λεπτό.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Το Lichess απέρριψε το αίτημα ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Δεν ήταν δυνατή η σύνδεση με το Lichess.';
-
-  @override
   String get appAnalysis => 'Ανάλυση';
 
   @override
-  String get appBoardEngine => 'Μηχανή της σκακιέρας ανάλυσης';
+  String get appLiveEngine => 'Ζωντανή μηχανή';
+
+  @override
+  String get appEngineLive => 'Ζωντανά';
+
+  @override
+  String get appEngineOffline => 'Ανενεργό';
 
   @override
   String get appAppearance => 'Προβολή';
@@ -1189,4 +1156,13 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get appTime => 'Χρόνος';
+
+  @override
+  String get appHomeScreen => 'Αρχική οθόνη';
+
+  @override
+  String get appClearAll => 'Διαγραφή όλων';
+
+  @override
+  String get appBoardTheme => 'Θέμα σκακιέρας';
 }

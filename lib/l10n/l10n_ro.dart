@@ -26,13 +26,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileChessEngine => 'Motor de șah';
 
   @override
-  String get mobileChooseCustomBackground => 'Alege un fundal personalizat';
-
-  @override
   String get mobileClearButton => 'Resetare';
-
-  @override
-  String get mobileCustomizeButton => 'Personalizează';
 
   @override
   String get mobileNextMistake => 'Următoarea greșeală';
@@ -129,9 +123,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Tablebase nu este disponibilă offline.';
-
-  @override
-  String get mobileTheme => 'Tema';
 
   @override
   String get preferencesDisplay => 'Afișare';
@@ -256,16 +247,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get calculatingMoves => 'Se calculează mutările...';
 
   @override
-  String get cloudAnalysis => 'Analiză cloud';
-
-  @override
   String get goDeeper => 'Mergi mai în profunzime';
 
   @override
   String get showThreat => 'Afișează amenințarea';
-
-  @override
-  String get toggleLocalEvaluation => 'Pornește/oprește evaluarea locală';
 
   @override
   String get promoteVariation => 'Promovează variația';
@@ -341,6 +326,9 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get multipleLines => 'Mutări multiple';
+
+  @override
+  String get search => 'Căutare';
 
   @override
   String get searchTime => 'Timp de căutare';
@@ -860,13 +848,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appTitle => 'Analizează partidele de pe Chess.com cu Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Rulează pe dispozitivul tău';
+  String get appNoLoginRequired => 'Nu este nevoie de autentificare.';
 
   @override
-  String get appUsername => 'Nume de utilizator Chess.com';
+  String get appUsername => 'Orice nume de utilizator Chess.com';
 
   @override
   String get appLoadGames => 'Încarcă partidele';
+
+  @override
+  String get appExamples => 'Exemple';
 
   @override
   String get appUsernameRules => 'Un nume de utilizator conține doar litere, cifre, - și _.';
@@ -903,6 +894,12 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Partidele noi pot apărea după o oră sau mai mult.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com nu a publicat încă cele mai noi partide.';
+
+  @override
   String get appAllGamesShown => 'Acestea sunt toate partidele.';
 
   @override
@@ -922,6 +919,9 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Analizează această partidă';
+
+  @override
+  String get appAnalyze => 'Analizează';
 
   @override
   String get appCancelAnalysis => 'Anulează analiza';
@@ -957,18 +957,13 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Analizează din nou: $param';
-  }
+  String get appReanalyze => 'Analizează din nou';
 
   @override
   String get appChangeStrength => 'Schimbă puterea analizei';
 
   @override
-  String get appGetLichessAnalysis => 'Obține analiza de la Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Puterea analizei';
+  String get appGameAnalysis => 'Analiza partidei';
 
   @override
   String get appLevelQuick => 'Rapid';
@@ -1049,44 +1044,16 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Preia de la lichess.org evaluări profunde ale deschiderilor cunoscute în loc să le calculeze.';
 
   @override
-  String get appImportQuestion => 'Imporți această partidă în Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess poate analiza partida pe serverele sale, dar are nevoie de o copie. Oricine are adresa copiei o va putea vedea și nu poate fi ștearsă.';
-
-  @override
-  String get appImport => 'Importă';
-
-  @override
-  String get appLichessAnalysisReceived => 'Aceasta este acum analiza de la Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Încă neanalizată';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Deschide partida pe Lichess, conectează-te și atinge „$param”. Când este gata, revino și obține din nou analiza.';
-  }
-
-  @override
-  String get appOpenLichess => 'Deschide Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Prea multe cereri către Lichess. Încearcă din nou peste un minut.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess a refuzat cererea ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess nu a putut fi accesat.';
-
-  @override
   String get appAnalysis => 'Analiză';
 
   @override
-  String get appBoardEngine => 'Motorul tablei de analiză';
+  String get appLiveEngine => 'Motor în timp real';
+
+  @override
+  String get appEngineLive => 'Live';
+
+  @override
+  String get appEngineOffline => 'Oprit';
 
   @override
   String get appAppearance => 'Aspect';
@@ -1205,4 +1172,13 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get appTime => 'Timp';
+
+  @override
+  String get appHomeScreen => 'Ecran de pornire';
+
+  @override
+  String get appClearAll => 'Șterge tot';
+
+  @override
+  String get appBoardTheme => 'Tema tablei';
 }

@@ -54,7 +54,7 @@ void main() {
       expect(Localizations.localeOf(context), locale);
       expect(find.text(localeName(locale)), findsOneWidget);
       expect(localeName(locale), isNot(locale.toString()));
-      expect(find.text(lookupAppLocalizations(locale).mobileTheme), findsOneWidget);
+      expect(find.text(lookupAppLocalizations(locale).appBoardTheme), findsOneWidget);
       expect(DateFormat.yMMMd().format(DateTime(2026, 12, 27)), isNotEmpty, reason: '$locale');
       expect(NumberFormat.compact().format(12345), isNotEmpty, reason: '$locale');
       expect(

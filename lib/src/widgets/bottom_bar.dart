@@ -378,6 +378,9 @@ class const BottomBarGlassButton({
   final VoidCallback? onLongPress,
   required final String semanticsLabel,
   required final Widget child,
+
+  /// The padding of the capsule around [child].
+  final EdgeInsetsGeometry padding = const EdgeInsets.symmetric(horizontal: 16.0),
   super.key,
 }) extends StatelessWidget {
   @override
@@ -391,7 +394,7 @@ class const BottomBarGlassButton({
       excludeSemantics: true,
       child: GestureDetector(
         onLongPress: onLongPress,
-        child: _GlassBottomBarCapsule(onTap: onTap, child: child),
+        child: _GlassBottomBarCapsule(onTap: onTap, padding: padding, child: child),
       ),
     );
   }

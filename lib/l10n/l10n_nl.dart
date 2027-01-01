@@ -26,13 +26,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileChessEngine => 'Schaakcomputer';
 
   @override
-  String get mobileChooseCustomBackground => 'Aangepaste achtergrond kiezen';
-
-  @override
   String get mobileClearButton => 'Wissen';
-
-  @override
-  String get mobileCustomizeButton => 'Aanpassen';
 
   @override
   String get mobileNextMistake => 'Volgende fout';
@@ -129,9 +123,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Tablebase is niet offline beschikbaar.';
-
-  @override
-  String get mobileTheme => 'Thema';
 
   @override
   String get preferencesDisplay => 'Weergave';
@@ -256,16 +247,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get calculatingMoves => 'Zetten berekenen...';
 
   @override
-  String get cloudAnalysis => 'Cloud-analyse';
-
-  @override
   String get goDeeper => 'Dieper gaan';
 
   @override
   String get showThreat => 'Toon dreiging';
-
-  @override
-  String get toggleLocalEvaluation => 'Lokale evaluatie aan-/uitzetten';
 
   @override
   String get promoteVariation => 'Promoveer variant';
@@ -341,6 +326,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get multipleLines => 'Meerdere varianten';
+
+  @override
+  String get search => 'Zoeken';
 
   @override
   String get searchTime => 'Zoektijd';
@@ -844,13 +832,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appTitle => 'Analyseer partijen van Chess.com met Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Werkt op je apparaat';
+  String get appNoLoginRequired => 'Inloggen is niet nodig.';
 
   @override
-  String get appUsername => 'Gebruikersnaam op Chess.com';
+  String get appUsername => 'Elke gebruikersnaam op Chess.com';
 
   @override
   String get appLoadGames => 'Partijen laden';
+
+  @override
+  String get appExamples => 'Voorbeelden';
 
   @override
   String get appUsernameRules => 'Een gebruikersnaam bevat alleen letters, cijfers, - en _.';
@@ -887,6 +878,12 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Het kan een uur of langer duren voordat nieuwe partijen verschijnen.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com heeft de nieuwste partijen nog niet gepubliceerd.';
+
+  @override
   String get appAllGamesShown => 'Dit zijn alle partijen.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Deze partij analyseren';
+
+  @override
+  String get appAnalyze => 'Analyseer';
 
   @override
   String get appCancelAnalysis => 'De analyse annuleren';
@@ -941,18 +941,13 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Opnieuw analyseren: $param';
-  }
+  String get appReanalyze => 'Opnieuw analyseren';
 
   @override
   String get appChangeStrength => 'De analysesterkte wijzigen';
 
   @override
-  String get appGetLichessAnalysis => 'De analyse van Lichess ophalen';
-
-  @override
-  String get appAnalysisStrength => 'Analysesterkte';
+  String get appGameAnalysis => 'Partijanalyse';
 
   @override
   String get appLevelQuick => 'Snel';
@@ -1033,44 +1028,16 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Haalt diepe evaluaties van bekende openingen op bij lichess.org in plaats van ze te berekenen.';
 
   @override
-  String get appImportQuestion => 'Deze partij importeren in Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess kan de partij op zijn servers analyseren, maar heeft er een kopie van nodig. Iedereen met het adres van de kopie kan die zien, en de kopie kan niet worden verwijderd.';
-
-  @override
-  String get appImport => 'Importeren';
-
-  @override
-  String get appLichessAnalysisReceived => 'Dit is nu de analyse van Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Nog niet geanalyseerd';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Open de partij op Lichess, log in en tik op ‘$param’. Kom terug als de analyse klaar is en haal haar opnieuw op.';
-  }
-
-  @override
-  String get appOpenLichess => 'Lichess openen';
-
-  @override
-  String get appLichessTooManyRequests => 'Te veel verzoeken aan Lichess. Probeer het over een minuut opnieuw.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess heeft het verzoek geweigerd ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess is niet bereikbaar.';
-
-  @override
   String get appAnalysis => 'Analyse';
 
   @override
-  String get appBoardEngine => 'Engine van het analysebord';
+  String get appLiveEngine => 'Live-engine';
+
+  @override
+  String get appEngineLive => 'Live';
+
+  @override
+  String get appEngineOffline => 'Uit';
 
   @override
   String get appAppearance => 'Weergave';
@@ -1189,4 +1156,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get appTime => 'Tijd';
+
+  @override
+  String get appHomeScreen => 'Startscherm';
+
+  @override
+  String get appClearAll => 'Alles wissen';
+
+  @override
+  String get appBoardTheme => 'Bordthema';
 }

@@ -316,17 +316,6 @@ class const ChessComStorage(final Database _db) {
 
   Future<void> deleteAllAnalyses() => _db.delete('analysis');
 
-  /// The id of the game on lichess.org, if it was imported there.
-  Future<GameId?> getLichessId(GameId id) async {
-    final rows = await _db.query('lichess_import', where: 'id = ?', whereArgs: [id.value]);
-    return rows.isEmpty ? null : GameId(rows.first['lichessId']! as String);
-  }
-
-  Future<void> saveLichessId(GameId id, GameId lichessId) => _db.insert('lichess_import', {
-    'id': id.value,
-    'lichessId': lichessId.value,
-  }, conflictAlgorithm: ConflictAlgorithm.replace);
-
   static String _key(String username) => username.trim().toLowerCase();
 
   static ChessComGame _gameFromRow(Map<String, dynamic> row) =>

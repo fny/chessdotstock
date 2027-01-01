@@ -66,16 +66,16 @@ enum ChessEnginePref() {
   /// Stockfish 19 with the small net embedded in the app, ready to evaluate right away.
   sfLight,
 
-  /// Stockfish 19 with the full net, which has to be downloaded first.
+  /// Stockfish 19 with the full net, which ships with the app.
   sfLatest;
 
   String get label => switch (this) {
-    ChessEnginePref.sfLight => 'Stockfish 19 ($lightNetSizeMB)',
-    ChessEnginePref.sfLatest => 'Stockfish 19 ($latestNetSizeMB)',
+    ChessEnginePref.sfLight => 'Stockfish 19 $lightEngineSuffix',
+    ChessEnginePref.sfLatest => 'Stockfish 19',
   };
 
   String get shortLabel => switch (this) {
-    ChessEnginePref.sfLight => 'SF 19 $lightNetSizeMB',
+    ChessEnginePref.sfLight => 'SF 19 $lightEngineSuffix',
     ChessEnginePref.sfLatest => 'SF 19',
   };
 
@@ -90,7 +90,7 @@ sealed class const EngineEvaluationPrefState._()
     with _$EngineEvaluationPrefState
     implements Serializable {
   const factory({
-    /// Whether the engine evaluation is enabled (acts both for local and cloud).
+    /// Whether the live engine evaluates the position on the board.
     required bool isEnabled,
     @Assert('numEvalLines >= 0 && numEvalLines <= 3') required int numEvalLines,
     @Assert('numEngineCores >= 1 && numEngineCores <= maxEngineCores') required int numEngineCores,

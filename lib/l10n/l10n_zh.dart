@@ -26,13 +26,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileChessEngine => '国际象棋引擎';
 
   @override
-  String get mobileChooseCustomBackground => '选择自定义背景';
-
-  @override
   String get mobileClearButton => '清空';
-
-  @override
-  String get mobileCustomizeButton => '自定义';
 
   @override
   String get mobileNextMistake => '下一个错着';
@@ -129,9 +123,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => '残局库在离线状态下不可用！';
-
-  @override
-  String get mobileTheme => '主题';
 
   @override
   String get preferencesDisplay => '界面设置';
@@ -256,16 +247,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get calculatingMoves => '正在计算着法...';
 
   @override
-  String get cloudAnalysis => '云分析';
-
-  @override
   String get goDeeper => '深度分析';
 
   @override
   String get showThreat => '显示威胁';
-
-  @override
-  String get toggleLocalEvaluation => '切换到本地分析';
 
   @override
   String get promoteVariation => '提升变着';
@@ -341,6 +326,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get multipleLines => '多线分析';
+
+  @override
+  String get search => '搜索';
 
   @override
   String get searchTime => '搜索时间';
@@ -828,13 +816,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => '用 Stockfish 分析 Chess.com 对局';
 
   @override
-  String get appRunsOnDevice => '在您的设备上运行';
+  String get appNoLoginRequired => '无需登录。';
 
   @override
-  String get appUsername => 'Chess.com 用户名';
+  String get appUsername => '任意 Chess.com 用户名';
 
   @override
   String get appLoadGames => '加载对局';
+
+  @override
+  String get appExamples => '示例';
 
   @override
   String get appUsernameRules => '用户名只能包含字母、数字、- 和 _。';
@@ -871,6 +862,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => '新对局可能需要一小时或更久才会显示。';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com 尚未发布最新的对局。';
+
+  @override
   String get appAllGamesShown => '以上是全部对局。';
 
   @override
@@ -890,6 +887,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => '分析此对局';
+
+  @override
+  String get appAnalyze => '分析';
 
   @override
   String get appCancelAnalysis => '取消分析';
@@ -925,18 +925,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return '重新分析：$param';
-  }
+  String get appReanalyze => '重新分析';
 
   @override
   String get appChangeStrength => '更改分析强度';
 
   @override
-  String get appGetLichessAnalysis => '获取 Lichess 的分析';
-
-  @override
-  String get appAnalysisStrength => '分析强度';
+  String get appGameAnalysis => '对局分析';
 
   @override
   String get appLevelQuick => '快速';
@@ -1017,44 +1012,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appUseLichessCloudInfo => '从 lichess.org 获取常见开局的深度评估，而不是自行计算。';
 
   @override
-  String get appImportQuestion => '将此对局导入 Lichess？';
-
-  @override
-  String get appImportInfo => 'Lichess 可以在其服务器上分析此对局，但需要一份副本。任何拥有副本地址的人都能看到它，而且无法删除。';
-
-  @override
-  String get appImport => '导入';
-
-  @override
-  String get appLichessAnalysisReceived => '现在显示的是 Lichess 的分析。';
-
-  @override
-  String get appNotAnalyzedYet => '尚未分析';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return '在 Lichess 上打开此对局，登录后点按“$param”。分析完成后，返回此处重新获取。';
-  }
-
-  @override
-  String get appOpenLichess => '打开 Lichess';
-
-  @override
-  String get appLichessTooManyRequests => '向 Lichess 发送的请求过多。请一分钟后重试。';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess 拒绝了请求（$param）。';
-  }
-
-  @override
-  String get appLichessUnreachable => '无法连接到 Lichess。';
-
-  @override
   String get appAnalysis => '分析';
 
   @override
-  String get appBoardEngine => '分析棋盘引擎';
+  String get appLiveEngine => '实时引擎';
+
+  @override
+  String get appEngineLive => '实时';
+
+  @override
+  String get appEngineOffline => '关闭';
 
   @override
   String get appAppearance => '外观';
@@ -1173,6 +1140,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get appTime => '时间';
+
+  @override
+  String get appHomeScreen => '主屏幕';
+
+  @override
+  String get appClearAll => '全部清除';
+
+  @override
+  String get appBoardTheme => '棋盘主题';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -1197,13 +1173,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileChessEngine => '象棋引擎';
 
   @override
-  String get mobileChooseCustomBackground => '選擇背景';
-
-  @override
   String get mobileClearButton => '清除';
-
-  @override
-  String get mobileCustomizeButton => '自訂';
 
   @override
   String get mobileNextMistake => '下一個錯著';
@@ -1300,9 +1270,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileTablebaseOffline => '殘局庫無法離線使用。';
-
-  @override
-  String get mobileTheme => '佈景主題';
 
   @override
   String get preferencesDisplay => '顯示';
@@ -1427,16 +1394,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get calculatingMoves => '計算著法中...';
 
   @override
-  String get cloudAnalysis => '雲端分析';
-
-  @override
   String get goDeeper => '深入分析';
 
   @override
   String get showThreat => '顯示敵方威脅';
-
-  @override
-  String get toggleLocalEvaluation => '使用您當地的伺服器分析';
 
   @override
   String get promoteVariation => '升級變化';
@@ -1512,6 +1473,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get multipleLines => '路線分析線';
+
+  @override
+  String get search => '搜索';
 
   @override
   String get searchTime => '搜尋時間';
@@ -1999,13 +1963,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get appTitle => '用 Stockfish 分析 Chess.com 棋局';
 
   @override
-  String get appRunsOnDevice => '在您的裝置上執行';
+  String get appNoLoginRequired => '無需登入。';
 
   @override
-  String get appUsername => 'Chess.com 使用者名稱';
+  String get appUsername => '任何 Chess.com 使用者名稱';
 
   @override
   String get appLoadGames => '載入棋局';
+
+  @override
+  String get appExamples => '範例';
 
   @override
   String get appUsernameRules => '使用者名稱只能包含字母、數字、- 和 _。';
@@ -2042,6 +2009,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String get appLastUpdateNotice => '新對局可能需要一小時或更久才會顯示。';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com 尚未發布最新的對局。';
+
+  @override
   String get appAllGamesShown => '以上是所有棋局。';
 
   @override
@@ -2061,6 +2034,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get appAnalyzeGame => '分析此棋局';
+
+  @override
+  String get appAnalyze => '分析';
 
   @override
   String get appCancelAnalysis => '取消分析';
@@ -2096,18 +2072,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return '重新分析：$param';
-  }
+  String get appReanalyze => '重新分析';
 
   @override
   String get appChangeStrength => '變更分析強度';
 
   @override
-  String get appGetLichessAnalysis => '取得 Lichess 的分析';
-
-  @override
-  String get appAnalysisStrength => '分析強度';
+  String get appGameAnalysis => '對局分析';
 
   @override
   String get appLevelQuick => '快速';
@@ -2188,44 +2159,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get appUseLichessCloudInfo => '從 lichess.org 取得常見開局的深度評估，而不是自行計算。';
 
   @override
-  String get appImportQuestion => '將此棋局匯入 Lichess？';
-
-  @override
-  String get appImportInfo => 'Lichess 可以在其伺服器上分析此棋局，但需要一份副本。任何擁有副本網址的人都能看到它，而且無法刪除。';
-
-  @override
-  String get appImport => '匯入';
-
-  @override
-  String get appLichessAnalysisReceived => '現在顯示的是 Lichess 的分析。';
-
-  @override
-  String get appNotAnalyzedYet => '尚未分析';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return '在 Lichess 上開啟此棋局，登入後點一下「$param」。分析完成後，返回此處重新取得。';
-  }
-
-  @override
-  String get appOpenLichess => '開啟 Lichess';
-
-  @override
-  String get appLichessTooManyRequests => '向 Lichess 傳送的要求過多。請一分鐘後再試。';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess 拒絕了要求（$param）。';
-  }
-
-  @override
-  String get appLichessUnreachable => '無法連上 Lichess。';
-
-  @override
   String get appAnalysis => '分析';
 
   @override
-  String get appBoardEngine => '分析棋盤引擎';
+  String get appLiveEngine => '即時引擎';
+
+  @override
+  String get appEngineLive => '即時';
+
+  @override
+  String get appEngineOffline => '關閉';
 
   @override
   String get appAppearance => '外觀';
@@ -2344,4 +2287,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get appTime => '時間';
+
+  @override
+  String get appHomeScreen => '主畫面';
+
+  @override
+  String get appClearAll => '全部清除';
+
+  @override
+  String get appBoardTheme => '棋盤主題';
 }

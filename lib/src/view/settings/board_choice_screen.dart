@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -13,9 +14,14 @@ class const BoardChoiceScreen({super.key}) extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.board)),
-      body: const _Body(),
+    return Theme(
+      data: NightShift.themeOf(context),
+      child: Builder(
+        builder: (context) => PlatformScaffold(
+          appBar: PlatformAppBar(title: Text(context.l10n.board)),
+          body: const _Body(),
+        ),
+      ),
     );
   }
 }

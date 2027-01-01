@@ -30,16 +30,12 @@ const nnueExpectedSize = 73087040;
 /// What the NNUE download costs, formatted as a human-readable string.
 const nnueDownloadSizeMB = '${nnueExpectedSize ~/ (1024 * 1024)}MB';
 
-/// The size of the net the latest Stockfish evaluates with, uncompressed.
+/// What names the Stockfish with the small net apart from the one with the full net.
 ///
 /// Both Stockfish flavors the app ships are version 19 and report the same `id name`; the net they
-/// evaluate with is the whole of the difference, so its size is what names them apart to the user.
-/// Uncompressed on both sides, so that the two are compared like with like — the file this one is
-/// read from is smaller on disk, which is what [nnueDownloadSizeMB] says.
-const latestNetSizeMB = '94MB';
-
-/// The size of the net built into the light Stockfish, uncompressed. See [latestNetSizeMB].
-const lightNetSizeMB = '1MB';
+/// evaluate with is the whole of the difference. The full net is the one the app uses unless the
+/// user chooses otherwise, so it has the plain name.
+const lightEngineSuffix = 'Light';
 
 final _sfVersionPattern = RegExp(r'Stockfish\s+(\d+)');
 
@@ -81,8 +77,8 @@ ClientEval? pickBestClientEval({
 
 /// Extracts a short label like "SF 19" from a UCI engine name like "Stockfish 19.1".
 ///
-/// Pass the [spec] the name came from to have the light Stockfish labelled by its net, which is
-/// all that tells it apart from the full-net engine of the same version.
+/// Pass the [spec] the name came from to have the light Stockfish labelled as such, which is all
+/// that tells it apart from the full-net engine of the same version.
 ///
 /// Returns null if the engine name is null or doesn't match the expected pattern.
 String? engineShortLabel(String? engineName, {EngineSpec? spec}) {
@@ -93,15 +89,15 @@ String? engineShortLabel(String? engineName, {EngineSpec? spec}) {
   final match = _sfVersionPattern.firstMatch(engineName);
   if (match == null) return null;
   final label = 'SF ${match.group(1)}';
-  return isLightStockfish(spec) ? '$label $lightNetSizeMB' : label;
+  return isLightStockfish(spec) ? '$label $lightEngineSuffix' : label;
 }
 
-/// The engine name to show the user, which says which net a light Stockfish runs.
+/// The engine name to show the user, which says when it is the light Stockfish.
 String engineDisplayName(String? engineName, {EngineSpec? spec}) {
   final name = engineName ?? 'Stockfish';
   // The Fairy-Stockfish version is not the app's to advertise.
   if (name.startsWith('Fairy-Stockfish')) return 'Fairy-Stockfish';
-  return isLightStockfish(spec) ? '$name ($lightNetSizeMB)' : name;
+  return isLightStockfish(spec) ? '$name $lightEngineSuffix' : name;
 }
 
 /// Whether [spec] is the Stockfish with the small net built in.

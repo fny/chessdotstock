@@ -18,7 +18,6 @@ import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
-import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
@@ -444,9 +443,6 @@ void main() {
             AnalysisPrefs.defaults
                 .copyWith(inlineNotation: displayMode == PgnTreeDisplayMode.inlineNotation)
                 .toJson(),
-          ),
-          PrefCategory.engineEvaluation.storageKey: jsonEncode(
-            EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
           ),
         },
         home: AnalysisScreen(
@@ -970,7 +966,7 @@ void main() {
         expect(stockfish.requestedPositions.length, 1);
 
         // should see depth 6
-        expect(find.widgetWithText(EngineButton, '6'), findsOne);
+        expect(engineDepth(tester), 6);
 
         // e4 should show +0.2 (ply 1 -> cp 20)
         expect(find.widgetWithText(InlineMove, '+0.2'), findsOne);
@@ -985,7 +981,7 @@ void main() {
         stockfish.emitDepthRange(toDepth: 10);
         await tester.pump(kEngineEvalEmissionThrottleDelay);
 
-        expect(find.widgetWithText(EngineButton, '10'), findsOne);
+        expect(engineDepth(tester), 10);
 
         // After e5, position has ply=2, so cp=30 which displays as +0.3
         expect(find.widgetWithText(InlineMove, '+0.2'), findsOne);
@@ -1037,7 +1033,7 @@ void main() {
         await tester.pump();
 
         // Eval should be displayed (depth 6) with arrow
-        expect(find.widgetWithText(EngineButton, '$kMinEngineDepth'), findsOne);
+        expect(engineDepth(tester), kMinEngineDepth);
         expect(find.widgetWithText(InlineMove, '+0.2'), findsOne);
         expect(find.byType(BoardShapeWidget), findsOne);
       });
@@ -1059,27 +1055,6 @@ void main() {
         expect(find.byType(Engineline), findsNothing);
       });
 
-      testWidgets('are not displayed if computer analysis is not enabled (on an analysed game)', (
-        tester,
-      ) async {
-        await makeEngineTestApp(
-          tester,
-          gameId: const GameId('xze7RH66'),
-          isServerAnalysisEnabled: false,
-          isEngineEnabled: false,
-        );
-        // ensure that the eval is displayed and pending eval throttle time is over
-        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
-        expect(find.byType(Engineline), findsNothing);
-      });
-
-      testWidgets('are not displayed if engine is disabled by user preferences', (tester) async {
-        await makeEngineTestApp(tester, isEngineEnabled: false);
-        // ensure that the eval is displayed and pending eval throttle time is over
-        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
-        expect(find.byType(Engineline), findsNothing);
-      });
-
       testWidgets('are not displayed if they are disabled by user preferences', (tester) async {
         await makeEngineTestApp(tester, numEvalLines: 0);
         // ensure that the eval is displayed and pending eval throttle time is over
@@ -1096,9 +1071,7 @@ void main() {
           tester,
           defaultPreferences: {
             PrefCategory.engineEvaluation.storageKey: jsonEncode(
-              EngineEvaluationPrefState.defaults
-                  .copyWith(numEvalLines: 1, isEnabled: true)
-                  .toJson(),
+              EngineEvaluationPrefState.defaults.copyWith(numEvalLines: 1).toJson(),
             ),
             PrefCategory.analysis.storageKey: jsonEncode(
               AnalysisPrefs.defaults.copyWith(showEngineLines: true).toJson(),
@@ -1150,27 +1123,6 @@ void main() {
         expect(find.byType(EngineGauge), findsNothing);
       });
 
-      testWidgets('is not displayed if computer analysis is not enabled (on an analysed game)', (
-        tester,
-      ) async {
-        await makeEngineTestApp(
-          tester,
-          isServerAnalysisEnabled: false,
-          isEngineEnabled: false,
-          gameId: const GameId('xze7RH66'),
-        );
-        // ensure that the eval is displayed and pending eval throttle time is over
-        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
-        expect(find.byType(EngineGauge), findsNothing);
-      });
-
-      testWidgets('is not displayed if engine is disabled by user preferences', (tester) async {
-        await makeEngineTestApp(tester, isEngineEnabled: false);
-        // ensure that the eval is displayed and pending eval throttle time is over
-        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
-        expect(find.byType(EngineGauge), findsNothing);
-      });
-
       testWidgets('is displayed if engine is available', (tester) async {
         await makeEngineTestApp(tester);
         // ensure that the eval is displayed and pending eval throttle time is over
@@ -1179,10 +1131,8 @@ void main() {
         expect(find.widgetWithText(EngineGauge, '+0.2'), findsOne);
       });
 
-      testWidgets('is displayed on an analysed game, even if engine eval is disabled', (
-        tester,
-      ) async {
-        await makeEngineTestApp(tester, isEngineEnabled: false, gameId: const GameId('xze7RH66'));
+      testWidgets('is displayed on an analysed game', (tester) async {
+        await makeEngineTestApp(tester, gameId: const GameId('xze7RH66'));
 
         expect(find.byType(CircularProgressIndicator), findsOne);
         // wait for the game to be loaded
@@ -1203,13 +1153,6 @@ void main() {
 
       testWidgets('is not displayed if computer analysis is not allowed', (tester) async {
         await makeEngineTestApp(tester, isComputerAnalysisAllowed: false);
-        // ensure that the eval is displayed and pending eval throttle time is over
-        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
-        expect(find.byType(BoardShapeWidget), findsNothing);
-      });
-
-      testWidgets('is not displayed if engine is disabled by user preferences', (tester) async {
-        await makeEngineTestApp(tester, isEngineEnabled: false);
         // ensure that the eval is displayed and pending eval throttle time is over
         await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
         expect(find.byType(BoardShapeWidget), findsNothing);

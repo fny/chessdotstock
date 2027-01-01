@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/rendering.dart' show OverflowBoxFit;
@@ -9,7 +10,6 @@ import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
 import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
-import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/explorer/explorer_view.dart';
@@ -27,7 +27,7 @@ class const OpeningNameHeader({required final Opening opening, super.key}) exten
     final color = ColorScheme.of(context).onSurface;
     return Container(
       padding: kExplorerTableRowPadding,
-      decoration: BoxDecoration(color: ColorScheme.of(context).surfaceDim),
+      decoration: BoxDecoration(color: explorerHeaderColor(context)),
       child: Row(
         children: [
           Expanded(
@@ -39,7 +39,7 @@ class const OpeningNameHeader({required final Opening opening, super.key}) exten
               child: Row(
                 children: [
                   if (!isStartPosition) ...[
-                    Icon(Icons.open_in_browser_outlined, color: color),
+                    Icon(CupertinoIcons.arrow_up_right_square, color: color),
                     const SizedBox(width: 6.0),
                   ],
                   Expanded(
@@ -66,7 +66,7 @@ class const OpeningNameHeader({required final Opening opening, super.key}) exten
                 showDragHandle: true,
                 builder: (_) => const OpeningExplorerSettings(),
               ),
-              child: Icon(Icons.settings, color: color),
+              child: Icon(CupertinoIcons.gear_alt, color: color),
             ),
           ),
         ],
@@ -195,7 +195,7 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
       columnWidths: columnWidths,
       children: [
         TableRow(
-          decoration: BoxDecoration(color: ColorScheme.of(context).surfaceDim),
+          decoration: BoxDecoration(color: explorerHeaderColor(context)),
           children: [
             Padding(
               padding: _cellPadding,
@@ -251,9 +251,7 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
           final move = moves.get(index);
           void onTap() => onMoveSelected?.call(Move.parse(move.uci)!);
           return TableRow(
-            decoration: BoxDecoration(
-              color: index.isEven ? context.lichessTheme.rowEven : context.lichessTheme.rowOdd,
-            ),
+            decoration: BoxDecoration(color: explorerRowColor(context, index)),
             children: [
               TableRowInkWell(
                 onTap: onTap,
@@ -273,16 +271,12 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
         }),
         if (moves.isNotEmpty)
           TableRow(
-            decoration: BoxDecoration(
-              color: moves.length.isEven
-                  ? context.lichessTheme.rowEven
-                  : context.lichessTheme.rowOdd,
-            ),
+            decoration: BoxDecoration(color: explorerRowColor(context, moves.length)),
             children: [
               Container(
                 padding: _cellPadding,
                 alignment: Alignment.centerLeft,
-                child: const Icon(Icons.functions, size: 20),
+                child: const Icon(CupertinoIcons.sum, size: 20),
               ),
               ...statsCells(moveGames: games, white: whiteWins, draws: draws, black: blackWins),
             ],
@@ -291,13 +285,7 @@ class OpeningExplorerMoveTable extends ConsumerWidget {
           TableRow(
             decoration: BoxDecoration(color: ColorScheme.of(context).surfaceContainerLow),
             children: [
-              Padding(
-                padding: _cellPadding,
-                child: Text(
-                  String.fromCharCode(Icons.not_interested_outlined.codePoint),
-                  style: TextStyle(fontFamily: Icons.not_interested_outlined.fontFamily),
-                ),
-              ),
+              const Padding(padding: _cellPadding, child: Icon(CupertinoIcons.nosign, size: 20)),
               const SizedBox.shrink(),
               const SizedBox.shrink(),
               Padding(padding: _barPadding, child: Text(context.l10n.noGameFound)),
@@ -369,7 +357,7 @@ class const OpeningExplorerHeaderTile({required final Widget child, super.key})
     return Container(
       width: double.infinity,
       padding: kExplorerTableRowPadding,
-      decoration: BoxDecoration(color: ColorScheme.of(context).surfaceDim),
+      decoration: BoxDecoration(color: explorerHeaderColor(context)),
       child: child,
     );
   }
@@ -466,13 +454,13 @@ class _OpeningExplorerGameTileState() extends ConsumerState<OpeningExplorerGameT
                     width: widthResultBox,
                     padding: paddingResultBox,
                     decoration: BoxDecoration(
-                      color: Colors.grey,
+                      color: drawBoxColor(context),
                       borderRadius: BorderRadius.circular(5),
                     ),
                     child: const Text(
                       '½-½',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: Colors.black),
                     ),
                   ),
                 if (widget.game.month != null) ...[
@@ -534,12 +522,12 @@ class const _WinPercentageChart({
           Expanded(
             flex: percentDraws,
             child: ColoredBox(
-              color: Colors.grey,
+              color: drawBoxColor(context),
               child: Text(
                 label(percentDraws),
                 textAlign: TextAlign.center,
                 softWrap: false,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: Colors.black),
               ),
             ),
           ),

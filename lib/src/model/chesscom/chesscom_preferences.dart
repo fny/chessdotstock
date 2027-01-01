@@ -44,6 +44,9 @@ class ChessComPreferences() extends Notifier<ChessComPrefs> with PreferencesStor
       recentUsernames: state.recentUsernames.where((name) => name != username).toList(),
     ),
   );
+
+  /// Removes all the players that are remembered, except the one whose games are shown.
+  Future<void> forgetOthers() => save(state.copyWith(recentUsernames: [?state.player]));
 }
 
 @Freezed(fromJson: true, toJson: true)

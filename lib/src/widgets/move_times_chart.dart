@@ -5,7 +5,7 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 // painting labels.
 import 'package:intl/intl.dart' show Intl, NumberFormat;
 import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/styles/lichess_colors.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/utils/duration.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,11 +65,6 @@ class const MoveTimesChart({required final MoveTimesChartParams params, super.ke
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
     final labelStyle = Theme.of(context).textTheme.labelMedium;
-    // The same colors as the eval chart: the lighter of the two greys stands for white in either
-    // theme.
-    final surface = colorScheme.surfaceContainerHighest;
-    final outline = colorScheme.outline;
-    final isLight = Theme.of(context).brightness == .light;
     final currentIndex = _currentIndex;
     final total = params.moveTimes.fold(Duration.zero, (sum, time) => sum + time);
     // The labels sit on top of the chart, so they are faded enough for the bars and lines to stay
@@ -104,17 +99,13 @@ class const MoveTimesChart({required final MoveTimesChartParams params, super.ke
                         painter: _MoveTimesPainter(
                           params: params,
                           currentIndex: currentIndex,
-                          whiteColor: isLight ? surface : outline,
-                          blackColor: isLight ? outline : surface,
+                          // The same colors as the eval chart: those of the two players, and
+                          // the green of the app for the lines.
+                          whiteColor: NightShift.whiteSide,
+                          blackColor: NightShift.blackSide,
                           axisColor: colorScheme.outlineVariant,
-                          lineColor: colorScheme.secondary,
-                          // The web client draws the remaining clocks in blue; the app's own
-                          // blue keeps that reading while still belonging here, one shade either
-                          // side of it so the line stays legible over the grey bars in both
-                          // themes.
-                          clockColor: isLight
-                              ? LichessColors.primary.shade600
-                              : LichessColors.primary.shade300,
+                          lineColor: colorScheme.primary,
+                          clockColor: colorScheme.primary,
                           divisionColor: const Color(0xFF707070),
                           divisionLabelColor:
                               labelStyle?.color?.withValues(alpha: 0.3) ?? colorScheme.outline,
@@ -225,9 +216,8 @@ class _MoveTimesPainter({
 
     // Remaining clock, one line per color, mirrored the same way as the bars.
     if (maxClock > Duration.zero) {
-      // The same weight and alpha as the eval chart's line.
       final linePaint = Paint()
-        ..color = clockColor.withValues(alpha: 0.7)
+        ..color = clockColor
         ..strokeWidth = 1.0
         ..style = PaintingStyle.stroke;
       for (final isWhite in const [true, false]) {

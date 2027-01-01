@@ -43,10 +43,21 @@ class ChessComGamesController(final String username) extends AsyncNotifier<Chess
       isOffline = true;
     }
 
-    return await _loadMonths(
+    final loaded = await _loadMonths(
       ChessComGamesState(remainingMonths: IList(months), isOffline: isOffline),
       (games) => games.length >= _kMinFirstPage,
     );
+    return isOffline ? loaded : loaded.copyWith(lastGameAt: await _tryGetLastGameTime());
+  }
+
+  /// The date of the last game only tells whether the lists are late: they are shown without it.
+  Future<DateTime?> _tryGetLastGameTime() async {
+    try {
+      return await ref.read(chessComRepositoryProvider).getLastGameTime(username);
+    } on Exception catch (e) {
+      _logger.warning('Could not get the date of the last game: $e');
+      return null;
+    }
   }
 
   /// Loads older games, until some of them match [filter].
@@ -69,6 +80,7 @@ class ChessComGamesController(final String username) extends AsyncNotifier<Chess
           games: _merge(next.games, latest.games),
           updatedAt: latest.updatedAt,
           isOffline: latest.isOffline,
+          lastGameAt: latest.lastGameAt,
         ),
       );
     } on Exception catch (e, st) {
@@ -97,6 +109,7 @@ class ChessComGamesController(final String username) extends AsyncNotifier<Chess
         found = found.addAll(list.games);
         if (index == 0) updatedAt = list.updatedAt;
       }
+      final lastGameAt = await _tryGetLastGameTime();
       if (!ref.mounted) return;
       final latest = state.value ?? current;
       state = AsyncData(
@@ -104,6 +117,7 @@ class ChessComGamesController(final String username) extends AsyncNotifier<Chess
           games: _merge(latest.games, found),
           updatedAt: updatedAt ?? latest.updatedAt,
           isOffline: false,
+          lastGameAt: lastGameAt ?? latest.lastGameAt,
         ),
       );
     } on Exception catch (e) {
@@ -205,7 +219,20 @@ sealed class const ChessComGamesState._() with _$ChessComGamesState {
 
     /// When chess.com made the list of the last games, which may miss the ones played since then.
     DateTime? updatedAt,
+
+    /// When the player finished their last game, by their statistics, which chess.com updates
+    /// right away.
+    DateTime? lastGameAt,
   }) = _ChessComGamesState;
 
   bool get hasMore => remainingMonths.isNotEmpty;
+
+  /// Whether the player finished a game that the lists of chess.com do not have yet.
+  bool get missesLastGames {
+    final lastGameAt = this.lastGameAt;
+    if (lastGameAt == null || isOffline) return false;
+    // The two dates of a game can be some seconds apart.
+    final limit = lastGameAt.subtract(const Duration(minutes: 2));
+    return games.every((game) => game.endTime.isBefore(limit));
+  }
 }

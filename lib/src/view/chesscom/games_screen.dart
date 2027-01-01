@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_games_controller.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_repository.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/chesscom/app_settings_screen.dart';
@@ -66,102 +67,110 @@ class _GamesScreenState() extends ConsumerState<GamesScreen> {
     final asyncState = ref.watch(chessComGamesControllerProvider(widget.username));
     final games = _filtered(asyncState.value);
 
-    return PlatformScaffold(
-      plainList: true,
-      appBar: PlatformAppBar(
-        title: Semantics(
-          button: true,
-          hint: context.l10n.appSwitchPlayer,
-          child: GestureDetector(
-            behavior: .opaque,
-            onTap: () => showSwitchPlayerSheet(context, ref),
-            child: Padding(
-              // Leaves the height of the picture in the 44 points of the bar.
-              padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-              child: Row(
-                mainAxisSize: .min,
-                spacing: 8.0,
-                children: [
-                  PlayerAvatar(username: widget.username, size: 28.0),
-                  Flexible(child: Text(widget.username, overflow: .ellipsis)),
-                  const Icon(Icons.expand_more, size: 20.0),
-                ],
+    return Theme(
+      data: NightShift.themeOf(context),
+      // For what this screen opens (sheets, menus) to have the same theme.
+      child: Builder(
+        builder: (context) => PlatformScaffold(
+          plainList: true,
+          appBar: PlatformAppBar(
+            title: Semantics(
+              button: true,
+              hint: context.l10n.appSwitchPlayer,
+              child: GestureDetector(
+                behavior: .opaque,
+                onTap: () => showSwitchPlayerSheet(context, ref),
+                child: Padding(
+                  // Leaves the height of the picture in the 44 points of the bar.
+                  padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+                  child: Row(
+                    mainAxisSize: .min,
+                    spacing: 8.0,
+                    children: [
+                      PlayerAvatar(username: widget.username, size: 28.0),
+                      Flexible(child: Text(widget.username, overflow: .ellipsis)),
+                      const Icon(Icons.expand_more, size: 20.0),
+                    ],
+                  ),
+                ),
               ),
             ),
+            actions: [
+              SemanticIconButton(
+                icon: const Icon(Icons.settings_outlined),
+                semanticsLabel: context.l10n.settingsSettings,
+                onPressed: () => Navigator.of(context).push(AppSettingsScreen.buildRoute()),
+              ),
+            ],
           ),
-        ),
-        actions: [
-          SemanticIconButton(
-            icon: const Icon(Icons.settings_outlined),
-            semanticsLabel: context.l10n.settingsSettings,
-            onPressed: () => Navigator.of(context).push(AppSettingsScreen.buildRoute()),
-          ),
-        ],
-      ),
-      bottomNavigationBar: const LocalAnalysisQueueBar(),
-      body: switch (asyncState) {
-        AsyncValue(:final value?) => RefreshIndicator.adaptive(
-          edgeOffset: MediaQuery.paddingOf(context).top + kToolbarHeight,
-          onRefresh: _refresh,
-          child: ListView.builder(
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: games.length + 2,
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return _Filters(
-                  isOffline: value.isOffline,
-                  updatedAt: value.updatedAt,
-                  selected: _filter,
-                  onSelected: (filter) => setState(() {
-                    _filter = filter;
-                    _countAtLastLoad = null;
-                  }),
-                );
-              }
-              if (index <= games.length) {
-                final game = games[index - 1];
-                return ChessComGameTile(
-                  game: game,
-                  username: widget.username,
-                  key: ValueKey(game.id),
-                );
-              }
-              return _Footer(
-                state: value,
-                isEmpty: games.isEmpty,
-                loadsByItself: _countAtLastLoad == null || games.length > _countAtLastLoad!,
-                onLoadMore: () => _loadMore(games.length),
-              );
-            },
-          ),
-        ),
-        AsyncError(:final error) => Center(
-          child: Padding(
-            padding: Styles.bodyPadding,
-            child: Column(
-              mainAxisSize: .min,
-              spacing: 16.0,
-              children: [
-                Text(
-                  error is ChessComPlayerNotFound
-                      ? context.l10n.appPlayerNotFound(error.username)
-                      : context.l10n.appGamesNotLoaded,
-                  textAlign: .center,
-                ),
-                FilledButton.tonal(
-                  onPressed: () => ref.invalidate(chessComGamesControllerProvider(widget.username)),
-                  child: Text(context.l10n.retry),
-                ),
-                TextButton(
-                  onPressed: () => showSwitchPlayerSheet(context, ref),
-                  child: Text(context.l10n.appSwitchPlayer),
-                ),
-              ],
+          bottomNavigationBar: const LocalAnalysisQueueBar(),
+          body: switch (asyncState) {
+            AsyncValue(:final value?) => RefreshIndicator.adaptive(
+              edgeOffset: MediaQuery.paddingOf(context).top + kToolbarHeight,
+              onRefresh: _refresh,
+              child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                itemCount: games.length + 2,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return _Filters(
+                      isOffline: value.isOffline,
+                      updatedAt: value.updatedAt,
+                      missesLastGames: value.missesLastGames,
+                      selected: _filter,
+                      onSelected: (filter) => setState(() {
+                        _filter = filter;
+                        _countAtLastLoad = null;
+                      }),
+                    );
+                  }
+                  if (index <= games.length) {
+                    final game = games[index - 1];
+                    return ChessComGameTile(
+                      game: game,
+                      username: widget.username,
+                      key: ValueKey(game.id),
+                    );
+                  }
+                  return _Footer(
+                    state: value,
+                    isEmpty: games.isEmpty,
+                    loadsByItself: _countAtLastLoad == null || games.length > _countAtLastLoad!,
+                    onLoadMore: () => _loadMore(games.length),
+                  );
+                },
+              ),
             ),
-          ),
+            AsyncError(:final error) => Center(
+              child: Padding(
+                padding: Styles.bodyPadding,
+                child: Column(
+                  mainAxisSize: .min,
+                  spacing: 16.0,
+                  children: [
+                    Text(
+                      error is ChessComPlayerNotFound
+                          ? context.l10n.appPlayerNotFound(error.username)
+                          : context.l10n.appGamesNotLoaded,
+                      textAlign: .center,
+                    ),
+                    FilledButton.tonal(
+                      onPressed: () =>
+                          ref.invalidate(chessComGamesControllerProvider(widget.username)),
+                      child: Text(context.l10n.retry),
+                    ),
+                    TextButton(
+                      onPressed: () => showSwitchPlayerSheet(context, ref),
+                      child: Text(context.l10n.appSwitchPlayer),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            _ => const Center(child: CircularProgressIndicator.adaptive()),
+          },
         ),
-        _ => const Center(child: CircularProgressIndicator.adaptive()),
-      },
+      ),
     );
   }
 }
@@ -169,6 +178,9 @@ class _GamesScreenState() extends ConsumerState<GamesScreen> {
 class const _Filters({
   required final bool isOffline,
   required final DateTime? updatedAt,
+
+  /// Whether the player finished a game that chess.com does not list yet.
+  required final bool missesLastGames,
   required final ChessComTimeClass? selected,
   required final void Function(ChessComTimeClass? timeClass) onSelected,
 }) extends StatelessWidget {
@@ -198,8 +210,16 @@ class const _Filters({
         else if (updatedAt case final updatedAt?)
           Padding(
             padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 4.0),
+            // Chess.com makes the list of the games of a player again from time to time, not when a
+            // game ends: the notice says why the last games can be missing, or that they are.
             child: Text(
-              context.l10n.appLastUpdate(_updateLabel(updatedAt)),
+              [
+                context.l10n.appLastUpdate(_updateLabel(updatedAt)),
+                if (missesLastGames)
+                  context.l10n.appNewerGamesNotPublished
+                else
+                  context.l10n.appLastUpdateNotice,
+              ].join('\n'),
               style: TextStyle(fontSize: 13.0, color: textShade(context, Styles.subtitleOpacity)),
             ),
           ),

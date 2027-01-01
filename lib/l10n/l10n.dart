@@ -222,23 +222,11 @@ abstract class AppLocalizations {
   /// **'Chess Engine'**
   String get mobileChessEngine;
 
-  /// No description provided for @mobileChooseCustomBackground.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a Custom Background'**
-  String get mobileChooseCustomBackground;
-
   /// No description provided for @mobileClearButton.
   ///
   /// In en, this message translates to:
   /// **'Clear'**
   String get mobileClearButton;
-
-  /// No description provided for @mobileCustomizeButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Customize'**
-  String get mobileCustomizeButton;
 
   /// No description provided for @mobileNextMistake.
   ///
@@ -431,12 +419,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tablebase is not available offline.'**
   String get mobileTablebaseOffline;
-
-  /// No description provided for @mobileTheme.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get mobileTheme;
 
   /// No description provided for @preferencesDisplay.
   ///
@@ -678,12 +660,6 @@ abstract class AppLocalizations {
   /// **'Calculating moves...'**
   String get calculatingMoves;
 
-  /// No description provided for @cloudAnalysis.
-  ///
-  /// In en, this message translates to:
-  /// **'Cloud Analysis'**
-  String get cloudAnalysis;
-
   /// No description provided for @goDeeper.
   ///
   /// In en, this message translates to:
@@ -695,12 +671,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show Threat'**
   String get showThreat;
-
-  /// No description provided for @toggleLocalEvaluation.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle Local Evaluation'**
-  String get toggleLocalEvaluation;
 
   /// No description provided for @promoteVariation.
   ///
@@ -851,6 +821,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Multiple Lines'**
   String get multipleLines;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
 
   /// No description provided for @searchTime.
   ///
@@ -1590,16 +1566,16 @@ abstract class AppLocalizations {
   /// **'Analyze Chess.com Games with Stockfish'**
   String get appTitle;
 
-  /// No description provided for @appRunsOnDevice.
+  /// No description provided for @appNoLoginRequired.
   ///
   /// In en, this message translates to:
-  /// **'Runs on your device'**
-  String get appRunsOnDevice;
+  /// **'No login required.'**
+  String get appNoLoginRequired;
 
   /// No description provided for @appUsername.
   ///
   /// In en, this message translates to:
-  /// **'Chess.com username'**
+  /// **'Any Chess.com username'**
   String get appUsername;
 
   /// No description provided for @appLoadGames.
@@ -1607,6 +1583,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Load Games'**
   String get appLoadGames;
+
+  /// No description provided for @appExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples'**
+  String get appExamples;
 
   /// No description provided for @appUsernameRules.
   ///
@@ -1668,6 +1650,18 @@ abstract class AppLocalizations {
   /// **'Last updated by Chess.com: {param}'**
   String appLastUpdate(String param);
 
+  /// No description provided for @appLastUpdateNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'New games can take an hour or more to appear.'**
+  String get appLastUpdateNotice;
+
+  /// No description provided for @appNewerGamesNotPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Chess.com has not published the newest games yet.'**
+  String get appNewerGamesNotPublished;
+
   /// No description provided for @appAllGamesShown.
   ///
   /// In en, this message translates to:
@@ -1709,6 +1703,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Analyze This Game'**
   String get appAnalyzeGame;
+
+  /// No description provided for @appAnalyze.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze'**
+  String get appAnalyze;
 
   /// No description provided for @appCancelAnalysis.
   ///
@@ -1764,11 +1764,11 @@ abstract class AppLocalizations {
   /// **'Analysis by {param}'**
   String appAnalysisBy(String param);
 
-  /// No description provided for @appAnalyzeAgain.
+  /// No description provided for @appReanalyze.
   ///
   /// In en, this message translates to:
-  /// **'Analyze Again: {param}'**
-  String appAnalyzeAgain(String param);
+  /// **'Reanalyze'**
+  String get appReanalyze;
 
   /// No description provided for @appChangeStrength.
   ///
@@ -1776,17 +1776,11 @@ abstract class AppLocalizations {
   /// **'Change Analysis Strength'**
   String get appChangeStrength;
 
-  /// No description provided for @appGetLichessAnalysis.
+  /// No description provided for @appGameAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Get the Analysis from Lichess'**
-  String get appGetLichessAnalysis;
-
-  /// No description provided for @appAnalysisStrength.
-  ///
-  /// In en, this message translates to:
-  /// **'Analysis Strength'**
-  String get appAnalysisStrength;
+  /// **'Game Analysis'**
+  String get appGameAnalysis;
 
   /// No description provided for @appLevelQuick.
   ///
@@ -1932,77 +1926,29 @@ abstract class AppLocalizations {
   /// **'Fetches deep evaluations of known openings from lichess.org instead of computing them.'**
   String get appUseLichessCloudInfo;
 
-  /// No description provided for @appImportQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Import this game to Lichess?'**
-  String get appImportQuestion;
-
-  /// No description provided for @appImportInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Lichess can analyze the game on its servers, but it needs a copy of it. Anyone with the address of the copy will be able to see it, and it cannot be deleted.'**
-  String get appImportInfo;
-
-  /// No description provided for @appImport.
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get appImport;
-
-  /// No description provided for @appLichessAnalysisReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'This is now the analysis from Lichess.'**
-  String get appLichessAnalysisReceived;
-
-  /// No description provided for @appNotAnalyzedYet.
-  ///
-  /// In en, this message translates to:
-  /// **'Not Analyzed Yet'**
-  String get appNotAnalyzedYet;
-
-  /// No description provided for @appNotAnalyzedYetInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the game on Lichess, sign in, and tap “{param}”. Once it is done, come back and get the analysis again.'**
-  String appNotAnalyzedYetInfo(String param);
-
-  /// No description provided for @appOpenLichess.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Lichess'**
-  String get appOpenLichess;
-
-  /// No description provided for @appLichessTooManyRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'Too many requests to Lichess. Try again in a minute.'**
-  String get appLichessTooManyRequests;
-
-  /// No description provided for @appLichessRefused.
-  ///
-  /// In en, this message translates to:
-  /// **'Lichess refused the request ({param}).'**
-  String appLichessRefused(String param);
-
-  /// No description provided for @appLichessUnreachable.
-  ///
-  /// In en, this message translates to:
-  /// **'Lichess could not be reached.'**
-  String get appLichessUnreachable;
-
   /// No description provided for @appAnalysis.
   ///
   /// In en, this message translates to:
   /// **'Analysis'**
   String get appAnalysis;
 
-  /// No description provided for @appBoardEngine.
+  /// No description provided for @appLiveEngine.
   ///
   /// In en, this message translates to:
-  /// **'Analysis Board Engine'**
-  String get appBoardEngine;
+  /// **'Live Engine'**
+  String get appLiveEngine;
+
+  /// No description provided for @appEngineLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get appEngineLive;
+
+  /// No description provided for @appEngineOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get appEngineOffline;
 
   /// No description provided for @appAppearance.
   ///
@@ -2231,6 +2177,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time'**
   String get appTime;
+
+  /// No description provided for @appHomeScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Screen'**
+  String get appHomeScreen;
+
+  /// No description provided for @appClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All'**
+  String get appClearAll;
+
+  /// No description provided for @appBoardTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Board Theme'**
+  String get appBoardTheme;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

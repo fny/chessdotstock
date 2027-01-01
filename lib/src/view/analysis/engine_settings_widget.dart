@@ -7,7 +7,6 @@ import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const EngineSettingsWidget({
-  final VoidCallback? onToggleLocalEvaluation,
   required final void Function(Duration) onSetEngineSearchTime,
   final void Function(int)? onSetNumEvalLines,
   required final void Function(int) onSetEngineCores,
@@ -20,18 +19,6 @@ class const EngineSettingsWidget({
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (onToggleLocalEvaluation != null)
-          ListSection(
-            children: [
-              SwitchSettingTile(
-                title: Text(context.l10n.toggleLocalEvaluation),
-                value: prefs.isEnabled,
-                onChanged: (_) {
-                  onToggleLocalEvaluation!.call();
-                },
-              ),
-            ],
-          ),
         ListSection(
           header: SettingsSectionTitle(context.l10n.engineSettings),
           children: [

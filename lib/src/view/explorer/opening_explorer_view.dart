@@ -5,9 +5,9 @@ import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.dart';
 import 'package:lichess_mobile/src/model/explorer/opening_explorer_repository.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
-import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/explorer/explorer_request_throttle.dart';
+import 'package:lichess_mobile/src/view/explorer/explorer_view.dart';
 import 'package:lichess_mobile/src/view/explorer/opening_explorer_widgets.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
 import 'package:material_ui/material_ui.dart';
@@ -115,7 +115,7 @@ class _OpeningExplorerState()
                 pov: widget.pov,
                 key: Key('top-game-${topGames.get(index).id}'),
                 game: topGames.get(index),
-                color: index.isEven ? context.lichessTheme.rowEven : context.lichessTheme.rowOdd,
+                color: explorerRowColor(context, index),
                 ply: ply,
               );
             }, growable: false),
@@ -130,7 +130,7 @@ class _OpeningExplorerState()
                 pov: widget.pov,
                 key: Key('recent-game-${recentGames.get(index).id}'),
                 game: recentGames.get(index),
-                color: index.isEven ? context.lichessTheme.rowEven : context.lichessTheme.rowOdd,
+                color: explorerRowColor(context, index),
                 ply: ply,
               );
             }, growable: false),

@@ -26,13 +26,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mobileChessEngine => 'Skakmotor';
 
   @override
-  String get mobileChooseCustomBackground => 'Vælg en brugerdefineret baggrund';
-
-  @override
   String get mobileClearButton => 'Ryd';
-
-  @override
-  String get mobileCustomizeButton => 'Tilpas';
 
   @override
   String get mobileNextMistake => 'Næste fejl';
@@ -129,9 +123,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Tablebase er ikke tilgængelig offline.';
-
-  @override
-  String get mobileTheme => 'Tema';
 
   @override
   String get preferencesDisplay => 'Udseende';
@@ -256,16 +247,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get calculatingMoves => 'Beregner træk...';
 
   @override
-  String get cloudAnalysis => 'Cloud-analyse';
-
-  @override
   String get goDeeper => 'Analysér dybere';
 
   @override
   String get showThreat => 'Vis trussel';
-
-  @override
-  String get toggleLocalEvaluation => 'Skift til lokal evaluering';
 
   @override
   String get promoteVariation => 'Forfrem variant';
@@ -341,6 +326,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get multipleLines => 'Flere linjer';
+
+  @override
+  String get search => 'Søg';
 
   @override
   String get searchTime => 'Søgetid';
@@ -844,13 +832,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get appTitle => 'Analysér Chess.com-partier med Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Kører på din enhed';
+  String get appNoLoginRequired => 'Login er ikke nødvendigt.';
 
   @override
-  String get appUsername => 'Brugernavn på Chess.com';
+  String get appUsername => 'Et hvilket som helst brugernavn på Chess.com';
 
   @override
   String get appLoadGames => 'Indlæs partier';
+
+  @override
+  String get appExamples => 'Eksempler';
 
   @override
   String get appUsernameRules => 'Et brugernavn har kun bogstaver, cifre, - og _.';
@@ -887,6 +878,12 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Nye partier kan være en time eller mere om at blive vist.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com har endnu ikke offentliggjort de nyeste partier.';
+
+  @override
   String get appAllGamesShown => 'Det er alle partierne.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Analysér dette parti';
+
+  @override
+  String get appAnalyze => 'Analysér';
 
   @override
   String get appCancelAnalysis => 'Annullér analysen';
@@ -941,18 +941,13 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Analysér igen: $param';
-  }
+  String get appReanalyze => 'Analysér igen';
 
   @override
   String get appChangeStrength => 'Skift analysestyrke';
 
   @override
-  String get appGetLichessAnalysis => 'Hent analysen fra Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Analysestyrke';
+  String get appGameAnalysis => 'Partianalyse';
 
   @override
   String get appLevelQuick => 'Hurtig';
@@ -1033,44 +1028,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Henter dybe vurderinger af kendte åbninger fra lichess.org i stedet for at beregne dem.';
 
   @override
-  String get appImportQuestion => 'Importér dette parti til Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess kan analysere partiet på sine servere, men har brug for en kopi af det. Alle med kopiens adresse kan se den, og den kan ikke slettes.';
-
-  @override
-  String get appImport => 'Importér';
-
-  @override
-  String get appLichessAnalysisReceived => 'Dette er nu analysen fra Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Endnu ikke analyseret';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Åbn partiet på Lichess, log ind, og tryk på “$param”. Når analysen er færdig, så kom tilbage og hent den igen.';
-  }
-
-  @override
-  String get appOpenLichess => 'Åbn Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'For mange forespørgsler til Lichess. Prøv igen om et minut.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess afviste forespørgslen ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess kunne ikke nås.';
-
-  @override
   String get appAnalysis => 'Analyse';
 
   @override
-  String get appBoardEngine => 'Analysebrættets skakmotor';
+  String get appLiveEngine => 'Live-skakmotor';
+
+  @override
+  String get appEngineLive => 'Live';
+
+  @override
+  String get appEngineOffline => 'Slukket';
 
   @override
   String get appAppearance => 'Udseende';
@@ -1189,4 +1156,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get appTime => 'Tid';
+
+  @override
+  String get appHomeScreen => 'Startskærm';
+
+  @override
+  String get appClearAll => 'Ryd alle';
+
+  @override
+  String get appBoardTheme => 'Brættema';
 }

@@ -26,13 +26,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileChessEngine => 'Shakkitietokone';
 
   @override
-  String get mobileChooseCustomBackground => 'Valitse oma taustakuva';
-
-  @override
   String get mobileClearButton => 'Tyhjennä';
-
-  @override
-  String get mobileCustomizeButton => 'Mukauta';
 
   @override
   String get mobileNextMistake => 'Seuraava virhe';
@@ -129,9 +123,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Tietokantaa ei voi käyttää offline-tilassa.';
-
-  @override
-  String get mobileTheme => 'Teema';
 
   @override
   String get preferencesDisplay => 'Näyttöasetukset';
@@ -256,16 +247,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get calculatingMoves => 'Lasketaan siirtoja...';
 
   @override
-  String get cloudAnalysis => 'Pilvianalyysi';
-
-  @override
   String get goDeeper => 'Syvennä analyysiä';
 
   @override
   String get showThreat => 'Näytä uhka';
-
-  @override
-  String get toggleLocalEvaluation => 'Paikallinen analyysi päälle/pois';
 
   @override
   String get promoteVariation => 'Nosta muunnelmaa';
@@ -341,6 +326,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get multipleLines => 'Muunnelmien määrä';
+
+  @override
+  String get search => 'Hae';
 
   @override
   String get searchTime => 'Hakuaika';
@@ -844,13 +832,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appTitle => 'Analysoi Chess.com-pelejä Stockfishilla';
 
   @override
-  String get appRunsOnDevice => 'Toimii laitteellasi';
+  String get appNoLoginRequired => 'Kirjautumista ei tarvita.';
 
   @override
-  String get appUsername => 'Chess.com-käyttäjänimi';
+  String get appUsername => 'Mikä tahansa Chess.com-käyttäjänimi';
 
   @override
   String get appLoadGames => 'Lataa pelit';
+
+  @override
+  String get appExamples => 'Esimerkkejä';
 
   @override
   String get appUsernameRules => 'Käyttäjänimessä on vain kirjaimia, numeroita, - ja _.';
@@ -887,6 +878,12 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Uusien pelien näkyminen voi kestää tunnin tai kauemmin.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com ei ole vielä julkaissut uusimpia pelejä.';
+
+  @override
   String get appAllGamesShown => 'Tässä ovat kaikki pelit.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Analysoi tämä peli';
+
+  @override
+  String get appAnalyze => 'Analysoi';
 
   @override
   String get appCancelAnalysis => 'Peruuta analyysi';
@@ -941,18 +941,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Analysoi uudelleen: $param';
-  }
+  String get appReanalyze => 'Analysoi uudelleen';
 
   @override
   String get appChangeStrength => 'Vaihda analyysin vahvuutta';
 
   @override
-  String get appGetLichessAnalysis => 'Hae analyysi Lichess-palvelusta';
-
-  @override
-  String get appAnalysisStrength => 'Analyysin vahvuus';
+  String get appGameAnalysis => 'Pelin analyysi';
 
   @override
   String get appLevelQuick => 'Nopea';
@@ -1033,44 +1028,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Hakee tunnettujen avausten syvät arviot lichess.org-sivustolta laskemisen sijaan.';
 
   @override
-  String get appImportQuestion => 'Tuodaanko tämä peli Lichess-palveluun?';
-
-  @override
-  String get appImportInfo => 'Lichess voi analysoida pelin palvelimillaan, mutta se tarvitsee pelistä kopion. Kaikki, joilla on kopion osoite, voivat nähdä sen, eikä sitä voi poistaa.';
-
-  @override
-  String get appImport => 'Tuo';
-
-  @override
-  String get appLichessAnalysisReceived => 'Tämä on nyt Lichess-palvelun analyysi.';
-
-  @override
-  String get appNotAnalyzedYet => 'Ei vielä analysoitu';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Avaa peli Lichess-palvelussa, kirjaudu sisään ja napauta ”$param”. Kun analyysi on valmis, palaa tänne ja hae se uudelleen.';
-  }
-
-  @override
-  String get appOpenLichess => 'Avaa Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Liikaa pyyntöjä Lichess-palveluun. Yritä uudelleen minuutin kuluttua.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess hylkäsi pyynnön ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess ei ole tavoitettavissa.';
-
-  @override
   String get appAnalysis => 'Analyysi';
 
   @override
-  String get appBoardEngine => 'Analyysilaudan moottori';
+  String get appLiveEngine => 'Reaaliaikainen moottori';
+
+  @override
+  String get appEngineLive => 'Live';
+
+  @override
+  String get appEngineOffline => 'Pois';
 
   @override
   String get appAppearance => 'Ulkoasu';
@@ -1189,4 +1156,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get appTime => 'Aika';
+
+  @override
+  String get appHomeScreen => 'Aloitusnäyttö';
+
+  @override
+  String get appClearAll => 'Tyhjennä kaikki';
+
+  @override
+  String get appBoardTheme => 'Laudan teema';
 }

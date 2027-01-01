@@ -26,13 +26,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileChessEngine => '체스 엔진';
 
   @override
-  String get mobileChooseCustomBackground => '사용자 지정 배경 고르기';
-
-  @override
   String get mobileClearButton => '지우기';
-
-  @override
-  String get mobileCustomizeButton => '맞춤설정';
 
   @override
   String get mobileNextMistake => '다음 실수';
@@ -129,9 +123,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => '테이블베이스는 오프라인에서 사용할 수 없습니다.';
-
-  @override
-  String get mobileTheme => '테마';
 
   @override
   String get preferencesDisplay => '화면';
@@ -256,16 +247,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get calculatingMoves => '수 계산 중...';
 
   @override
-  String get cloudAnalysis => '클라우드 분석';
-
-  @override
   String get goDeeper => '더 깊게 분석하기';
 
   @override
   String get showThreat => '위험요소 표시';
-
-  @override
-  String get toggleLocalEvaluation => '로컬 분석 전환';
 
   @override
   String get promoteVariation => '라인 승격하기';
@@ -341,6 +326,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get multipleLines => '다중 라인 수';
+
+  @override
+  String get search => '검색';
 
   @override
   String get searchTime => '검색 시간';
@@ -828,13 +816,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTitle => 'Stockfish로 Chess.com 대국 분석';
 
   @override
-  String get appRunsOnDevice => '내 기기에서 실행됩니다';
+  String get appNoLoginRequired => '로그인이 필요 없습니다.';
 
   @override
-  String get appUsername => 'Chess.com 사용자 이름';
+  String get appUsername => '아무 Chess.com 사용자 이름';
 
   @override
   String get appLoadGames => '대국 불러오기';
+
+  @override
+  String get appExamples => '예시';
 
   @override
   String get appUsernameRules => '사용자 이름에는 문자, 숫자, -, _만 사용할 수 있습니다.';
@@ -871,6 +862,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => '새 대국이 표시되기까지 한 시간 이상 걸릴 수 있습니다.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com이 아직 최신 대국을 공개하지 않았습니다.';
+
+  @override
   String get appAllGamesShown => '모든 대국을 표시했습니다.';
 
   @override
@@ -890,6 +887,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => '이 대국 분석';
+
+  @override
+  String get appAnalyze => '분석';
 
   @override
   String get appCancelAnalysis => '분석 취소';
@@ -925,18 +925,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return '다시 분석: $param';
-  }
+  String get appReanalyze => '다시 분석';
 
   @override
   String get appChangeStrength => '분석 강도 변경';
 
   @override
-  String get appGetLichessAnalysis => 'Lichess에서 분석 가져오기';
-
-  @override
-  String get appAnalysisStrength => '분석 강도';
+  String get appGameAnalysis => '대국 분석';
 
   @override
   String get appLevelQuick => '빠름';
@@ -1017,44 +1012,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appUseLichessCloudInfo => '잘 알려진 오프닝의 깊은 평가를 직접 계산하지 않고 lichess.org에서 가져옵니다.';
 
   @override
-  String get appImportQuestion => '이 대국을 Lichess로 가져올까요?';
-
-  @override
-  String get appImportInfo => 'Lichess는 자체 서버에서 대국을 분석할 수 있지만 대국의 사본이 필요합니다. 사본의 주소를 아는 사람은 누구나 볼 수 있으며, 사본은 삭제할 수 없습니다.';
-
-  @override
-  String get appImport => '가져오기';
-
-  @override
-  String get appLichessAnalysisReceived => '이제 Lichess의 분석이 표시됩니다.';
-
-  @override
-  String get appNotAnalyzedYet => '아직 분석되지 않음';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Lichess에서 대국을 열고 로그인한 다음 “$param”을(를) 누르세요. 완료되면 돌아와서 분석을 다시 가져오세요.';
-  }
-
-  @override
-  String get appOpenLichess => 'Lichess 열기';
-
-  @override
-  String get appLichessTooManyRequests => 'Lichess에 요청을 너무 많이 보냈습니다. 1분 후에 다시 시도하세요.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess가 요청을 거부했습니다($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess에 연결하지 못했습니다.';
-
-  @override
   String get appAnalysis => '분석';
 
   @override
-  String get appBoardEngine => '분석 보드 엔진';
+  String get appLiveEngine => '실시간 엔진';
+
+  @override
+  String get appEngineLive => '실시간';
+
+  @override
+  String get appEngineOffline => '꺼짐';
 
   @override
   String get appAppearance => '화면 표시';
@@ -1173,4 +1140,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get appTime => '시간';
+
+  @override
+  String get appHomeScreen => '홈 화면';
+
+  @override
+  String get appClearAll => '모두 지우기';
+
+  @override
+  String get appBoardTheme => '보드 테마';
 }

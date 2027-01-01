@@ -26,13 +26,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileChessEngine => 'शतरंज इंजन';
 
   @override
-  String get mobileChooseCustomBackground => 'अपनी पसंद की पृष्ठभूमि चुनें';
-
-  @override
   String get mobileClearButton => 'सब हटाएं';
-
-  @override
-  String get mobileCustomizeButton => 'अनुकूलित करें';
 
   @override
   String get mobileNextMistake => 'अगली गलती';
@@ -129,9 +123,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'टेबलबेस ऑफ़लाइन उपलब्ध नहीं है।';
-
-  @override
-  String get mobileTheme => 'थीम';
 
   @override
   String get preferencesDisplay => 'डिस्प्ले';
@@ -256,16 +247,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get calculatingMoves => 'चालों की गणना की जा रही है...';
 
   @override
-  String get cloudAnalysis => 'क्लाउड विश्लेषण';
-
-  @override
   String get goDeeper => 'गहराई में जाओ';
 
   @override
   String get showThreat => 'खतरे को दिखाएं';
-
-  @override
-  String get toggleLocalEvaluation => 'स्थानीय मूल्यांकन को टॉगल करें';
 
   @override
   String get promoteVariation => 'वैकल्पिक चालक्रम का स्तर बढ़ाएँ';
@@ -341,6 +326,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get multipleLines => 'एकाधिक पंक्तियाँ';
+
+  @override
+  String get search => 'खोजें';
 
   @override
   String get searchTime => 'खोज का समय';
@@ -844,13 +832,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appTitle => 'Chess.com की बाज़ियों का Stockfish से विश्लेषण करें';
 
   @override
-  String get appRunsOnDevice => 'आपके डिवाइस पर चलता है';
+  String get appNoLoginRequired => 'लॉगिन की ज़रूरत नहीं।';
 
   @override
-  String get appUsername => 'Chess.com का यूज़रनेम';
+  String get appUsername => 'कोई भी Chess.com यूज़रनेम';
 
   @override
   String get appLoadGames => 'बाज़ियाँ लोड करें';
+
+  @override
+  String get appExamples => 'उदाहरण';
 
   @override
   String get appUsernameRules => 'यूज़रनेम में केवल अक्षर, अंक, - और _ होते हैं।';
@@ -887,6 +878,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'नए गेम दिखने में एक घंटा या उससे ज़्यादा लग सकता है।';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com ने अभी तक सबसे नए गेम प्रकाशित नहीं किए हैं।';
+
+  @override
   String get appAllGamesShown => 'ये सभी बाज़ियाँ हैं।';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'इस बाज़ी का विश्लेषण करें';
+
+  @override
+  String get appAnalyze => 'विश्लेषण';
 
   @override
   String get appCancelAnalysis => 'विश्लेषण रद्द करें';
@@ -941,18 +941,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'फिर से विश्लेषण करें: $param';
-  }
+  String get appReanalyze => 'फिर से विश्लेषण करें';
 
   @override
   String get appChangeStrength => 'विश्लेषण की ताक़त बदलें';
 
   @override
-  String get appGetLichessAnalysis => 'Lichess से विश्लेषण पाएँ';
-
-  @override
-  String get appAnalysisStrength => 'विश्लेषण की ताक़त';
+  String get appGameAnalysis => 'बाज़ी का विश्लेषण';
 
   @override
   String get appLevelQuick => 'तेज़';
@@ -1033,44 +1028,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appUseLichessCloudInfo => 'जाने-माने ओपनिंग के गहरे मूल्यांकन खुद गणना करने के बजाय lichess.org से लेता है।';
 
   @override
-  String get appImportQuestion => 'यह बाज़ी Lichess में इंपोर्ट करें?';
-
-  @override
-  String get appImportInfo => 'Lichess अपने सर्वर पर बाज़ी का विश्लेषण कर सकता है, लेकिन उसे इसकी एक कॉपी चाहिए। जिसके पास कॉपी का पता होगा वह उसे देख सकेगा, और उसे हटाया नहीं जा सकता।';
-
-  @override
-  String get appImport => 'इंपोर्ट करें';
-
-  @override
-  String get appLichessAnalysisReceived => 'अब यह Lichess का विश्लेषण है।';
-
-  @override
-  String get appNotAnalyzedYet => 'अभी विश्लेषण नहीं हुआ';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Lichess पर बाज़ी खोलें, साइन इन करें और “$param” पर टैप करें। पूरा होने पर वापस आएँ और विश्लेषण फिर से लें।';
-  }
-
-  @override
-  String get appOpenLichess => 'Lichess खोलें';
-
-  @override
-  String get appLichessTooManyRequests => 'Lichess को बहुत ज़्यादा अनुरोध भेजे गए। एक मिनट बाद फिर कोशिश करें।';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess ने अनुरोध अस्वीकार कर दिया ($param)।';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess तक पहुँचा नहीं जा सका।';
-
-  @override
   String get appAnalysis => 'विश्लेषण';
 
   @override
-  String get appBoardEngine => 'विश्लेषण बिसात का इंजन';
+  String get appLiveEngine => 'लाइव इंजन';
+
+  @override
+  String get appEngineLive => 'लाइव';
+
+  @override
+  String get appEngineOffline => 'बंद';
 
   @override
   String get appAppearance => 'दिखावट';
@@ -1189,4 +1156,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get appTime => 'समय';
+
+  @override
+  String get appHomeScreen => 'होम स्क्रीन';
+
+  @override
+  String get appClearAll => 'सभी हटाएँ';
+
+  @override
+  String get appBoardTheme => 'बोर्ड थीम';
 }

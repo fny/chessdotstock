@@ -100,6 +100,26 @@ class ChessComRepository(final Client _client) {
     );
   });
 
+  /// When [username] finished their last rated game of standard chess, or null if they have none.
+  ///
+  /// Chess.com updates the statistics of a player right after a game, and the lists of their games
+  /// only from time to time: a date that is after the last game of the lists tells that they miss
+  /// games.
+  Future<DateTime?> getLastGameTime(String username) => _enqueue(
+    () => _client.readJson(
+      Uri.https(_kHost, '/pub/player/${_encode(username)}/stats'),
+      mapper: (json) {
+        final dates = [
+          for (final key in const ['chess_daily', 'chess_rapid', 'chess_blitz', 'chess_bullet'])
+            if (json[key] case {'last': {'date': final int seconds}}) seconds,
+        ]..sort();
+        return dates.isEmpty
+            ? null
+            : DateTime.fromMillisecondsSinceEpoch(dates.last * 1000, isUtc: true).toLocal();
+      },
+    ),
+  );
+
   /// Reads the dates of chess.com: `Sunday, 27-Dec-2026 03:09:41 GMT+0000`.
   @visibleForTesting
   static DateTime? parseLastModified(String? header) {

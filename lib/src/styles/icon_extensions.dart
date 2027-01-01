@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
@@ -25,10 +26,10 @@ extension PerfIcon on Perf {
   IconData get icon => switch (this) {
     .ultraBullet => LichessIcons.ultrabullet,
     .bullet => LichessIcons.bullet,
-    .blitz => LichessIcons.blitz,
-    .rapid => LichessIcons.rapid,
+    .blitz => CupertinoIcons.bolt_fill,
+    .rapid => CupertinoIcons.stopwatch_fill,
     .classical => LichessIcons.classical,
-    .correspondence => LichessIcons.correspondence,
+    .correspondence => CupertinoIcons.sun_max_fill,
     .fromPosition => LichessIcons.feather,
     .chess960 => LichessIcons.die_six,
     .antichess => LichessIcons.antichess,
@@ -46,9 +47,9 @@ extension SpeedIcon on Speed {
   IconData get icon => switch (this) {
     .ultraBullet => LichessIcons.ultrabullet,
     .bullet => LichessIcons.bullet,
-    .blitz => LichessIcons.blitz,
-    .rapid => LichessIcons.rapid,
+    .blitz => CupertinoIcons.bolt_fill,
+    .rapid => CupertinoIcons.stopwatch_fill,
     .classical => LichessIcons.classical,
-    .correspondence => LichessIcons.correspondence,
+    .correspondence => CupertinoIcons.sun_max_fill,
   };
 }

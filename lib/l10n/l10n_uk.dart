@@ -26,13 +26,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileChessEngine => 'Шаховий рушій';
 
   @override
-  String get mobileChooseCustomBackground => 'Вибрати власний фон або Вибрати власне тло';
-
-  @override
   String get mobileClearButton => 'Очистити';
-
-  @override
-  String get mobileCustomizeButton => 'Змінити';
 
   @override
   String get mobileNextMistake => 'Наступна помилка';
@@ -129,9 +123,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Ендшпільні таблиці недоступні офлайн.';
-
-  @override
-  String get mobileTheme => 'Тема';
 
   @override
   String get preferencesDisplay => 'Відображення';
@@ -256,16 +247,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get calculatingMoves => 'Розрахунок ходів...';
 
   @override
-  String get cloudAnalysis => 'Хмарний аналіз';
-
-  @override
   String get goDeeper => 'Ще глибше';
 
   @override
   String get showThreat => 'Показати загрозу';
-
-  @override
-  String get toggleLocalEvaluation => 'Включити локальний аналіз';
 
   @override
   String get promoteVariation => 'Підвищити пріоритет варіанта';
@@ -341,6 +326,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get multipleLines => 'Кількість стрілок';
+
+  @override
+  String get search => 'Пошук';
 
   @override
   String get searchTime => 'Час пошуку';
@@ -876,13 +864,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appTitle => 'Аналіз партій Chess.com зі Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Працює на вашому пристрої';
+  String get appNoLoginRequired => 'Вхід не потрібен.';
 
   @override
-  String get appUsername => 'Ім\'я користувача на Chess.com';
+  String get appUsername => 'Будь-яке ім\'я користувача на Chess.com';
 
   @override
   String get appLoadGames => 'Завантажити партії';
+
+  @override
+  String get appExamples => 'Приклади';
 
   @override
   String get appUsernameRules => 'Ім\'я користувача містить лише літери, цифри, - та _.';
@@ -919,6 +910,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Нові партії можуть з\'явитися за годину або пізніше.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com ще не опублікував найновіші партії.';
+
+  @override
   String get appAllGamesShown => 'Це всі партії.';
 
   @override
@@ -938,6 +935,9 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Аналізувати цю партію';
+
+  @override
+  String get appAnalyze => 'Аналіз';
 
   @override
   String get appCancelAnalysis => 'Скасувати аналіз';
@@ -973,18 +973,13 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Аналізувати знову: $param';
-  }
+  String get appReanalyze => 'Аналізувати знову';
 
   @override
   String get appChangeStrength => 'Змінити силу аналізу';
 
   @override
-  String get appGetLichessAnalysis => 'Отримати аналіз із Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Сила аналізу';
+  String get appGameAnalysis => 'Аналіз партії';
 
   @override
   String get appLevelQuick => 'Швидкий';
@@ -1065,44 +1060,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Бере глибокі оцінки відомих дебютів із lichess.org, а не обчислює їх.';
 
   @override
-  String get appImportQuestion => 'Імпортувати цю партію на Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess може проаналізувати партію на своїх серверах, але йому потрібна її копія. Її зможе побачити кожен, хто має адресу копії, і видалити її не можна.';
-
-  @override
-  String get appImport => 'Імпортувати';
-
-  @override
-  String get appLichessAnalysisReceived => 'Тепер це аналіз із Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Ще не проаналізовано';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Відкрийте партію на Lichess, увійдіть і натисніть «$param». Коли аналіз буде готовий, поверніться й отримайте його знову.';
-  }
-
-  @override
-  String get appOpenLichess => 'Відкрити Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Забагато запитів до Lichess. Спробуйте знову за хвилину.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess відхилив запит ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Не вдалося зв\'язатися з Lichess.';
-
-  @override
   String get appAnalysis => 'Аналіз';
 
   @override
-  String get appBoardEngine => 'Рушій дошки аналізу';
+  String get appLiveEngine => 'Рушій наживо';
+
+  @override
+  String get appEngineLive => 'Наживо';
+
+  @override
+  String get appEngineOffline => 'Вимкнено';
 
   @override
   String get appAppearance => 'Вигляд';
@@ -1221,4 +1188,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get appTime => 'Час';
+
+  @override
+  String get appHomeScreen => 'Початковий екран';
+
+  @override
+  String get appClearAll => 'Очистити все';
+
+  @override
+  String get appBoardTheme => 'Тема дошки';
 }

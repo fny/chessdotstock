@@ -13,6 +13,7 @@ class const SettingsListTile({
   required final Text settingsLabel,
   required final String settingsValue,
   required final void Function()? onTap,
+  final void Function()? onLongPress,
 
   /// The optional explanation of the settings.
   final String? explanation,
@@ -43,6 +44,7 @@ class const SettingsListTile({
             : null,
         enabled: enabled,
         onTap: onTap,
+        onLongPress: onLongPress,
         trailing:
             trailing ??
             ConstrainedBox(
@@ -110,6 +112,9 @@ class _SliderSettingsTileState() extends State<SliderSettingsTile> {
   @override
   Widget build(BuildContext context) {
     final slider = Slider.adaptive(
+      // The scaffold has a Cupertino theme of its own: the color of the theme of the screen is
+      // given by hand.
+      activeColor: Theme.of(context).cupertinoOverrideTheme?.primaryColor,
       value: _index.toDouble(),
       min: 0,
       max: widget.values.length.toDouble() - 1,

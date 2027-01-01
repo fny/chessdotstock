@@ -26,6 +26,9 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(chessComPreferencesProvider);
+    // By name, for a player to stay in the same place: the saved order is the order of use.
+    final usernames = [...prefs.recentUsernames]
+      ..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
     void select(String username) => Navigator.of(context).pop(username);
 
     return BottomSheetScrollableContainer(
@@ -38,7 +41,7 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
           style: const TextStyle(fontSize: 18, fontWeight: .bold),
         ),
         const SizedBox(height: 8.0),
-        for (final username in prefs.recentUsernames)
+        for (final username in usernames)
           if (username == prefs.player)
             ListTile(
               selected: true,
@@ -72,9 +75,16 @@ class const _SwitchPlayerSheet() extends ConsumerWidget {
                       ref.read(chessComPreferencesProvider.notifier).forget(username),
                 },
                 child: ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 20.0),
+                  contentPadding: const EdgeInsets.only(left: 20.0, right: 8.0),
                   leading: PlayerAvatar(username: username, size: 36.0),
                   title: Text(username, maxLines: 1, overflow: .ellipsis),
+                  trailing: IconButton(
+                    tooltip: context.l10n.studyRemove,
+                    icon: const Icon(Icons.close),
+                    color: ColorScheme.of(context).onSurfaceVariant,
+                    onPressed: () =>
+                        ref.read(chessComPreferencesProvider.notifier).forget(username),
+                  ),
                   onTap: () => select(username),
                 ),
               ),

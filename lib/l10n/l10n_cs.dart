@@ -26,13 +26,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileChessEngine => 'Šachový engine';
 
   @override
-  String get mobileChooseCustomBackground => 'Vybrat vlastní pozadí';
-
-  @override
   String get mobileClearButton => 'Vymazat';
-
-  @override
-  String get mobileCustomizeButton => 'Přizpůsobit';
 
   @override
   String get mobileNextMistake => 'Další chyba';
@@ -129,9 +123,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Databáze koncovek (tablebase) není dostupná offline.';
-
-  @override
-  String get mobileTheme => 'Téma';
 
   @override
   String get preferencesDisplay => 'Zobrazení';
@@ -256,16 +247,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get calculatingMoves => 'Výpočet tahů...';
 
   @override
-  String get cloudAnalysis => 'Cloudová analýza';
-
-  @override
   String get goDeeper => 'Hlouběji';
 
   @override
   String get showThreat => 'Zobrazit hrozbu';
-
-  @override
-  String get toggleLocalEvaluation => 'Lokální analýza';
 
   @override
   String get promoteVariation => 'Povýšit variantu';
@@ -341,6 +326,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get multipleLines => 'Počet variant';
+
+  @override
+  String get search => 'Hledat';
 
   @override
   String get searchTime => 'Čas hledání';
@@ -876,13 +864,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appTitle => 'Analyzujte partie z Chess.com se Stockfishem';
 
   @override
-  String get appRunsOnDevice => 'Běží ve vašem zařízení';
+  String get appNoLoginRequired => 'Bez přihlášení.';
 
   @override
-  String get appUsername => 'Uživatelské jméno na Chess.com';
+  String get appUsername => 'Libovolné uživatelské jméno na Chess.com';
 
   @override
   String get appLoadGames => 'Načíst partie';
+
+  @override
+  String get appExamples => 'Příklady';
 
   @override
   String get appUsernameRules => 'Uživatelské jméno obsahuje jen písmena, číslice, - a _.';
@@ -919,6 +910,12 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Nové partie se mohou objevit až za hodinu i déle.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com ještě nezveřejnil nejnovější partie.';
+
+  @override
   String get appAllGamesShown => 'To jsou všechny partie.';
 
   @override
@@ -938,6 +935,9 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Analyzovat tuto partii';
+
+  @override
+  String get appAnalyze => 'Analyzovat';
 
   @override
   String get appCancelAnalysis => 'Zrušit analýzu';
@@ -973,18 +973,13 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Analyzovat znovu: $param';
-  }
+  String get appReanalyze => 'Analyzovat znovu';
 
   @override
   String get appChangeStrength => 'Změnit sílu analýzy';
 
   @override
-  String get appGetLichessAnalysis => 'Získat analýzu z Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Síla analýzy';
+  String get appGameAnalysis => 'Analýza partie';
 
   @override
   String get appLevelQuick => 'Rychlá';
@@ -1065,44 +1060,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Hluboká hodnocení známých zahájení přebírá z lichess.org, místo aby je počítal.';
 
   @override
-  String get appImportQuestion => 'Importovat tuto partii na Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess může partii analyzovat na svých serverech, ale potřebuje její kopii. Uvidí ji každý, kdo má adresu kopie, a nelze ji smazat.';
-
-  @override
-  String get appImport => 'Importovat';
-
-  @override
-  String get appLichessAnalysisReceived => 'Toto je nyní analýza z Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Zatím neanalyzováno';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Otevřete partii na Lichess, přihlaste se a klepněte na „$param“. Až bude hotovo, vraťte se a získejte analýzu znovu.';
-  }
-
-  @override
-  String get appOpenLichess => 'Otevřít Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Příliš mnoho požadavků na Lichess. Zkuste to znovu za minutu.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess požadavek odmítl ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess není dostupný.';
-
-  @override
   String get appAnalysis => 'Analýza';
 
   @override
-  String get appBoardEngine => 'Engine analytické šachovnice';
+  String get appLiveEngine => 'Živý engine';
+
+  @override
+  String get appEngineLive => 'Živě';
+
+  @override
+  String get appEngineOffline => 'Vypnuto';
 
   @override
   String get appAppearance => 'Vzhled';
@@ -1221,4 +1188,13 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get appTime => 'Čas';
+
+  @override
+  String get appHomeScreen => 'Úvodní obrazovka';
+
+  @override
+  String get appClearAll => 'Vymazat vše';
+
+  @override
+  String get appBoardTheme => 'Vzhled šachovnice';
 }

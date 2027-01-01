@@ -17,6 +17,7 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/service/app_log_service.dart';
+import 'package:lichess_mobile/src/service/background_analysis_service.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
 import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/ui_event_coordinator.dart';
@@ -75,6 +76,7 @@ class _ChessdotstockAppState() extends ConsumerState<ChessdotstockApp> {
     ref.read(uiEventCoordinatorProvider).start();
     ref.read(appLogServiceProvider).start();
     ref.read(localAnalysisServiceProvider.notifier).start();
+    ref.read(backgroundAnalysisServiceProvider).start();
   }
 
   @override

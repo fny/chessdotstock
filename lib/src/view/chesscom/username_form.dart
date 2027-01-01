@@ -57,6 +57,8 @@ class _UsernameFormState() extends ConsumerState<UsernameForm> {
 
   @override
   Widget build(BuildContext context) {
+    final error = _error;
+    final borders = Theme.of(context).inputDecorationTheme;
     return Column(
       crossAxisAlignment: .stretch,
       mainAxisSize: .min,
@@ -69,12 +71,16 @@ class _UsernameFormState() extends ConsumerState<UsernameForm> {
           enableSuggestions: false,
           textInputAction: .go,
           enabled: !_isLoading,
+          // The error is below the button, for the button not to move when it comes and goes.
           decoration: InputDecoration(
-            labelText: widget.label,
+            hintText: widget.label,
             border: const OutlineInputBorder(),
-            errorText: _error,
-            errorMaxLines: 2,
+            enabledBorder: error == null ? null : borders.errorBorder,
+            focusedBorder: error == null ? null : borders.focusedErrorBorder,
           ),
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
           onSubmitted: (_) => _submit(),
         ),
         FilledButton(
@@ -83,6 +89,12 @@ class _UsernameFormState() extends ConsumerState<UsernameForm> {
               ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator.adaptive())
               : Text(widget.buttonLabel),
         ),
+        if (error != null)
+          Text(
+            error,
+            textAlign: .center,
+            style: TextStyle(fontSize: 14, color: ColorScheme.of(context).error),
+          ),
       ],
     );
   }

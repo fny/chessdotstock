@@ -26,13 +26,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileChessEngine => 'チェスエンジン';
 
   @override
-  String get mobileChooseCustomBackground => 'カスタム背景を選択';
-
-  @override
   String get mobileClearButton => 'クリア';
-
-  @override
-  String get mobileCustomizeButton => 'カスタマイズ';
 
   @override
   String get mobileNextMistake => '次の悪手';
@@ -129,9 +123,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'テーブルベースはオフラインでは利用できません。';
-
-  @override
-  String get mobileTheme => 'テーマ';
 
   @override
   String get preferencesDisplay => '表示';
@@ -256,16 +247,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calculatingMoves => '手を読んでいます…';
 
   @override
-  String get cloudAnalysis => 'クラウド解析';
-
-  @override
   String get goDeeper => 'より深く';
 
   @override
   String get showThreat => '狙いを表示';
-
-  @override
-  String get toggleLocalEvaluation => 'ローカル評価値のオン/オフ';
 
   @override
   String get promoteVariation => '変化を主手順にする';
@@ -341,6 +326,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get multipleLines => '解析ライン数';
+
+  @override
+  String get search => '検索';
 
   @override
   String get searchTime => '検索時間';
@@ -828,13 +816,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appTitle => 'Chess.com の対局を Stockfish で解析';
 
   @override
-  String get appRunsOnDevice => 'お使いの端末上で動作します';
+  String get appNoLoginRequired => 'ログインは不要です。';
 
   @override
-  String get appUsername => 'Chess.com のユーザー名';
+  String get appUsername => 'Chess.com の任意のユーザー名';
 
   @override
   String get appLoadGames => '対局を読み込む';
+
+  @override
+  String get appExamples => '例';
 
   @override
   String get appUsernameRules => 'ユーザー名に使えるのは英数字と - と _ だけです。';
@@ -871,6 +862,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => '新しい対局が表示されるまで1時間以上かかることがあります。';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com はまだ最新の対局を公開していません。';
+
+  @override
   String get appAllGamesShown => '対局はこれですべてです。';
 
   @override
@@ -890,6 +887,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'この対局を解析';
+
+  @override
+  String get appAnalyze => '解析';
 
   @override
   String get appCancelAnalysis => '解析をキャンセル';
@@ -925,18 +925,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'もう一度解析：$param';
-  }
+  String get appReanalyze => 'もう一度解析';
 
   @override
   String get appChangeStrength => '解析の強さを変更';
 
   @override
-  String get appGetLichessAnalysis => 'Lichess の解析を取得';
-
-  @override
-  String get appAnalysisStrength => '解析の強さ';
+  String get appGameAnalysis => '対局の解析';
 
   @override
   String get appLevelQuick => 'クイック';
@@ -1017,44 +1012,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appUseLichessCloudInfo => 'よく知られたオープニングの深い評価を、計算せずに lichess.org から取得します。';
 
   @override
-  String get appImportQuestion => 'この対局を Lichess にインポートしますか？';
-
-  @override
-  String get appImportInfo => 'Lichess はサーバーで対局を解析できますが、対局のコピーが必要です。コピーのアドレスを知っている人は誰でも閲覧でき、削除はできません。';
-
-  @override
-  String get appImport => 'インポート';
-
-  @override
-  String get appLichessAnalysisReceived => 'Lichess の解析に切り替わりました。';
-
-  @override
-  String get appNotAnalyzedYet => 'まだ解析されていません';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Lichess で対局を開いてログインし、「$param」をタップしてください。完了したら、ここに戻ってもう一度解析を取得してください。';
-  }
-
-  @override
-  String get appOpenLichess => 'Lichess を開く';
-
-  @override
-  String get appLichessTooManyRequests => 'Lichess へのリクエストが多すぎます。1 分後にもう一度お試しください。';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess がリクエストを拒否しました（$param）。';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess に接続できませんでした。';
-
-  @override
   String get appAnalysis => '解析';
 
   @override
-  String get appBoardEngine => '解析盤のエンジン';
+  String get appLiveEngine => 'ライブエンジン';
+
+  @override
+  String get appEngineLive => 'ライブ';
+
+  @override
+  String get appEngineOffline => 'オフ';
 
   @override
   String get appAppearance => '外観';
@@ -1173,4 +1140,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get appTime => '時間';
+
+  @override
+  String get appHomeScreen => 'ホーム画面';
+
+  @override
+  String get appClearAll => 'すべて消去';
+
+  @override
+  String get appBoardTheme => 'ボードのテーマ';
 }

@@ -4,7 +4,6 @@ import 'package:lichess_mobile/src/model/explorer/tablebase.dart';
 import 'package:lichess_mobile/src/model/explorer/tablebase_repository.dart';
 import 'package:lichess_mobile/src/model/settings/piece_notation.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
-import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/explorer/explorer_request_throttle.dart';
 import 'package:lichess_mobile/src/view/explorer/explorer_view.dart';
@@ -75,7 +74,7 @@ class _TablebaseViewState() extends ConsumerState<TablebaseView> with ExplorerRe
                 return _TablebaseMoveRow(
                   key: Key('$moveKeyPrefix-${moves[index].uci}'),
                   move: moves[index],
-                  color: index.isEven ? context.lichessTheme.rowEven : context.lichessTheme.rowOdd,
+                  color: explorerRowColor(context, index),
                   onMoveSelected: widget.onMoveSelected != null ? _onMoveSelected : null,
                   isWinningForWhite: isWinningForWhite,
                   pieceNotation: pieceNotation,
@@ -224,7 +223,7 @@ class const _TablebaseHeaderTile({required final Widget child, super.key}) exten
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      color: ColorScheme.of(context).surfaceDim,
+      color: explorerHeaderColor(context),
       padding: kExplorerTableRowPadding,
       child: DefaultTextStyle.merge(
         style: const TextStyle(fontWeight: FontWeight.bold),
@@ -299,9 +298,12 @@ class const _TablebaseMoveRow({
         } else {
           return Container(
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-            decoration: BoxDecoration(color: Colors.grey, borderRadius: BorderRadius.circular(5)),
+            decoration: BoxDecoration(
+              color: drawBoxColor(context),
+              borderRadius: BorderRadius.circular(5),
+            ),
             child: DefaultTextStyle.merge(
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: Colors.black),
               child: metricText,
             ),
           );

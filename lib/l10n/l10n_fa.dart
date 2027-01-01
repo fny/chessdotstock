@@ -26,13 +26,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileChessEngine => 'موتورِ شطرنج';
 
   @override
-  String get mobileChooseCustomBackground => 'انتخاب پُشت‌زمینهٔ دلخواه';
-
-  @override
   String get mobileClearButton => 'پاکسازی';
-
-  @override
-  String get mobileCustomizeButton => 'دلخواهسازی';
 
   @override
   String get mobileNextMistake => 'اشتباه بعد';
@@ -129,9 +123,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'در شرایط بُرون‌خط، پاجَد دسترس نیست.';
-
-  @override
-  String get mobileTheme => 'پوسته';
 
   @override
   String get preferencesDisplay => 'صفحه نمایش';
@@ -256,16 +247,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get calculatingMoves => 'محاسبهٔ حرکت‌ها...';
 
   @override
-  String get cloudAnalysis => 'تحلیل ابری';
-
-  @override
   String get goDeeper => 'بررسی عمیق‌تر';
 
   @override
   String get showThreat => 'نمایش تهدید';
-
-  @override
-  String get toggleLocalEvaluation => 'کلید ارزیابی محلی';
 
   @override
   String get promoteVariation => 'ارتقای وَرتِش';
@@ -341,6 +326,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get multipleLines => 'شاخه های متعدد';
+
+  @override
+  String get search => 'جستجو';
 
   @override
   String get searchTime => 'مدت جستجو';
@@ -844,13 +832,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appTitle => 'تحلیل بازی‌های Chess.com با Stockfish';
 
   @override
-  String get appRunsOnDevice => 'روی دستگاه شما اجرا می‌شود';
+  String get appNoLoginRequired => 'نیازی به ورود نیست.';
 
   @override
-  String get appUsername => 'نام کاربری Chess.com';
+  String get appUsername => 'هر نام کاربری Chess.com';
 
   @override
   String get appLoadGames => 'بارگیری بازی‌ها';
+
+  @override
+  String get appExamples => 'نمونه‌ها';
 
   @override
   String get appUsernameRules => 'نام کاربری فقط شامل حروف، ارقام، - و _ است.';
@@ -887,6 +878,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'نمایش بازی‌های جدید ممکن است یک ساعت یا بیشتر طول بکشد.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com هنوز جدیدترین بازی‌ها را منتشر نکرده است.';
+
+  @override
   String get appAllGamesShown => 'این‌ها همه بازی‌ها هستند.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'تحلیل این بازی';
+
+  @override
+  String get appAnalyze => 'تحلیل';
 
   @override
   String get appCancelAnalysis => 'لغو تحلیل';
@@ -941,18 +941,13 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'تحلیل دوباره: $param';
-  }
+  String get appReanalyze => 'تحلیل دوباره';
 
   @override
   String get appChangeStrength => 'تغییر قدرت تحلیل';
 
   @override
-  String get appGetLichessAnalysis => 'دریافت تحلیل از Lichess';
-
-  @override
-  String get appAnalysisStrength => 'قدرت تحلیل';
+  String get appGameAnalysis => 'تحلیل بازی';
 
   @override
   String get appLevelQuick => 'سریع';
@@ -1033,44 +1028,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appUseLichessCloudInfo => 'ارزیابی‌های عمیق گشایش‌های شناخته‌شده را به‌جای محاسبه، از lichess.org می‌گیرد.';
 
   @override
-  String get appImportQuestion => 'این بازی به Lichess وارد شود؟';
-
-  @override
-  String get appImportInfo => 'Lichess می‌تواند بازی را روی سرورهای خود تحلیل کند، اما به یک نسخه از آن نیاز دارد. هر کسی که نشانی نسخه را داشته باشد می‌تواند آن را ببیند و حذف آن ممکن نیست.';
-
-  @override
-  String get appImport => 'وارد کردن';
-
-  @override
-  String get appLichessAnalysisReceived => 'این اکنون تحلیل Lichess است.';
-
-  @override
-  String get appNotAnalyzedYet => 'هنوز تحلیل نشده است';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'بازی را در Lichess باز کنید، وارد حساب خود شوید و روی «$param» بزنید. پس از پایان، برگردید و تحلیل را دوباره دریافت کنید.';
-  }
-
-  @override
-  String get appOpenLichess => 'باز کردن Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'درخواست‌های زیادی به Lichess فرستاده شد. یک دقیقه دیگر دوباره تلاش کنید.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess درخواست را رد کرد ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'دسترسی به Lichess ممکن نشد.';
-
-  @override
   String get appAnalysis => 'تحلیل';
 
   @override
-  String get appBoardEngine => 'موتور صفحه تحلیل';
+  String get appLiveEngine => 'موتور زنده';
+
+  @override
+  String get appEngineLive => 'زنده';
+
+  @override
+  String get appEngineOffline => 'خاموش';
 
   @override
   String get appAppearance => 'ظاهر';
@@ -1189,4 +1156,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get appTime => 'زمان';
+
+  @override
+  String get appHomeScreen => 'صفحهٔ اصلی';
+
+  @override
+  String get appClearAll => 'پاک کردن همه';
+
+  @override
+  String get appBoardTheme => 'پوسته صفحه شطرنج';
 }

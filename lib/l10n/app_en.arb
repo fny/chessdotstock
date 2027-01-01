@@ -11,9 +11,7 @@
   "mobileBoardPositionLandscape": "Board Position in Landscape Mode",
   "mobileBoardSettings": "Board Settings",
   "mobileChessEngine": "Chess Engine",
-  "mobileChooseCustomBackground": "Choose a Custom Background",
   "mobileClearButton": "Clear",
-  "mobileCustomizeButton": "Customize",
   "mobileNextMistake": "Next Mistake",
   "mobileOkButton": "OK",
   "mobileOpeningExplorerNotAvailableOffline": "Opening Explorer is not available offline.",
@@ -46,7 +44,6 @@
   "mobileSomethingWentWrong": "Something went wrong.",
   "mobileStopShowingThreat": "Stop Showing Threat",
   "mobileTablebaseOffline": "Tablebase is not available offline.",
-  "mobileTheme": "Theme",
   "preferencesDisplay": "Display",
   "preferencesPieceAnimation": "Piece Animation",
   "preferencesBoardHighlights": "Board Highlights (last move and check)",
@@ -94,10 +91,8 @@
   },
   "loadingEngine": "Loading engine...",
   "calculatingMoves": "Calculating moves...",
-  "cloudAnalysis": "Cloud Analysis",
   "goDeeper": "Go Deeper",
   "showThreat": "Show Threat",
-  "toggleLocalEvaluation": "Toggle Local Evaluation",
   "promoteVariation": "Promote Variation",
   "makeMainLine": "Make Main Line",
   "deleteFromHere": "Delete from Here",
@@ -123,6 +118,7 @@
   "enable": "Enable",
   "bestMoveArrow": "Best Move Arrow",
   "multipleLines": "Multiple Lines",
+  "search": "Search",
   "searchTime": "Search Time",
   "searchTimeDescription": "Set time to evaluate fresh positions",
   "moveTimes": "Move Times",
@@ -372,9 +368,10 @@
   "victory": "Victory",
   "defeat": "Defeat",
   "appTitle": "Analyze Chess.com Games with Stockfish",
-  "appRunsOnDevice": "Runs on your device",
-  "appUsername": "Chess.com username",
+  "appNoLoginRequired": "No login required.",
+  "appUsername": "Any Chess.com username",
   "appLoadGames": "Load Games",
+  "appExamples": "Examples",
   "appUsernameRules": "A username only has letters, digits, - and _.",
   "appPlayerNotFound": "There is no player named “{param}” on Chess.com.",
   "@appPlayerNotFound": {
@@ -399,6 +396,8 @@
       }
     }
   },
+  "appLastUpdateNotice": "New games can take an hour or more to appear.",
+  "appNewerGamesNotPublished": "Chess.com has not published the newest games yet.",
   "appAllGamesShown": "These are all the games.",
   "appNoRecentGames": "No recent games.",
   "appNoOtherRecentGames": "No other recent games.",
@@ -406,6 +405,7 @@
   "appLookFurtherBack": "Look Further Back",
   "appNotSupported": "Not supported",
   "appAnalyzeGame": "Analyze This Game",
+  "appAnalyze": "Analyze",
   "appCancelAnalysis": "Cancel the Analysis",
   "appOpenOnChessCom": "Open on Chess.com",
   "appPausedForBoard": "Paused while the board uses the engine",
@@ -442,17 +442,9 @@
       }
     }
   },
-  "appAnalyzeAgain": "Analyze Again: {param}",
-  "@appAnalyzeAgain": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
+  "appReanalyze": "Reanalyze",
   "appChangeStrength": "Change Analysis Strength",
-  "appGetLichessAnalysis": "Get the Analysis from Lichess",
-  "appAnalysisStrength": "Analysis Strength",
+  "appGameAnalysis": "Game Analysis",
   "appLevelQuick": "Quick",
   "appLevelQuickInfo": "Finds the obvious mistakes",
   "appLevelStandardInfo": "A good balance",
@@ -498,32 +490,10 @@
   "appProcessorCoresShared": "Also used by the analysis board.",
   "appUseLichessCloud": "Use the Lichess Cloud",
   "appUseLichessCloudInfo": "Fetches deep evaluations of known openings from lichess.org instead of computing them.",
-  "appImportQuestion": "Import this game to Lichess?",
-  "appImportInfo": "Lichess can analyze the game on its servers, but it needs a copy of it. Anyone with the address of the copy will be able to see it, and it cannot be deleted.",
-  "appImport": "Import",
-  "appLichessAnalysisReceived": "This is now the analysis from Lichess.",
-  "appNotAnalyzedYet": "Not Analyzed Yet",
-  "appNotAnalyzedYetInfo": "Open the game on Lichess, sign in, and tap “{param}”. Once it is done, come back and get the analysis again.",
-  "@appNotAnalyzedYetInfo": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
-  "appOpenLichess": "Open Lichess",
-  "appLichessTooManyRequests": "Too many requests to Lichess. Try again in a minute.",
-  "appLichessRefused": "Lichess refused the request ({param}).",
-  "@appLichessRefused": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
-  "appLichessUnreachable": "Lichess could not be reached.",
   "appAnalysis": "Analysis",
-  "appBoardEngine": "Analysis Board Engine",
+  "appLiveEngine": "Live Engine",
+  "appEngineLive": "Live",
+  "appEngineOffline": "Offline",
   "appAppearance": "Appearance",
   "appData": "Data",
   "appDeleteAnalyses": "Delete the Analyses",
@@ -575,5 +545,8 @@
   "appLostMate": "Lost forced checkmate sequence",
   "appLevelStandard": "Standard",
   "appLevelCustom": "Custom",
-  "appTime": "Time"
+  "appTime": "Time",
+  "appHomeScreen": "Home Screen",
+  "appClearAll": "Clear All",
+  "appBoardTheme": "Board Theme"
 }

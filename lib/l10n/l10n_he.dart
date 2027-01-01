@@ -26,13 +26,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileChessEngine => 'מנוע שחמט';
 
   @override
-  String get mobileChooseCustomBackground => 'בחירת רקע מותאם אישית';
-
-  @override
   String get mobileClearButton => 'ניקוי';
-
-  @override
-  String get mobileCustomizeButton => 'התאימו אישית';
 
   @override
   String get mobileNextMistake => 'הטעות הבאה';
@@ -129,9 +123,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'מאגר הסיומים אינו זמין במצב לא מקוון.';
-
-  @override
-  String get mobileTheme => 'עיצוב';
 
   @override
   String get preferencesDisplay => 'תצוגה';
@@ -256,16 +247,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get calculatingMoves => 'מתבצע חישוב מהלכים...';
 
   @override
-  String get cloudAnalysis => 'ניתוח ענן';
-
-  @override
   String get goDeeper => 'עמוק יותר';
 
   @override
   String get showThreat => 'הצגת איום';
-
-  @override
-  String get toggleLocalEvaluation => 'הפעלת ניתוח מקומי';
 
   @override
   String get promoteVariation => 'קידום נגזרת השחמט';
@@ -341,6 +326,9 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get multipleLines => 'המשכים מקבילים';
+
+  @override
+  String get search => 'חיפוש';
 
   @override
   String get searchTime => 'זמן חיפוש';
@@ -860,13 +848,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appTitle => 'ניתוח משחקים מ-Chess.com עם Stockfish';
 
   @override
-  String get appRunsOnDevice => 'פועל על המכשיר שלך';
+  String get appNoLoginRequired => 'אין צורך בהתחברות.';
 
   @override
-  String get appUsername => 'שם משתמש ב-Chess.com';
+  String get appUsername => 'כל שם משתמש ב-Chess.com';
 
   @override
   String get appLoadGames => 'טעינת משחקים';
+
+  @override
+  String get appExamples => 'דוגמאות';
 
   @override
   String get appUsernameRules => 'שם משתמש מכיל רק אותיות, ספרות, - ו-_.';
@@ -903,6 +894,12 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'ייתכן שמשחקים חדשים יופיעו רק אחרי שעה או יותר.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com עדיין לא פרסם את המשחקים החדשים ביותר.';
+
+  @override
   String get appAllGamesShown => 'אלה כל המשחקים.';
 
   @override
@@ -922,6 +919,9 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'ניתוח המשחק הזה';
+
+  @override
+  String get appAnalyze => 'ניתוח';
 
   @override
   String get appCancelAnalysis => 'ביטול הניתוח';
@@ -957,18 +957,13 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'ניתוח מחדש: $param';
-  }
+  String get appReanalyze => 'ניתוח מחדש';
 
   @override
   String get appChangeStrength => 'שינוי עוצמת הניתוח';
 
   @override
-  String get appGetLichessAnalysis => 'קבלת הניתוח מ-Lichess';
-
-  @override
-  String get appAnalysisStrength => 'עוצמת הניתוח';
+  String get appGameAnalysis => 'ניתוח המשחק';
 
   @override
   String get appLevelQuick => 'מהירה';
@@ -1049,44 +1044,16 @@ class AppLocalizationsHe extends AppLocalizations {
   String get appUseLichessCloudInfo => 'לוקח הערכות עמוקות של פתיחות מוכרות מ-lichess.org במקום לחשב אותן.';
 
   @override
-  String get appImportQuestion => 'לייבא את המשחק הזה ל-Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess יכול לנתח את המשחק בשרתים שלו, אבל הוא צריך עותק שלו. כל מי שיש לו את כתובת העותק יוכל לראות אותו, ולא ניתן למחוק אותו.';
-
-  @override
-  String get appImport => 'ייבוא';
-
-  @override
-  String get appLichessAnalysisReceived => 'זהו כעת הניתוח מ-Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'עדיין לא נותח';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'יש לפתוח את המשחק ב-Lichess, להתחבר ולהקיש על ”$param“. כשהניתוח יסתיים, אפשר לחזור לכאן ולקבל אותו שוב.';
-  }
-
-  @override
-  String get appOpenLichess => 'פתיחת Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'יותר מדי בקשות ל-Lichess. אפשר לנסות שוב בעוד דקה.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess דחה את הבקשה ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'לא ניתן היה להגיע ל-Lichess.';
-
-  @override
   String get appAnalysis => 'ניתוח';
 
   @override
-  String get appBoardEngine => 'המנוע של לוח הניתוח';
+  String get appLiveEngine => 'מנוע חי';
+
+  @override
+  String get appEngineLive => 'חי';
+
+  @override
+  String get appEngineOffline => 'כבוי';
 
   @override
   String get appAppearance => 'מראה';
@@ -1205,4 +1172,13 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get appTime => 'זמן';
+
+  @override
+  String get appHomeScreen => 'מסך הבית';
+
+  @override
+  String get appClearAll => 'ניקוי הכול';
+
+  @override
+  String get appBoardTheme => 'ערכת נושא ללוח';
 }

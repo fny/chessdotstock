@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_game_converter.dart';
 import 'package:lichess_mobile/src/model/chesscom/chesscom_storage.dart';
 import 'package:lichess_mobile/src/model/chesscom/lichess_analysis_repository.dart';
@@ -233,13 +234,17 @@ class LocalAnalysisService() extends Notifier<LocalAnalysisState> {
     try {
       // The cloud knows the opening and the engine starts from the end: they can work at the same
       // time.
-      if (prefs.useCloud) unawaited(_fillFromCloud(run, positions, variant, evals, setEval));
+      if (lichessCloudEnabled && prefs.useCloud) {
+        unawaited(_fillFromCloud(run, positions, variant, evals, setEval));
+      }
 
       // From the end, like the clients of Lichess: what the engine learned about a position is
       // still in its memory when it gets to the one before.
       for (var i = evals.length - 1; i >= 0; i--) {
         if (run.isCancelled) return;
         if (evals[i] != null) continue;
+        // Again for each position: a screen that is closed lets the device sleep again.
+        unawaited(_setWakelock(true));
         final engine = await engines.engineFor(await _specFor(variant, positions.first));
         engineName = engine.name.value ?? engineName;
         final eval = await _search(

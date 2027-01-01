@@ -26,13 +26,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileChessEngine => 'Công cụ cờ vua';
 
   @override
-  String get mobileChooseCustomBackground => 'Chọn hình nền tùy chỉnh';
-
-  @override
   String get mobileClearButton => 'Xóa';
-
-  @override
-  String get mobileCustomizeButton => 'Tùy chỉnh';
 
   @override
   String get mobileNextMistake => 'Nước đi sai lầm tiếp theo';
@@ -129,9 +123,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Bảng dữ liệu không khả dụng khi ngoại tuyến.';
-
-  @override
-  String get mobileTheme => 'Giao diện';
 
   @override
   String get preferencesDisplay => 'Hiển thị';
@@ -256,16 +247,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calculatingMoves => 'Đang tính nước đi...';
 
   @override
-  String get cloudAnalysis => 'Phân tích đám mây';
-
-  @override
   String get goDeeper => 'Phân tích sâu hơn';
 
   @override
   String get showThreat => 'Hiện các mối đe dọa';
-
-  @override
-  String get toggleLocalEvaluation => 'Bật/Tắt đánh giá cục bộ';
 
   @override
   String get promoteVariation => 'Về biến chính';
@@ -341,6 +326,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get multipleLines => 'Số hàng phân tích';
+
+  @override
+  String get search => 'Tìm kiếm';
 
   @override
   String get searchTime => 'Thời gian tìm kiếm';
@@ -828,13 +816,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'Phân tích ván cờ Chess.com bằng Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Chạy trên thiết bị của bạn';
+  String get appNoLoginRequired => 'Không cần đăng nhập.';
 
   @override
-  String get appUsername => 'Tên người dùng Chess.com';
+  String get appUsername => 'Bất kỳ tên người dùng Chess.com nào';
 
   @override
   String get appLoadGames => 'Tải ván cờ';
+
+  @override
+  String get appExamples => 'Ví dụ';
 
   @override
   String get appUsernameRules => 'Tên người dùng chỉ gồm chữ cái, chữ số, - và _.';
@@ -871,6 +862,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Các ván mới có thể mất một giờ hoặc lâu hơn để xuất hiện.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com chưa công bố các ván mới nhất.';
+
+  @override
   String get appAllGamesShown => 'Đây là tất cả các ván cờ.';
 
   @override
@@ -890,6 +887,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Phân tích ván cờ này';
+
+  @override
+  String get appAnalyze => 'Phân tích';
 
   @override
   String get appCancelAnalysis => 'Hủy phân tích';
@@ -925,18 +925,13 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Phân tích lại: $param';
-  }
+  String get appReanalyze => 'Phân tích lại';
 
   @override
   String get appChangeStrength => 'Đổi độ mạnh phân tích';
 
   @override
-  String get appGetLichessAnalysis => 'Lấy phân tích từ Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Độ mạnh phân tích';
+  String get appGameAnalysis => 'Phân tích ván cờ';
 
   @override
   String get appLevelQuick => 'Nhanh';
@@ -1017,44 +1012,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Lấy các đánh giá sâu của những khai cuộc phổ biến từ lichess.org thay vì tự tính.';
 
   @override
-  String get appImportQuestion => 'Nhập ván cờ này vào Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess có thể phân tích ván cờ trên máy chủ của mình, nhưng cần một bản sao. Bất kỳ ai có địa chỉ của bản sao đều xem được, và không thể xóa bản sao đó.';
-
-  @override
-  String get appImport => 'Nhập';
-
-  @override
-  String get appLichessAnalysisReceived => 'Đây hiện là phân tích từ Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Chưa được phân tích';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Mở ván cờ trên Lichess, đăng nhập rồi chạm vào “$param”. Khi hoàn tất, hãy quay lại và lấy phân tích lần nữa.';
-  }
-
-  @override
-  String get appOpenLichess => 'Mở Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Quá nhiều yêu cầu đến Lichess. Hãy thử lại sau một phút.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess đã từ chối yêu cầu ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Không thể kết nối đến Lichess.';
-
-  @override
   String get appAnalysis => 'Phân tích';
 
   @override
-  String get appBoardEngine => 'Động cơ của bàn cờ phân tích';
+  String get appLiveEngine => 'Động cơ trực tiếp';
+
+  @override
+  String get appEngineLive => 'Trực tiếp';
+
+  @override
+  String get appEngineOffline => 'Tắt';
 
   @override
   String get appAppearance => 'Hiển thị';
@@ -1173,4 +1140,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get appTime => 'Thời gian';
+
+  @override
+  String get appHomeScreen => 'Màn hình chính';
+
+  @override
+  String get appClearAll => 'Xóa tất cả';
+
+  @override
+  String get appBoardTheme => 'Giao diện bàn cờ';
 }

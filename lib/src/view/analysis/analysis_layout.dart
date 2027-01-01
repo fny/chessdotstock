@@ -1,10 +1,10 @@
 import 'package:chessground/chessground.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
@@ -33,10 +33,10 @@ typedef EngineGaugeBuilder = Widget Function(BuildContext context);
 
 enum AnalysisTab(final IconData icon) {
   pgn(Icons.sell_outlined),
-  explorer(Icons.explore),
-  moves(LichessIcons.flow_cascade),
-  summary(Icons.area_chart),
-  moveTimes(Icons.punch_clock);
+  explorer(CupertinoIcons.book),
+  moves(CupertinoIcons.list_number),
+  summary(CupertinoIcons.chart_bar_alt_fill),
+  moveTimes(CupertinoIcons.clock);
 
   String l10n(AppLocalizations l10n) {
     switch (this) {

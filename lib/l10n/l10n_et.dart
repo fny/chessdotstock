@@ -26,13 +26,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get mobileChessEngine => 'Malemootor';
 
   @override
-  String get mobileChooseCustomBackground => 'Vali kohandatud taust';
-
-  @override
   String get mobileClearButton => 'Tühjenda';
-
-  @override
-  String get mobileCustomizeButton => 'Kohanda';
 
   @override
   String get mobileNextMistake => 'Järgmine viga';
@@ -129,9 +123,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Lõppmängude andmebaas ei ole võrguühenduseta saadaval.';
-
-  @override
-  String get mobileTheme => 'Teema';
 
   @override
   String get preferencesDisplay => 'Kuva';
@@ -256,16 +247,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get calculatingMoves => 'Käikude arvutamine...';
 
   @override
-  String get cloudAnalysis => 'Pilve analüüs';
-
-  @override
   String get goDeeper => 'Vaata põhjalikumalt';
 
   @override
   String get showThreat => 'Näita ohtu';
-
-  @override
-  String get toggleLocalEvaluation => 'Lülita kohalik hindamine';
 
   @override
   String get promoteVariation => 'Edenda varient';
@@ -341,6 +326,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get multipleLines => 'Mitu liini';
+
+  @override
+  String get search => 'Otsing';
 
   @override
   String get searchTime => 'Otsingu aeg';
@@ -844,13 +832,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appTitle => 'Analyze Chess.com Games with Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Runs on your device';
+  String get appNoLoginRequired => 'No login required.';
 
   @override
-  String get appUsername => 'Chess.com username';
+  String get appUsername => 'Any Chess.com username';
 
   @override
   String get appLoadGames => 'Load Games';
+
+  @override
+  String get appExamples => 'Examples';
 
   @override
   String get appUsernameRules => 'A username only has letters, digits, - and _.';
@@ -887,6 +878,12 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'New games can take an hour or more to appear.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com has not published the newest games yet.';
+
+  @override
   String get appAllGamesShown => 'These are all the games.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Analyze This Game';
+
+  @override
+  String get appAnalyze => 'Analyze';
 
   @override
   String get appCancelAnalysis => 'Cancel the Analysis';
@@ -941,18 +941,13 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Analyze Again: $param';
-  }
+  String get appReanalyze => 'Reanalyze';
 
   @override
   String get appChangeStrength => 'Change Analysis Strength';
 
   @override
-  String get appGetLichessAnalysis => 'Get the Analysis from Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Analysis Strength';
+  String get appGameAnalysis => 'Game Analysis';
 
   @override
   String get appLevelQuick => 'Quick';
@@ -1033,44 +1028,16 @@ class AppLocalizationsEt extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Fetches deep evaluations of known openings from lichess.org instead of computing them.';
 
   @override
-  String get appImportQuestion => 'Import this game to Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess can analyze the game on its servers, but it needs a copy of it. Anyone with the address of the copy will be able to see it, and it cannot be deleted.';
-
-  @override
-  String get appImport => 'Import';
-
-  @override
-  String get appLichessAnalysisReceived => 'This is now the analysis from Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Not Analyzed Yet';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Open the game on Lichess, sign in, and tap “$param”. Once it is done, come back and get the analysis again.';
-  }
-
-  @override
-  String get appOpenLichess => 'Open Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Too many requests to Lichess. Try again in a minute.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess refused the request ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess could not be reached.';
-
-  @override
   String get appAnalysis => 'Analysis';
 
   @override
-  String get appBoardEngine => 'Analysis Board Engine';
+  String get appLiveEngine => 'Live Engine';
+
+  @override
+  String get appEngineLive => 'Live';
+
+  @override
+  String get appEngineOffline => 'Offline';
 
   @override
   String get appAppearance => 'Appearance';
@@ -1189,4 +1156,13 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get appTime => 'Time';
+
+  @override
+  String get appHomeScreen => 'Home Screen';
+
+  @override
+  String get appClearAll => 'Clear All';
+
+  @override
+  String get appBoardTheme => 'Board Theme';
 }

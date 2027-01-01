@@ -8,11 +8,11 @@ import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
-import 'package:lichess_mobile/src/view/settings/background_theme_choice_screen.dart';
 import 'package:lichess_mobile/src/view/settings/board_choice_screen.dart';
 import 'package:lichess_mobile/src/view/settings/piece_set_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
@@ -28,9 +28,14 @@ class const ThemeSettingsScreen({super.key}) extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.mobileTheme)),
-      body: const _Body(),
+    return Theme(
+      data: NightShift.themeOf(context),
+      child: Builder(
+        builder: (context) => PlatformScaffold(
+          appBar: PlatformAppBar(title: Text(context.l10n.appBoardTheme)),
+          body: const _Body(),
+        ),
+      ),
     );
   }
 }
@@ -52,9 +57,6 @@ class _BodyState() extends ConsumerState<_Body> {
   late double contrast;
   late double hue;
 
-  /// Whether the user has selected a custom background, even if none is set yet.
-  bool customBackgroundSelected = false;
-
   @override
   void initState() {
     super.initState();
@@ -64,26 +66,10 @@ class _BodyState() extends ConsumerState<_Body> {
     hue = boardPrefs.hue;
   }
 
-  /// Opens the custom background selection screen.
-  ///
-  /// Only an actual background color makes the background custom, so any transient
-  /// selection is discarded when the user comes back without having picked one.
-  Future<void> pickCustomBackground() async {
-    await Navigator.of(context).push(BackgroundChoiceScreen.buildRoute());
-    if (mounted) {
-      setState(() {
-        customBackgroundSelected = false;
-      });
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final generalPrefs = ref.watch(generalPreferencesProvider);
     final boardPrefs = ref.watch(boardPreferencesProvider);
-
-    final bool isCustomBackground = generalPrefs.isForcedDarkMode || customBackgroundSelected;
-    final BackgroundColor? backgroundColor = generalPrefs.backgroundColor?.$1;
 
     final bool hasAjustedColors =
         brightness != kBoardDefaultBrightnessFilter ||
@@ -116,62 +102,33 @@ class _BodyState() extends ConsumerState<_Body> {
                   hasLeading: true,
                   children: [
                     SettingsListTile(
-                      icon: const Icon(Icons.brightness_medium_outlined),
+                      icon: const Icon(CupertinoIcons.circle_lefthalf_fill),
                       settingsLabel: Text(context.l10n.background),
-                      settingsValue: isCustomBackground
-                          ? backgroundColor?.label ?? context.l10n.mobileCustomizeButton
-                          : generalPrefs.themeMode.title(context.l10n),
-                      trailing: backgroundColor != null
-                          ? _ColorCircle(color: backgroundColor.darker)
-                          : null,
-                      onTap: () async {
-                        // The picker outlives this screen when switching away from a custom
-                        // background, so the labels must not depend on this context.
+                      settingsValue: generalPrefs.themeMode.title(context.l10n),
+                      onTap: () {
                         final l10n = context.l10n;
-                        bool newlyCustom = false;
-                        await showChoicePicker<BackgroundThemeMode?>(
+                        showChoicePicker<BackgroundThemeMode>(
                           context,
-                          // A null choice means a custom background.
-                          choices: const [...BackgroundThemeMode.values, null],
-                          selectedItem: isCustomBackground ? null : generalPrefs.themeMode,
-                          labelBuilder: (t) => Text(t?.title(l10n) ?? l10n.mobileCustomizeButton),
-                          onSelectedItemChanged: (BackgroundThemeMode? value) {
-                            newlyCustom = value == null && !isCustomBackground;
-                            if (mounted) {
-                              setState(() {
-                                customBackgroundSelected = value == null;
-                              });
-                            }
-                            if (value != null) {
-                              final notifier = ref.read(generalPreferencesProvider.notifier);
-                              if (generalPrefs.isForcedDarkMode) {
-                                // Preferences are only applied to the state once they are
-                                // written, so the two updates must be sequenced, or the second
-                                // one would overwrite the first with a stale state.
-                                notifier
-                                    .setBackground(null)
-                                    .then((_) => notifier.setBackgroundThemeMode(value));
-                              } else {
-                                notifier.setBackgroundThemeMode(value);
-                              }
+                          choices: BackgroundThemeMode.values,
+                          selectedItem: generalPrefs.themeMode,
+                          labelBuilder: (t) => Text(t.title(l10n)),
+                          onSelectedItemChanged: (BackgroundThemeMode value) {
+                            final notifier = ref.read(generalPreferencesProvider.notifier);
+                            if (generalPrefs.isForcedDarkMode) {
+                              // A custom background from an older version: remove it first.
+                              // Preferences are only applied to the state once they are
+                              // written, so the two updates must be sequenced, or the second
+                              // one would overwrite the first with a stale state.
+                              notifier
+                                  .setBackground(null)
+                                  .then((_) => notifier.setBackgroundThemeMode(value));
+                            } else {
+                              notifier.setBackgroundThemeMode(value);
                             }
                           },
                         );
-                        // Let the user pick their background right away.
-                        if (newlyCustom && context.mounted) {
-                          await pickCustomBackground();
-                        }
                       },
                     ),
-                    if (isCustomBackground)
-                      ListTile(
-                        leading: const Icon(Icons.wallpaper),
-                        title: Text(context.l10n.mobileChooseCustomBackground),
-                        trailing: Theme.of(context).platform == TargetPlatform.iOS
-                            ? const CupertinoListTileChevron()
-                            : null,
-                        onTap: pickCustomBackground,
-                      ),
                     SettingsListTile(
                       icon: const Icon(LichessIcons.chess_board),
                       settingsLabel: Text(context.l10n.board),
@@ -181,7 +138,7 @@ class _BodyState() extends ConsumerState<_Body> {
                       },
                     ),
                     SwitchSettingTile(
-                      leading: const Icon(Icons.dark_mode_outlined),
+                      leading: const Icon(CupertinoIcons.moon),
                       title: Text(context.l10n.appDimBoard),
                       value: boardPrefs.dimInDarkMode,
                       onChanged: (value) {
@@ -197,7 +154,7 @@ class _BodyState() extends ConsumerState<_Body> {
                       },
                     ),
                     SettingsListTile(
-                      icon: const Icon(LichessIcons.arrow_full_upperright),
+                      icon: const Icon(CupertinoIcons.arrow_up_right),
                       settingsLabel: Text(context.l10n.mobileSettingsDrawnShapeColor),
                       explanation: context.l10n.mobileSettingsDrawnShapeColorHelp,
                       settingsValue: shapeColorL10n(context.l10n, boardPrefs.shapeColor),
@@ -217,7 +174,7 @@ class _BodyState() extends ConsumerState<_Body> {
                       },
                     ),
                     SwitchSettingTile(
-                      leading: const Icon(Icons.location_on),
+                      leading: const Icon(CupertinoIcons.textformat_abc),
                       title: Text(context.l10n.preferencesBoardCoordinates),
                       value: boardPrefs.coordinates,
                       onChanged: (value) {
@@ -225,7 +182,7 @@ class _BodyState() extends ConsumerState<_Body> {
                       },
                     ),
                     SwitchSettingTile(
-                      leading: const Icon(Icons.border_outer),
+                      leading: const Icon(CupertinoIcons.square),
                       title: Text(context.l10n.mobileSettingsShowBorder),
                       value: boardPrefs.showBorder,
                       onChanged: (value) {
@@ -238,14 +195,14 @@ class _BodyState() extends ConsumerState<_Body> {
                   hasLeading: true,
                   children: [
                     ExpansionTile(
-                      leading: const Icon(Icons.tune),
+                      leading: const Icon(CupertinoIcons.slider_horizontal_3),
                       title: Text(context.l10n.advancedSettings),
                       shape: const Border(),
                       collapsedShape: const Border(),
                       children: [
                         ListTile(
                           enabled: !isDimmed,
-                          leading: const Icon(Icons.brightness_6),
+                          leading: const Icon(CupertinoIcons.brightness),
                           subtitle: isDimmed
                               ? Text(context.l10n.appDimBoardInfo(context.l10n.appDimBoard))
                               : null,
@@ -254,7 +211,9 @@ class _BodyState() extends ConsumerState<_Body> {
                             max: 1.4,
                             value: brightness,
                             // The Cupertino slider has no disabled colors.
-                            activeColor: isDimmed ? disabledSliderColor : null,
+                            activeColor: isDimmed
+                                ? disabledSliderColor
+                                : Theme.of(context).cupertinoOverrideTheme?.primaryColor,
                             thumbColor: isDimmed
                                 ? Color.alphaBlend(
                                     disabledSliderColor,
@@ -276,8 +235,9 @@ class _BodyState() extends ConsumerState<_Body> {
                           ),
                         ),
                         ListTile(
-                          leading: const Icon(Icons.tonality),
+                          leading: const Icon(CupertinoIcons.circle_righthalf_fill),
                           title: Slider.adaptive(
+                            activeColor: Theme.of(context).cupertinoOverrideTheme?.primaryColor,
                             min: 0.4,
                             max: 2.0,
                             value: contrast,
@@ -294,8 +254,9 @@ class _BodyState() extends ConsumerState<_Body> {
                           ),
                         ),
                         ListTile(
-                          leading: const Icon(Icons.invert_colors),
+                          leading: const Icon(CupertinoIcons.drop),
                           title: Slider.adaptive(
+                            activeColor: Theme.of(context).cupertinoOverrideTheme?.primaryColor,
                             min: 0.0,
                             max: 360.0,
                             value: hue,
@@ -312,7 +273,7 @@ class _BodyState() extends ConsumerState<_Body> {
                         ListTile(
                           enabled: hasAjustedColors,
                           leading: Icon(
-                            Icons.clear,
+                            CupertinoIcons.clear,
                             color: hasAjustedColors ? lichessCustomColors.red : null,
                           ),
                           title: Text(

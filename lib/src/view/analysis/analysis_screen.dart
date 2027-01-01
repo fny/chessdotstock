@@ -7,6 +7,8 @@ import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
+import 'package:lichess_mobile/src/service/local_analysis_service.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -20,7 +22,9 @@ import 'package:lichess_mobile/src/view/analysis/game_analysis_board.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
 import 'package:lichess_mobile/src/view/analysis/server_analysis.dart';
 import 'package:lichess_mobile/src/view/analysis/tree_view.dart';
+import 'package:lichess_mobile/src/view/chesscom/analyze_game_button.dart';
 import 'package:lichess_mobile/src/view/chesscom/chesscom_game_share.dart';
+import 'package:lichess_mobile/src/view/chesscom/local_analysis_status.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
@@ -58,7 +62,11 @@ class const AnalysisScreen({required final AnalysisOptions options, super.key})
 
   @override
   Widget build(BuildContext context) {
-    return _AnalysisScreen(options: options);
+    // For this screen and what it opens (sheets, menus) to have the same theme.
+    return Theme(
+      data: NightShift.themeOf(context),
+      child: _AnalysisScreen(options: options),
+    );
   }
 }
 
@@ -215,9 +223,9 @@ class _TabbedBodyState() extends State<_TabbedBody> with SingleTickerProviderSta
     super.initState();
 
     tabs = [
-      AnalysisTab.explorer,
       AnalysisTab.moves,
       if (widget.options case ArchivedGame()) AnalysisTab.summary,
+      AnalysisTab.explorer,
       if (widget.showMoveTimes) AnalysisTab.moveTimes,
     ];
 
@@ -345,27 +353,13 @@ class const _Body({
       bottomBar: _BottomBar(
         options: options,
         tabController: controller,
+        tabs: tabs,
         smallBoard: smallBoard,
         onToggleSmallBoard: onToggleSmallBoard,
       ),
       bottomBarOverContent: true,
       pockets: analysisState.currentPosition.pockets,
       children: [
-        ExplorerView(
-          pov: pov,
-          isComputerAnalysisAllowed: analysisState.isComputerAnalysisAllowed,
-          position: currentNode.position,
-          opening: explorerOpening(
-            context,
-            variant: analysisState.variant,
-            isRootNode: analysisState.currentNode.isRoot,
-            nodeOpening: analysisState.currentNode.opening,
-            branchOpening: analysisState.currentBranchOpening,
-          ),
-          onMoveSelected: (move) {
-            ref.read(ctrlProvider.notifier).onUserMove(move);
-          },
-        ),
         AnalysisTreeView(options),
         if (options case ArchivedGame())
           ServerAnalysisSummary(
@@ -385,6 +379,21 @@ class const _Body({
                   )
                 : null,
           ),
+        ExplorerView(
+          pov: pov,
+          isComputerAnalysisAllowed: analysisState.isComputerAnalysisAllowed,
+          position: currentNode.position,
+          opening: explorerOpening(
+            context,
+            variant: analysisState.variant,
+            isRootNode: analysisState.currentNode.isRoot,
+            nodeOpening: analysisState.currentNode.opening,
+            branchOpening: analysisState.currentBranchOpening,
+          ),
+          onMoveSelected: (move) {
+            ref.read(ctrlProvider.notifier).onUserMove(move);
+          },
+        ),
         if (tabs.contains(AnalysisTab.moveTimes))
           ListView(
             children: [
@@ -427,6 +436,7 @@ class const _PlayerName({required final Player player}) extends StatelessWidget 
 class const _BottomBar({
   required final AnalysisOptions options,
   required final TabController tabController,
+  required final List<AnalysisTab> tabs,
   required final bool smallBoard,
   required final VoidCallback onToggleSmallBoard,
 }) extends ConsumerWidget {
@@ -445,19 +455,36 @@ class const _BottomBar({
               onTap: () {
                 _showAnalysisMenu(context, ref);
               },
-              icon: Icons.menu,
+              icon: CupertinoIcons.line_horizontal_3,
             ),
             if (canToggleBoardSize(context) && !(options.gameId?.isLocal ?? false))
               BoardSizeToggleButton(smallBoard: smallBoard, onTap: onToggleSmallBoard),
           ],
         ),
-        if (analysisState.isComputerAnalysisAllowed)
-          EngineToggleButton(
+        if (analysisState.isEngineAllowed)
+          EngineButton(
             filters: (context: analysisState.evaluationContext, path: analysisState.currentPath),
             savedEval: analysisState.currentNode.eval,
-            isEnabled: analysisState.isEngineAllowed,
-            onToggle: () => ref.read(ctrlProvider.notifier).toggleEngine(),
-            onGoDeeper: () => ref.read(ctrlProvider.notifier).requestEval(goDeeper: true),
+            onTap: () => ref.read(ctrlProvider.notifier).toggleEngine(),
+          ),
+        // Tap: the analysis of the game, or another one with another strength once it is there. Long
+        // press: an analysis with another strength, at any time.
+        if (options.gameId case final gameId? when tabs.contains(AnalysisTab.summary))
+          AnalyzeGameButton(
+            key: const ValueKey('analyze-game'),
+            gameId: gameId,
+            onLongPress: () =>
+                showAnalysisStrengthSheet(context, ref, gameId, onStarted: _showAnalysisTab),
+            onTap: () {
+              if (ref.read(localAnalysisServiceProvider).contains(gameId)) {
+                _showAnalysisTab();
+              } else if (analysisState.canRequestServerAnalysis) {
+                _requestAnalysis(context, ref);
+                _showAnalysisTab();
+              } else {
+                showAnalysisStrengthSheet(context, ref, gameId, onStarted: _showAnalysisTab);
+              }
+            },
           ),
         BottomBarGroup(
           navigation: true,
@@ -496,6 +523,16 @@ class const _BottomBar({
   void _moveBackward(WidgetRef ref, {bool fastSeek = false}) =>
       ref.read(analysisControllerProvider(options).notifier).userPrevious(fastSeek: fastSeek);
 
+  void _showAnalysisTab() => tabController.animateTo(tabs.indexOf(AnalysisTab.summary));
+
+  void _requestAnalysis(BuildContext context, WidgetRef ref) {
+    ref.read(analysisControllerProvider(options).notifier).requestServerAnalysis().catchError((
+      Object e,
+    ) {
+      if (context.mounted) showSnackBar(context, e.toString(), type: SnackBarType.error);
+    });
+  }
+
   Future<void> _showAnalysisMenu(BuildContext context, WidgetRef ref) {
     final analysisState = ref.read(analysisControllerProvider(options)).requireValue;
     final evalPrefs = ref.watch(engineEvaluationPreferencesProvider);
@@ -506,6 +543,12 @@ class const _BottomBar({
           makeLabel: (context) => Text(context.l10n.flipBoard),
           onPressed: () => ref.read(analysisControllerProvider(options).notifier).toggleBoard(),
         ),
+        if (analysisState.isEngineAvailable(evalPrefs))
+          BottomSheetAction(
+            makeLabel: (context) => Text(context.l10n.goDeeper),
+            onPressed: () =>
+                ref.read(analysisControllerProvider(options).notifier).requestEval(goDeeper: true),
+          ),
         if (analysisState.isEngineAvailable(evalPrefs) && analysisState.canShowThreat)
           BottomSheetAction(
             makeLabel: (context) => Text(
@@ -521,15 +564,8 @@ class const _BottomBar({
             BottomSheetAction(
               makeLabel: (context) => Text(context.l10n.requestAComputerAnalysis),
               onPressed: () {
-                ref
-                    .read(analysisControllerProvider(options).notifier)
-                    .requestServerAnalysis()
-                    .catchError((Object e) {
-                      if (context.mounted) {
-                        showSnackBar(context, e.toString(), type: SnackBarType.error);
-                      }
-                    });
-                tabController.animateTo(2);
+                _requestAnalysis(context, ref);
+                _showAnalysisTab();
               },
             ),
         if (options case ArchivedGame())

@@ -4,6 +4,7 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -34,13 +35,10 @@ typedef AcplChartParams = ({
 class const AcplChart({required final AcplChartParams params, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final mainLineColor = Theme.of(context).colorScheme.secondary;
-    final brightness = Theme.of(context).brightness;
-    final white = Theme.of(context).colorScheme.surfaceContainerHighest;
-    final black = Theme.of(context).colorScheme.outline;
+    final mainLineColor = Theme.of(context).colorScheme.primary;
     // Note: below/above are inverted in fl_chart
-    final belowLineColor = brightness == .light ? white : black;
-    final aboveLineColor = brightness == .light ? black : white;
+    const belowLineColor = NightShift.whiteSide;
+    const aboveLineColor = NightShift.blackSide;
 
     final spots = params.acplChartData
         .mapIndexed((i, e) => FlSpot(i.toDouble(), e.winningChances(Side.white)))
@@ -81,8 +79,8 @@ class const AcplChart({required final AcplChartParams params, super.key}) extend
                         LineChartBarData(
                           spots: spots,
                           isCurved: false,
-                          barWidth: 1,
-                          color: mainLineColor.withValues(alpha: 0.7),
+                          barWidth: 0.5,
+                          color: mainLineColor,
                           aboveBarData: BarAreaData(
                             show: true,
                             color: aboveLineColor,
@@ -130,6 +128,7 @@ class const AcplChart({required final AcplChartParams params, super.key}) extend
       strokeWidth: 0.5,
       label: VerticalLineLabel(
         style: TextStyle(
+          fontFamily: Theme.of(context).textTheme.labelMedium?.fontFamily,
           fontSize: 10,
           color: Theme.of(context).textTheme.labelMedium?.color?.withValues(alpha: 0.3),
         ),

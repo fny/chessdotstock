@@ -26,13 +26,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileChessEngine => 'Satranç motoru';
 
   @override
-  String get mobileChooseCustomBackground => 'Özel bir arkaplan seçin';
-
-  @override
   String get mobileClearButton => 'Temizle';
-
-  @override
-  String get mobileCustomizeButton => 'Özelleştir';
 
   @override
   String get mobileNextMistake => 'Sonraki hata';
@@ -129,9 +123,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Tablebase, çevrimdışı kullanım için mevcut değil.';
-
-  @override
-  String get mobileTheme => 'Tema';
 
   @override
   String get preferencesDisplay => 'Görünüm';
@@ -256,16 +247,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get calculatingMoves => 'Hamleler hesaplanıyor...';
 
   @override
-  String get cloudAnalysis => 'Bulut analizi';
-
-  @override
   String get goDeeper => 'Daha derine in';
 
   @override
   String get showThreat => 'Tehdidi göster';
-
-  @override
-  String get toggleLocalEvaluation => 'Yerel analizi aç/kapat';
 
   @override
   String get promoteVariation => 'Bu varyanttan devam et';
@@ -341,6 +326,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get multipleLines => 'Çoklu varyantlar';
+
+  @override
+  String get search => 'Ara';
 
   @override
   String get searchTime => 'Arama süresi';
@@ -844,13 +832,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appTitle => 'Chess.com oyunlarını Stockfish ile analiz et';
 
   @override
-  String get appRunsOnDevice => 'Cihazında çalışır';
+  String get appNoLoginRequired => 'Giriş yapmak gerekmez.';
 
   @override
-  String get appUsername => 'Chess.com kullanıcı adı';
+  String get appUsername => 'Herhangi bir Chess.com kullanıcı adı';
 
   @override
   String get appLoadGames => 'Oyunları yükle';
+
+  @override
+  String get appExamples => 'Örnekler';
 
   @override
   String get appUsernameRules => 'Kullanıcı adında yalnızca harf, rakam, - ve _ bulunur.';
@@ -887,6 +878,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Yeni oyunların görünmesi bir saat veya daha uzun sürebilir.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com en yeni oyunları henüz yayınlamadı.';
+
+  @override
   String get appAllGamesShown => 'Oyunların tamamı bu kadar.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Bu oyunu analiz et';
+
+  @override
+  String get appAnalyze => 'Analiz';
 
   @override
   String get appCancelAnalysis => 'Analizi iptal et';
@@ -941,18 +941,13 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Yeniden analiz et: $param';
-  }
+  String get appReanalyze => 'Yeniden analiz et';
 
   @override
   String get appChangeStrength => 'Analiz gücünü değiştir';
 
   @override
-  String get appGetLichessAnalysis => 'Analizi Lichess\'ten al';
-
-  @override
-  String get appAnalysisStrength => 'Analiz gücü';
+  String get appGameAnalysis => 'Oyun analizi';
 
   @override
   String get appLevelQuick => 'Hızlı';
@@ -1033,44 +1028,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Bilinen açılışların derin değerlendirmelerini hesaplamak yerine lichess.org\'dan alır.';
 
   @override
-  String get appImportQuestion => 'Bu oyun Lichess\'e aktarılsın mı?';
-
-  @override
-  String get appImportInfo => 'Lichess oyunu kendi sunucularında analiz edebilir, ancak bir kopyasına ihtiyaç duyar. Kopyanın adresine sahip olan herkes onu görebilir ve kopya silinemez.';
-
-  @override
-  String get appImport => 'İçe aktar';
-
-  @override
-  String get appLichessAnalysisReceived => 'Bu artık Lichess\'in analizi.';
-
-  @override
-  String get appNotAnalyzedYet => 'Henüz analiz edilmedi';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Oyunu Lichess\'te aç, giriş yap ve “$param” seçeneğine dokun. Bittiğinde geri dön ve analizi yeniden al.';
-  }
-
-  @override
-  String get appOpenLichess => 'Lichess\'i aç';
-
-  @override
-  String get appLichessTooManyRequests => 'Lichess\'e çok fazla istek gönderildi. Bir dakika sonra yeniden dene.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess isteği reddetti ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess\'e ulaşılamadı.';
-
-  @override
   String get appAnalysis => 'Analiz';
 
   @override
-  String get appBoardEngine => 'Analiz tahtasının motoru';
+  String get appLiveEngine => 'Canlı motor';
+
+  @override
+  String get appEngineLive => 'Canlı';
+
+  @override
+  String get appEngineOffline => 'Kapalı';
 
   @override
   String get appAppearance => 'Görünüm';
@@ -1189,4 +1156,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appTime => 'Süre';
+
+  @override
+  String get appHomeScreen => 'Ana Ekran';
+
+  @override
+  String get appClearAll => 'Tümünü Temizle';
+
+  @override
+  String get appBoardTheme => 'Tahta Teması';
 }

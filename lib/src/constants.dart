@@ -60,3 +60,9 @@ const kMaterialPopupMenuMaxWidth = 500.0;
 
 /// The threshold to detect screens with a small remaining height minus board.
 const kSmallHeightMinusBoard = 200;
+
+/// Whether the app asks Lichess for the evaluations that it stores ("cloud"), on the analysis
+/// board and in the analysis of a game. Off as a test: everything is computed on the device.
+///
+/// Not a constant: the tests of the code that uses the cloud turn it on.
+bool lichessCloudEnabled = false;

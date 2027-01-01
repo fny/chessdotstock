@@ -26,13 +26,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileChessEngine => 'Mesin catur';
 
   @override
-  String get mobileChooseCustomBackground => 'Pilih latar belakang kustom';
-
-  @override
   String get mobileClearButton => 'Hapus';
-
-  @override
-  String get mobileCustomizeButton => 'Sesuaikan';
 
   @override
   String get mobileNextMistake => 'Kesalahan berikutnya';
@@ -129,9 +123,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'Tablebase tidak tersedia saat offline.';
-
-  @override
-  String get mobileTheme => 'Tema';
 
   @override
   String get preferencesDisplay => 'Tampilan';
@@ -256,16 +247,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get calculatingMoves => 'Menghitung langkah...';
 
   @override
-  String get cloudAnalysis => 'Analisis cloud';
-
-  @override
   String get goDeeper => 'Lihat lebih detail';
 
   @override
   String get showThreat => 'Tunjukkan ancaman';
-
-  @override
-  String get toggleLocalEvaluation => 'Ganti evaluasi lokal';
 
   @override
   String get promoteVariation => 'Variasi promosi';
@@ -341,6 +326,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get multipleLines => 'Beberapa variasi';
+
+  @override
+  String get search => 'Pencarian';
 
   @override
   String get searchTime => 'Waktu pencarian';
@@ -828,13 +816,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get appTitle => 'Analisis partai Chess.com dengan Stockfish';
 
   @override
-  String get appRunsOnDevice => 'Berjalan di perangkat Anda';
+  String get appNoLoginRequired => 'Tidak perlu login.';
 
   @override
-  String get appUsername => 'Nama pengguna Chess.com';
+  String get appUsername => 'Nama pengguna Chess.com mana pun';
 
   @override
   String get appLoadGames => 'Muat partai';
+
+  @override
+  String get appExamples => 'Contoh';
 
   @override
   String get appUsernameRules => 'Nama pengguna hanya berisi huruf, angka, - dan _.';
@@ -871,6 +862,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Permainan baru bisa butuh satu jam atau lebih untuk muncul.';
+
+  @override
+  String get appNewerGamesNotPublished => 'Chess.com belum menerbitkan permainan terbaru.';
+
+  @override
   String get appAllGamesShown => 'Ini semua partainya.';
 
   @override
@@ -890,6 +887,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Analisis partai ini';
+
+  @override
+  String get appAnalyze => 'Analisis';
 
   @override
   String get appCancelAnalysis => 'Batalkan analisis';
@@ -925,18 +925,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Analisis lagi: $param';
-  }
+  String get appReanalyze => 'Analisis lagi';
 
   @override
   String get appChangeStrength => 'Ubah kekuatan analisis';
 
   @override
-  String get appGetLichessAnalysis => 'Ambil analisis dari Lichess';
-
-  @override
-  String get appAnalysisStrength => 'Kekuatan analisis';
+  String get appGameAnalysis => 'Analisis permainan';
 
   @override
   String get appLevelQuick => 'Cepat';
@@ -1017,44 +1012,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Mengambil evaluasi mendalam untuk pembukaan yang dikenal dari lichess.org alih-alih menghitungnya.';
 
   @override
-  String get appImportQuestion => 'Impor partai ini ke Lichess?';
-
-  @override
-  String get appImportInfo => 'Lichess dapat menganalisis partai di servernya, tetapi memerlukan salinannya. Siapa pun yang memiliki alamat salinan itu dapat melihatnya, dan salinan itu tidak dapat dihapus.';
-
-  @override
-  String get appImport => 'Impor';
-
-  @override
-  String get appLichessAnalysisReceived => 'Ini sekarang analisis dari Lichess.';
-
-  @override
-  String get appNotAnalyzedYet => 'Belum dianalisis';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Buka partai di Lichess, masuk, lalu ketuk “$param”. Setelah selesai, kembali ke sini dan ambil analisisnya lagi.';
-  }
-
-  @override
-  String get appOpenLichess => 'Buka Lichess';
-
-  @override
-  String get appLichessTooManyRequests => 'Terlalu banyak permintaan ke Lichess. Coba lagi dalam satu menit.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'Lichess menolak permintaan ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'Lichess tidak dapat dijangkau.';
-
-  @override
   String get appAnalysis => 'Analisis';
 
   @override
-  String get appBoardEngine => 'Mesin papan analisis';
+  String get appLiveEngine => 'Mesin langsung';
+
+  @override
+  String get appEngineLive => 'Langsung';
+
+  @override
+  String get appEngineOffline => 'Mati';
 
   @override
   String get appAppearance => 'Tampilan';
@@ -1173,4 +1140,13 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appTime => 'Waktu';
+
+  @override
+  String get appHomeScreen => 'Layar Utama';
+
+  @override
+  String get appClearAll => 'Hapus Semua';
+
+  @override
+  String get appBoardTheme => 'Tema Papan';
 }

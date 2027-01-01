@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/service/weights_service.dart';
+import 'package:lichess_mobile/src/styles/night_shift.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/engine_settings_widget.dart';
@@ -76,104 +77,115 @@ class _EngineSettingsScreenState() extends ConsumerState<EngineSettingsScreen> {
   Widget build(BuildContext context) {
     final prefs = ref.watch(engineEvaluationPreferencesProvider);
 
-    return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.mobileChessEngine)),
-      body: ListView(
-        children: [
-          if (_hasVerifiedNNUEFile == null)
-            Shimmer(
-              child: ShimmerLoading(isLoading: true, child: ListSection.loading(itemsNumber: 2)),
-            )
-          else
-            ListSection(
-              children: [
-                SettingsListTile(
-                  settingsLabel: Text(context.l10n.mobileChessEngine),
-                  // The check tells apart the net that is on disk from the one still to download:
-                  // it only means something for the latest engine, the light one ships with the app.
-                  settingsValue: prefs.enginePref == .sfLatest && _hasVerifiedNNUEFile == true
-                      ? '${prefs.enginePref.label} \u2713'
-                      : prefs.enginePref.label,
-                  onTap: () {
-                    showChoicePicker<ChessEnginePref>(
-                      context,
-                      choices: ChessEnginePref.values,
-                      selectedItem: prefs.enginePref,
-                      labelBuilder: (engine) => Text(engine.label),
-                      onSelectedItemChanged: (engine) async {
-                        await ref
-                            .read(engineEvaluationPreferencesProvider.notifier)
-                            .setEvaluationFunction(engine);
-                        if (engine == .sfLatest && _hasVerifiedNNUEFile == false) _startDownload();
+    return Theme(
+      data: NightShift.themeOf(context),
+      child: Builder(
+        builder: (context) => PlatformScaffold(
+          appBar: PlatformAppBar(title: Text(context.l10n.appLiveEngine)),
+          body: ListView(
+            children: [
+              if (_hasVerifiedNNUEFile == null)
+                Shimmer(
+                  child: ShimmerLoading(
+                    isLoading: true,
+                    child: ListSection.loading(itemsNumber: 2),
+                  ),
+                )
+              else
+                ListSection(
+                  children: [
+                    SettingsListTile(
+                      settingsLabel: Text(context.l10n.mobileChessEngine),
+                      // The check tells apart the net that is on disk from the one still to download:
+                      // it only means something for the latest engine, the light one ships with the app.
+                      settingsValue: prefs.enginePref == .sfLatest && _hasVerifiedNNUEFile == true
+                          ? '${prefs.enginePref.label} \u2713'
+                          : prefs.enginePref.label,
+                      onTap: () {
+                        showChoicePicker<ChessEnginePref>(
+                          context,
+                          choices: ChessEnginePref.values,
+                          selectedItem: prefs.enginePref,
+                          labelBuilder: (engine) => Text(engine.label),
+                          onSelectedItemChanged: (engine) async {
+                            await ref
+                                .read(engineEvaluationPreferencesProvider.notifier)
+                                .setEvaluationFunction(engine);
+                            if (engine == .sfLatest && _hasVerifiedNNUEFile == false) {
+                              _startDownload();
+                            }
+                          },
+                        );
                       },
-                    );
-                  },
-                ),
-                if (prefs.enginePref == ChessEnginePref.sfLatest && _hasVerifiedNNUEFile == false)
-                  LoadingButtonBuilder(
-                    initialFuture: _downloadNNUEFileFuture,
-                    fetchData: () => ref
-                        .read(stockfishNnueServiceProvider)
-                        .downloadNNUEFile(inBackground: false),
-                    builder: (context, isLoading, fetchData) {
-                      return ListTile(
-                        trailing: isLoading
-                            ? AnimatedBuilder(
-                                animation: _downloadProgress,
-                                builder: (_, _) {
-                                  final progress = _downloadProgress.value;
-                                  return CircularProgressIndicator(
-                                    value: progress > 0.0 ? progress : null,
-                                  );
-                                },
-                              )
-                            : const Icon(Icons.download),
-                        title: Text(
-                          isLoading
-                              ? context.l10n.appDownloadingNnue
-                              : context.l10n.appDownloadNnue,
-                        ),
-                        subtitle: const Text(nnueDownloadSizeMB),
-                        enabled: !isLoading,
-                        onTap: () async {
-                          final downloaded = await fetchData();
-                          if (context.mounted && downloaded) {
-                            setState(() {
-                              _hasVerifiedNNUEFile = true;
-                              _hasUnusableNNUEFiles = false;
-                            });
-                          }
+                    ),
+                    if (prefs.enginePref == ChessEnginePref.sfLatest &&
+                        _hasVerifiedNNUEFile == false)
+                      LoadingButtonBuilder(
+                        initialFuture: _downloadNNUEFileFuture,
+                        fetchData: () => ref
+                            .read(stockfishNnueServiceProvider)
+                            .downloadNNUEFile(inBackground: false),
+                        builder: (context, isLoading, fetchData) {
+                          return ListTile(
+                            trailing: isLoading
+                                ? AnimatedBuilder(
+                                    animation: _downloadProgress,
+                                    builder: (_, _) {
+                                      final progress = _downloadProgress.value;
+                                      return CircularProgressIndicator(
+                                        value: progress > 0.0 ? progress : null,
+                                      );
+                                    },
+                                  )
+                                : const Icon(Icons.download),
+                            title: Text(
+                              isLoading
+                                  ? context.l10n.appDownloadingNnue
+                                  : context.l10n.appDownloadNnue,
+                            ),
+                            subtitle: const Text(nnueDownloadSizeMB),
+                            enabled: !isLoading,
+                            onTap: () async {
+                              final downloaded = await fetchData();
+                              if (context.mounted && downloaded) {
+                                setState(() {
+                                  _hasVerifiedNNUEFile = true;
+                                  _hasUnusableNNUEFiles = false;
+                                });
+                              }
+                            },
+                          );
                         },
-                      );
-                    },
-                  ),
-                if (_hasVerifiedNNUEFile == false && _hasUnusableNNUEFiles)
-                  ListTile(
-                    trailing: const Icon(Icons.delete),
-                    title: Text(context.l10n.appDeleteNnue),
-                    subtitle: Text(context.l10n.appDeleteNnueInfo),
-                    onTap: () async {
-                      await ref.read(stockfishNnueServiceProvider).deleteNNUEFiles();
-                      if (!mounted) return;
-                      setState(() {
-                        _hasUnusableNNUEFiles = false;
-                      });
-                    },
-                  ),
-              ],
-            ),
-          EngineSettingsWidget(
-            onSetEngineSearchTime: (value) {
-              ref.read(engineEvaluationPreferencesProvider.notifier).setEngineSearchTime(value);
-            },
-            onSetEngineCores: (value) {
-              ref.read(engineEvaluationPreferencesProvider.notifier).setEngineCores(value);
-            },
-            onSetNumEvalLines: (value) {
-              ref.read(engineEvaluationPreferencesProvider.notifier).setNumEvalLines(value);
-            },
+                      ),
+                    if (_hasVerifiedNNUEFile == false && _hasUnusableNNUEFiles)
+                      ListTile(
+                        trailing: const Icon(Icons.delete),
+                        title: Text(context.l10n.appDeleteNnue),
+                        subtitle: Text(context.l10n.appDeleteNnueInfo),
+                        onTap: () async {
+                          await ref.read(stockfishNnueServiceProvider).deleteNNUEFiles();
+                          if (!mounted) return;
+                          setState(() {
+                            _hasUnusableNNUEFiles = false;
+                          });
+                        },
+                      ),
+                  ],
+                ),
+              EngineSettingsWidget(
+                onSetEngineSearchTime: (value) {
+                  ref.read(engineEvaluationPreferencesProvider.notifier).setEngineSearchTime(value);
+                },
+                onSetEngineCores: (value) {
+                  ref.read(engineEvaluationPreferencesProvider.notifier).setEngineCores(value);
+                },
+                onSetNumEvalLines: (value) {
+                  ref.read(engineEvaluationPreferencesProvider.notifier).setNumEvalLines(value);
+                },
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

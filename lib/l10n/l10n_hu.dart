@@ -26,13 +26,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileChessEngine => 'Sakkmotor';
 
   @override
-  String get mobileChooseCustomBackground => 'Egyéni háttér választása';
-
-  @override
   String get mobileClearButton => 'Törlés';
-
-  @override
-  String get mobileCustomizeButton => 'Testreszabás';
 
   @override
   String get mobileNextMistake => 'Következő hiba';
@@ -129,9 +123,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileTablebaseOffline => 'A végjáték-adatbázis offline nem érhető el.';
-
-  @override
-  String get mobileTheme => 'Megjelenés';
 
   @override
   String get preferencesDisplay => 'Megjelenés';
@@ -256,16 +247,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get calculatingMoves => 'Lépések kiszámítása...';
 
   @override
-  String get cloudAnalysis => 'Elemzés felhőben';
-
-  @override
   String get goDeeper => 'Mélyebben';
 
   @override
   String get showThreat => 'Fenyegetés mutatása';
-
-  @override
-  String get toggleLocalEvaluation => 'Helyi elemzés bekapcsolása';
 
   @override
   String get promoteVariation => 'Változat feljebb léptetése';
@@ -341,6 +326,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get multipleLines => 'Több változat';
+
+  @override
+  String get search => 'Keresés';
 
   @override
   String get searchTime => 'Keresési idő';
@@ -844,13 +832,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appTitle => 'Chess.com-játszmák elemzése a Stockfish motorral';
 
   @override
-  String get appRunsOnDevice => 'Az eszközödön fut';
+  String get appNoLoginRequired => 'Nincs szükség bejelentkezésre.';
 
   @override
-  String get appUsername => 'Chess.com-felhasználónév';
+  String get appUsername => 'Bármely Chess.com-felhasználónév';
 
   @override
   String get appLoadGames => 'Játszmák betöltése';
+
+  @override
+  String get appExamples => 'Példák';
 
   @override
   String get appUsernameRules => 'A felhasználónév csak betűket, számjegyeket, - és _ jelet tartalmaz.';
@@ -887,6 +878,12 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get appLastUpdateNotice => 'Az új játszmák megjelenése egy óráig vagy tovább is tarthat.';
+
+  @override
+  String get appNewerGamesNotPublished => 'A Chess.com még nem tette közzé a legújabb játszmákat.';
+
+  @override
   String get appAllGamesShown => 'Ez az összes játszma.';
 
   @override
@@ -906,6 +903,9 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appAnalyzeGame => 'Játszma elemzése';
+
+  @override
+  String get appAnalyze => 'Elemzés';
 
   @override
   String get appCancelAnalysis => 'Elemzés megszakítása';
@@ -941,18 +941,13 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String appAnalyzeAgain(String param) {
-    return 'Újraelemzés: $param';
-  }
+  String get appReanalyze => 'Újraelemzés';
 
   @override
   String get appChangeStrength => 'Elemzés erősségének módosítása';
 
   @override
-  String get appGetLichessAnalysis => 'Elemzés lekérése a Lichess oldalról';
-
-  @override
-  String get appAnalysisStrength => 'Elemzés erőssége';
+  String get appGameAnalysis => 'Játszmaelemzés';
 
   @override
   String get appLevelQuick => 'Gyors';
@@ -1033,44 +1028,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appUseLichessCloudInfo => 'Az ismert megnyitások mély értékeléseit a lichess.org oldalról veszi át, ahelyett hogy kiszámolná őket.';
 
   @override
-  String get appImportQuestion => 'Importálod ezt a játszmát a Lichess oldalra?';
-
-  @override
-  String get appImportInfo => 'A Lichess a saját szerverein elemezheti a játszmát, de szüksége van egy másolatra. Bárki láthatja, aki ismeri a másolat címét, és nem törölhető.';
-
-  @override
-  String get appImport => 'Importálás';
-
-  @override
-  String get appLichessAnalysisReceived => 'Ez most már a Lichess elemzése.';
-
-  @override
-  String get appNotAnalyzedYet => 'Még nincs elemezve';
-
-  @override
-  String appNotAnalyzedYetInfo(String param) {
-    return 'Nyisd meg a játszmát a Lichess oldalon, jelentkezz be, és koppints erre: „$param”. Ha elkészült, térj vissza, és kérd le újra az elemzést.';
-  }
-
-  @override
-  String get appOpenLichess => 'Lichess megnyitása';
-
-  @override
-  String get appLichessTooManyRequests => 'Túl sok kérés a Lichess felé. Próbáld újra egy perc múlva.';
-
-  @override
-  String appLichessRefused(String param) {
-    return 'A Lichess elutasította a kérést ($param).';
-  }
-
-  @override
-  String get appLichessUnreachable => 'A Lichess nem érhető el.';
-
-  @override
   String get appAnalysis => 'Elemzés';
 
   @override
-  String get appBoardEngine => 'Az elemzőtábla motorja';
+  String get appLiveEngine => 'Élő motor';
+
+  @override
+  String get appEngineLive => 'Élő';
+
+  @override
+  String get appEngineOffline => 'Ki';
 
   @override
   String get appAppearance => 'Kinézet';
@@ -1189,4 +1156,13 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get appTime => 'Idő';
+
+  @override
+  String get appHomeScreen => 'Kezdőképernyő';
+
+  @override
+  String get appClearAll => 'Összes törlése';
+
+  @override
+  String get appBoardTheme => 'Tábla témája';
 }

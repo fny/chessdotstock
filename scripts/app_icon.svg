@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- The icon of the app: a bishop that is a fish, on a pawn, on four squares of a chessboard. -->
+  <rect width="400" height="400" fill="#2F2E2A"/>
+  <path d="M200 0h200v200H200z M0 200h200v200H0z" fill="#3A3935"/>
+  <!-- The piece takes 81.5% of the height, in the middle. -->
+  <g transform="translate(200 200) scale(1.09) translate(-200 -192.5)">
+  <!-- The base: the body of a pawn, like a bell, lit from the top left. -->
+  <g transform="translate(200 342) scale(0.1953125) translate(0 -1672)">
+    <clipPath id="base"><path d="M138 960V1010C150 1160 270 1240 370 1325C450 1395 478 1480 478 1570C440 1650 200 1672 0 1672C-200 1672 -440 1650 -478 1570C-478 1480 -450 1395 -370 1325C-270 1240 -150 1160 -138 1010V960Z"/></clipPath>
+    <g clip-path="url(#base)">
+      <rect x="-600" y="900" width="1200" height="800" fill="#7BB35A"/>
+      <path d="M-1024 1075H-150C-40 1075 60 1100 45 1190C40 1330 30 1525 -170 1525H-1024Z" fill="#A9DC6B"/>
+    </g>
+  </g>
+  <!-- The collar and the fish. -->
+  <g transform="translate(0 -12)">
+    <rect x="153" y="219" width="94" height="22" rx="11" fill="#7BB35A"/>
+    <path d="M164 219H222Q231 219 231 228H153Q155 219 164 219Z" fill="#A9DC6B"/>
+    <path d="M237 168C263 153 278 134 300 132L289 167L303 198Q271 202 238 185Z" fill="#7BB35A"/>
+    <path d="M263 170 290 146 281 170 292 187Z" fill="#C8F490"/>
+    <defs>
+    <mask id="cut-a6" maskUnits="userSpaceOnUse" x="70" y="35" width="260" height="230">
+    <rect x="70" y="35" width="260" height="230" fill="white"/>
+    <path d="M233 92 198 136" fill="none" stroke="black" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    </mask>
+    </defs>
+    <g mask="url(#cut-a6)">
+    <path d="M200 55C218 81 257 115 257 157C257 196 234 224 200 224C167 224 143 196 143 160C143 121 179 84 200 55Z" fill="#A9DC6B"/>
+    <path d="M200 55C218 81 257 115 257 157C257 196 234 224 200 224Q170 224 152 196C184 209 222 185 229 155Q241 112 200 55Z" fill="#7BB35A"/>
+    <path d="M173 113Q180 95 192 85" fill="none" stroke="#C8F490" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="171" cy="153" r="13" fill="#C8F490"/>
+    <circle cx="171" cy="153" r="9" fill="#26221F"/>
+    <circle cx="169" cy="150" r="2.5" fill="#C8F490"/>
+    <path d="M191 159Q205 181 188 201" fill="none" stroke="#7BB35A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M210 171Q230 156 241 168Q232 189 213 194Z" fill="#C8F490"/>
+    <path d="M147 178Q157 183 166 178" fill="none" stroke="#26221F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+</svg>

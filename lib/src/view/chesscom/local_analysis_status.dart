@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors, CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/chesscom/precompute_preferences.dart';
 import 'package:lichess_mobile/src/model/chesscom/stored_analyses.dart';
@@ -6,9 +7,81 @@ import 'package:lichess_mobile/src/model/game/game_repository_providers.dart';
 import 'package:lichess_mobile/src/service/local_analysis_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/chesscom/lichess_server_analysis.dart';
 import 'package:lichess_mobile/src/view/chesscom/precompute_settings_screen.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Asks for the strength of a new analysis of the game [gameId], which replaces the one it has, and
+/// starts it. [onStarted] is called once a strength is chosen.
+///
+/// The strength that is chosen becomes the one of the settings.
+Future<void> showAnalysisStrengthSheet(
+  BuildContext context,
+  WidgetRef ref,
+  GameId gameId, {
+  VoidCallback? onStarted,
+}) {
+  final prefs = ref.read(precomputePreferencesProvider);
+  final current = prefs.strength;
+  // What the analysis of the game was made with, as it is stored: `1M nodes per position`.
+  final usedLimit = switch (ref.read(storedAnalysesProvider).value?[gameId]?.engine) {
+    final engine? when engine.contains(', ') => engine.substring(engine.indexOf(', ') + 2),
+    _ => null,
+  };
+  final limits = {
+    for (final strength in PrecomputeStrength.values)
+      if (strength != .custom || current == .custom)
+        strength: prefs.copyWith(strength: strength).limitDescription,
+  };
+  // Without an analysis, the strength of the settings is the one to stand out.
+  final marked = usedLimit == null
+      ? current
+      : limits.keys.where((strength) => limits[strength] == usedLimit).firstOrNull;
+  return showAdaptiveActionSheet<void>(
+    context: context,
+    title: Text(usedLimit != null ? context.l10n.appReanalyze : context.l10n.appAnalyzeGame),
+    actions: [
+      for (final MapEntry(key: strength, value: limit) in limits.entries)
+        BottomSheetAction(
+          makeLabel: (context) => Column(
+            mainAxisSize: .min,
+            children: [
+              Row(
+                mainAxisSize: .min,
+                spacing: 6.0,
+                children: [
+                  Text(strength.label(context.l10n)),
+                  // The strength of the analysis that the game has.
+                  if (usedLimit != null && strength == marked)
+                    const Icon(CupertinoIcons.checkmark_alt, size: 18),
+                ],
+              ),
+              Text(
+                limitDescriptionLabel(context.l10n, limit),
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: .w400,
+                  color: CupertinoColors.secondaryLabel.resolveFrom(context),
+                ),
+              ),
+            ],
+          ),
+          isDefaultAction: strength == marked,
+          onPressed: () async {
+            final service = ref.read(localAnalysisServiceProvider.notifier);
+            onStarted?.call();
+            await ref.read(precomputePreferencesProvider.notifier).setStrength(strength);
+            // A run with another strength gives way.
+            service.cancel(gameId);
+            // The moves are shown without the old analysis before the new one comes in.
+            await ref.read(storedAnalysesProvider.notifier).remove(gameId);
+            await ref.read(archivedGameProvider(gameId).future);
+            service.analyseNow(gameId);
+          },
+        ),
+    ],
+  );
+}
 
 /// The state of the analysis of the game [gameId], which is not on lichess.org, and what can be
 /// done about it.
@@ -97,13 +170,8 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
             ),
             TextButton(
               style: linkStyle,
-              onPressed: () async {
-                // The moves are shown without the old analysis before the new one comes in.
-                await ref.read(storedAnalysesProvider.notifier).remove(gameId);
-                await ref.read(archivedGameProvider(gameId).future);
-                service.analyseNow(gameId);
-              },
-              child: Text(context.l10n.appAnalyzeAgain(prefs.strength.label(context.l10n))),
+              onPressed: () => showAnalysisStrengthSheet(context, ref, gameId),
+              child: Text(context.l10n.appReanalyze),
             ),
           ] else ...[
             FilledButton.tonal(
@@ -119,12 +187,6 @@ class const LocalAnalysisStatus({required final GameId gameId, super.key}) exten
               onPressed: () => Navigator.of(context).push(PrecomputeSettingsScreen.buildRoute()),
               child: Text(context.l10n.appChangeStrength),
             ),
-          const SizedBox(height: 12.0),
-          TextButton(
-            style: linkStyle,
-            onPressed: () => getLichessServerAnalysis(context, ref, gameId),
-            child: Text(context.l10n.appGetLichessAnalysis),
-          ),
         ],
       ),
     );
