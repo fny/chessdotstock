@@ -53,13 +53,13 @@ void main() {
 
     expect([for (final call in calls) call.method], ['start', 'update', 'stop']);
     expect(arguments(calls[0]), {
-      'title': 'Game Analysis',
-      'subtitle': 'Analyzing game 1 of 1',
+      'title': 'Analyzing game 1 of 1',
+      'subtitle': '',
       'fraction': 0.0,
     });
     expect(arguments(calls[1]), {
-      'title': 'Game Analysis',
-      'subtitle': 'Analyzing position 20 of 80',
+      'title': 'Analyzing position 20 of 80',
+      'subtitle': '',
       'fraction': 0.25,
     });
     expect(arguments(calls[2]), {'success': true});
@@ -77,8 +77,8 @@ void main() {
     await pumpEventQueue();
 
     expect(arguments(calls.single), {
-      'title': 'Game Analysis',
-      'subtitle': 'Analyzing game 2 of 4',
+      'title': 'Analyzing game 2 of 4',
+      'subtitle': '',
       'fraction': 0.375,
     });
   });

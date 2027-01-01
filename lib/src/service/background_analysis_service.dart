@@ -64,10 +64,11 @@ class BackgroundAnalysisService(final Ref _ref) {
     final total = state.total < 1 ? 1 : state.total;
     final fraction = ((state.current - 1 + (running?.fraction ?? 0)) / total).clamp(0.0, 1.0);
     _invoke(method, {
-      'title': l10n.appGameAnalysis,
-      'subtitle': total > 1 || running == null || running.total == 0
+      // One line is enough: the system shows the icon of the app next to it.
+      'title': total > 1 || running == null || running.total == 0
           ? l10n.appAnalyzingGame('${state.current.clamp(1, total)}', '$total')
           : l10n.appAnalyzingPosition('${running.done}', '${running.total}'),
+      'subtitle': '',
       'fraction': fraction,
     });
   }
