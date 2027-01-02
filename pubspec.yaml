@@ -2,7 +2,7 @@ name: lichess_mobile
 description: Chess.com game analysis with the Lichess analysis board and Stockfish 19
 publish_to: "none"
 
-version: 0.1.0+16
+version: 0.1.0+17
 
 environment:
   sdk: ^3.14.2
