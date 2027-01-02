@@ -205,7 +205,6 @@
   "victory": "Győzelem",
   "defeat": "Vereség",
   "appTitle": "Chess.com-játszmák elemzése a Stockfish motorral",
-  "appNoLoginRequired": "Nincs szükség bejelentkezésre.",
   "appUsername": "Bármely Chess.com-felhasználónév",
   "appLoadGames": "Játszmák betöltése",
   "appExamples": "Példák",

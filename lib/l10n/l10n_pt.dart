@@ -832,9 +832,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get appTitle => 'Analise partidas do Chess.com com o Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Não é necessário iniciar sessão.';
-
-  @override
   String get appUsername => 'Qualquer nome de utilizador do Chess.com';
 
   @override
@@ -1993,9 +1990,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get appTitle => 'Analise partidas do Chess.com com o Stockfish';
-
-  @override
-  String get appNoLoginRequired => 'Não é necessário fazer login.';
 
   @override
   String get appUsername => 'Qualquer nome de usuário do Chess.com';

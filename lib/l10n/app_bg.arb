@@ -209,7 +209,6 @@
   "victory": "Победа",
   "defeat": "Загуба",
   "appTitle": "Анализирайте партии от Chess.com със Stockfish",
-  "appNoLoginRequired": "Не е необходим вход.",
   "appUsername": "Произволно потребителско име в Chess.com",
   "appLoadGames": "Зареждане на партиите",
   "appExamples": "Примери",

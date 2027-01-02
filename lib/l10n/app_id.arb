@@ -219,7 +219,6 @@
   "victory": "Berhasil",
   "defeat": "Kalah",
   "appTitle": "Analisis partai Chess.com dengan Stockfish",
-  "appNoLoginRequired": "Tidak perlu login.",
   "appUsername": "Nama pengguna Chess.com mana pun",
   "appLoadGames": "Muat partai",
   "appExamples": "Contoh",

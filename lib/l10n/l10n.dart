@@ -1566,12 +1566,6 @@ abstract class AppLocalizations {
   /// **'Analyze Chess.com Games with Stockfish'**
   String get appTitle;
 
-  /// No description provided for @appNoLoginRequired.
-  ///
-  /// In en, this message translates to:
-  /// **'No login required.'**
-  String get appNoLoginRequired;
-
   /// No description provided for @appUsername.
   ///
   /// In en, this message translates to:

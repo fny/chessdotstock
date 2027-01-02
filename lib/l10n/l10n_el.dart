@@ -832,9 +832,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get appTitle => 'Ανάλυση παρτίδων του Chess.com με το Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Δεν απαιτείται σύνδεση.';
-
-  @override
   String get appUsername => 'Οποιοδήποτε όνομα χρήστη στο Chess.com';
 
   @override

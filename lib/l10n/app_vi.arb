@@ -227,7 +227,6 @@
   "victory": "Chiến thắng",
   "defeat": "Thua",
   "appTitle": "Phân tích ván cờ Chess.com bằng Stockfish",
-  "appNoLoginRequired": "Không cần đăng nhập.",
   "appUsername": "Bất kỳ tên người dùng Chess.com nào",
   "appLoadGames": "Tải ván cờ",
   "appExamples": "Ví dụ",

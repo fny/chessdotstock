@@ -228,7 +228,6 @@
   "victory": "أحسنت!",
   "defeat": "هزيمة",
   "appTitle": "حلّل مباريات Chess.com باستخدام Stockfish",
-  "appNoLoginRequired": "لا حاجة لتسجيل الدخول.",
   "appUsername": "أي اسم مستخدم على Chess.com",
   "appLoadGames": "تحميل المباريات",
   "appExamples": "أمثلة",

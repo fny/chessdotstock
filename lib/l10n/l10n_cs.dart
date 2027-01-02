@@ -864,9 +864,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appTitle => 'Analyzujte partie z Chess.com se Stockfishem';
 
   @override
-  String get appNoLoginRequired => 'Bez přihlášení.';
-
-  @override
   String get appUsername => 'Libovolné uživatelské jméno na Chess.com';
 
   @override

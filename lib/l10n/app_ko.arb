@@ -228,7 +228,6 @@
   "victory": "승리",
   "defeat": "패배",
   "appTitle": "Stockfish로 Chess.com 대국 분석",
-  "appNoLoginRequired": "로그인이 필요 없습니다.",
   "appUsername": "아무 Chess.com 사용자 이름",
   "appLoadGames": "대국 불러오기",
   "appExamples": "예시",

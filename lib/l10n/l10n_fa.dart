@@ -832,9 +832,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get appTitle => 'تحلیل بازی‌های Chess.com با Stockfish';
 
   @override
-  String get appNoLoginRequired => 'نیازی به ورود نیست.';
-
-  @override
   String get appUsername => 'هر نام کاربری Chess.com';
 
   @override

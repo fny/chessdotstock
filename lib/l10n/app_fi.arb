@@ -228,7 +228,6 @@
   "victory": "Voitto",
   "defeat": "Tappio",
   "appTitle": "Analysoi Chess.com-pelejä Stockfishilla",
-  "appNoLoginRequired": "Kirjautumista ei tarvita.",
   "appUsername": "Mikä tahansa Chess.com-käyttäjänimi",
   "appLoadGames": "Lataa pelit",
   "appExamples": "Esimerkkejä",

@@ -228,7 +228,6 @@
   "victory": "Overwinning",
   "defeat": "Nederlaag",
   "appTitle": "Analyseer partijen van Chess.com met Stockfish",
-  "appNoLoginRequired": "Inloggen is niet nodig.",
   "appUsername": "Elke gebruikersnaam op Chess.com",
   "appLoadGames": "Partijen laden",
   "appExamples": "Voorbeelden",

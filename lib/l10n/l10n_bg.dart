@@ -832,9 +832,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get appTitle => 'Анализирайте партии от Chess.com със Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Не е необходим вход.';
-
-  @override
   String get appUsername => 'Произволно потребителско име в Chess.com';
 
   @override

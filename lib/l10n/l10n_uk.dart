@@ -864,9 +864,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appTitle => 'Аналіз партій Chess.com зі Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Вхід не потрібен.';
-
-  @override
   String get appUsername => 'Будь-яке ім\'я користувача на Chess.com';
 
   @override

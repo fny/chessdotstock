@@ -848,9 +848,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get appTitle => 'Analizează partidele de pe Chess.com cu Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Nu este nevoie de autentificare.';
-
-  @override
   String get appUsername => 'Orice nume de utilizator Chess.com';
 
   @override

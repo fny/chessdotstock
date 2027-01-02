@@ -228,7 +228,6 @@
   "victory": "Zafer",
   "defeat": "Yenilgi",
   "appTitle": "Chess.com oyunlarını Stockfish ile analiz et",
-  "appNoLoginRequired": "Giriş yapmak gerekmez.",
   "appUsername": "Herhangi bir Chess.com kullanıcı adı",
   "appLoadGames": "Oyunları yükle",
   "appExamples": "Örnekler",

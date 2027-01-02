@@ -228,7 +228,6 @@
   "victory": "Sejr",
   "defeat": "Nederlag",
   "appTitle": "Analysér Chess.com-partier med Stockfish",
-  "appNoLoginRequired": "Login er ikke nødvendigt.",
   "appUsername": "Et hvilket som helst brugernavn på Chess.com",
   "appLoadGames": "Indlæs partier",
   "appExamples": "Eksempler",

@@ -848,9 +848,6 @@ class AppLocalizationsSr extends AppLocalizations {
   String get appTitle => 'Анализирајте партије са Chess.com уз Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Пријава није потребна.';
-
-  @override
   String get appUsername => 'Било које корисничко име на Chess.com';
 
   @override

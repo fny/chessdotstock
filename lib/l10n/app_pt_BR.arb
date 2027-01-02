@@ -226,7 +226,6 @@
   "victory": "Vitória",
   "defeat": "Derrota",
   "appTitle": "Analise partidas do Chess.com com o Stockfish",
-  "appNoLoginRequired": "Não é necessário fazer login.",
   "appUsername": "Qualquer nome de usuário do Chess.com",
   "appLoadGames": "Carregar partidas",
   "appExamples": "Exemplos",

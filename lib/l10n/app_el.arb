@@ -225,7 +225,6 @@
   "victory": "Επιτυχία",
   "defeat": "Ήττα",
   "appTitle": "Ανάλυση παρτίδων του Chess.com με το Stockfish",
-  "appNoLoginRequired": "Δεν απαιτείται σύνδεση.",
   "appUsername": "Οποιοδήποτε όνομα χρήστη στο Chess.com",
   "appLoadGames": "Φόρτωση παρτίδων",
   "appExamples": "Παραδείγματα",

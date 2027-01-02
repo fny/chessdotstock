@@ -19,7 +19,7 @@ const _kBoardDark = Color(0xFF26221F);
 const _kBoardLight = Color(0xFF312C28);
 
 /// Well-known players of chess.com, for a visitor who has no account there.
-const _kExamples = ['magnuscarlsen', 'hikaru', 'gothamchess'];
+const _kExamples = ['magnuscarlsen', 'hikaru', 'annacramling'];
 
 /// The first screen of a new user, which asks whose chess.com games to load.
 class const WelcomeScreen({
@@ -135,11 +135,6 @@ class const WelcomeScreen({
                                       letterSpacing: -0.5,
                                       color: colors.ink,
                                     ),
-                                  ),
-                                  const SizedBox(height: 12.0),
-                                  Text(
-                                    context.l10n.appNoLoginRequired,
-                                    style: TextStyle(fontSize: 16, color: colors.dim),
                                   ),
                                   const SizedBox(height: 32.0),
                                   Theme(

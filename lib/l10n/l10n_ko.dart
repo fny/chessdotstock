@@ -816,9 +816,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get appTitle => 'Stockfish로 Chess.com 대국 분석';
 
   @override
-  String get appNoLoginRequired => '로그인이 필요 없습니다.';
-
-  @override
   String get appUsername => '아무 Chess.com 사용자 이름';
 
   @override

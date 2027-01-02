@@ -816,9 +816,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get appTitle => 'Phân tích ván cờ Chess.com bằng Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Không cần đăng nhập.';
-
-  @override
   String get appUsername => 'Bất kỳ tên người dùng Chess.com nào';
 
   @override

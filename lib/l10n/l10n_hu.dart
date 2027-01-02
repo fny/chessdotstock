@@ -832,9 +832,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get appTitle => 'Chess.com-játszmák elemzése a Stockfish motorral';
 
   @override
-  String get appNoLoginRequired => 'Nincs szükség bejelentkezésre.';
-
-  @override
   String get appUsername => 'Bármely Chess.com-felhasználónév';
 
   @override

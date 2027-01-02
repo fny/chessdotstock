@@ -832,9 +832,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appTitle => 'Analizza le partite di Chess.com con Stockfish';
 
   @override
-  String get appNoLoginRequired => 'Nessun accesso richiesto.';
-
-  @override
   String get appUsername => 'Qualsiasi nome utente di Chess.com';
 
   @override

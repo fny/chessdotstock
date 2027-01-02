@@ -228,7 +228,6 @@
   "victory": "Seier",
   "defeat": "Tap",
   "appTitle": "Analyser Chess.com-partier med Stockfish",
-  "appNoLoginRequired": "Ingen innlogging nødvendig.",
   "appUsername": "Et hvilket som helst brukernavn på Chess.com",
   "appLoadGames": "Last inn partier",
   "appExamples": "Eksempler",

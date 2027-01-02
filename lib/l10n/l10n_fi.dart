@@ -832,9 +832,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appTitle => 'Analysoi Chess.com-pelejä Stockfishilla';
 
   @override
-  String get appNoLoginRequired => 'Kirjautumista ei tarvita.';
-
-  @override
   String get appUsername => 'Mikä tahansa Chess.com-käyttäjänimi';
 
   @override

@@ -368,7 +368,6 @@
   "victory": "Victory",
   "defeat": "Defeat",
   "appTitle": "Analyze Chess.com Games with Stockfish",
-  "appNoLoginRequired": "No login required.",
   "appUsername": "Any Chess.com username",
   "appLoadGames": "Load Games",
   "appExamples": "Examples",

@@ -219,7 +219,6 @@
   "victory": "勝利",
   "defeat": "戰敗",
   "appTitle": "用 Stockfish 分析 Chess.com 棋局",
-  "appNoLoginRequired": "無需登入。",
   "appUsername": "任何 Chess.com 使用者名稱",
   "appLoadGames": "載入棋局",
   "appExamples": "範例",

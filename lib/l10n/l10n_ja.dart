@@ -816,9 +816,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appTitle => 'Chess.com の対局を Stockfish で解析';
 
   @override
-  String get appNoLoginRequired => 'ログインは不要です。';
-
-  @override
   String get appUsername => 'Chess.com の任意のユーザー名';
 
   @override

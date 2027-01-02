@@ -816,9 +816,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => '用 Stockfish 分析 Chess.com 对局';
 
   @override
-  String get appNoLoginRequired => '无需登录。';
-
-  @override
   String get appUsername => '任意 Chess.com 用户名';
 
   @override
@@ -1961,9 +1958,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get appTitle => '用 Stockfish 分析 Chess.com 棋局';
-
-  @override
-  String get appNoLoginRequired => '無需登入。';
 
   @override
   String get appUsername => '任何 Chess.com 使用者名稱';

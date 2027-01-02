@@ -228,7 +228,6 @@
   "victory": "Victorie",
   "defeat": "Înfrângere",
   "appTitle": "Analizează partidele de pe Chess.com cu Stockfish",
-  "appNoLoginRequired": "Nu este nevoie de autentificare.",
   "appUsername": "Orice nume de utilizator Chess.com",
   "appLoadGames": "Încarcă partidele",
   "appExamples": "Exemple",

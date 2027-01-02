@@ -226,7 +226,6 @@
   "victory": "勝ち",
   "defeat": "負け",
   "appTitle": "Chess.com の対局を Stockfish で解析",
-  "appNoLoginRequired": "ログインは不要です。",
   "appUsername": "Chess.com の任意のユーザー名",
   "appLoadGames": "対局を読み込む",
   "appExamples": "例",
